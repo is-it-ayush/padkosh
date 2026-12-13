@@ -1,5 +1,6 @@
 import type { Meta, Shard, TermResponse } from "@padkosh/shared";
 import { createStore, get, set } from "idb-keyval";
+import { boot } from "./boot";
 
 const idb = typeof indexedDB !== "undefined" ? createStore("padkosh", "shards") : null;
 
@@ -9,7 +10,7 @@ async function json<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-let metaPromise: Promise<Meta> | null = null;
+let metaPromise: Promise<Meta> | null = boot.meta ? Promise.resolve(boot.meta) : null;
 export function fetchMeta(): Promise<Meta> {
   metaPromise ??= json<Meta>("/api/meta").catch((e) => {
     metaPromise = null;

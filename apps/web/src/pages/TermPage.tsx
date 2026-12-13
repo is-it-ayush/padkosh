@@ -1,18 +1,21 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import type { Meta, TermResponse } from "@padkosh/shared";
 import { fetchTerm } from "../lib/api";
 import { useLang } from "../lib/prefs";
-import { TermGraph } from "../components/TermGraph";
+import { setTitle, takeBootTerm } from "../lib/boot";
+
+// d3-force and the canvas code load after the term is on screen
+const TermGraph = lazy(() => import("../components/TermGraph").then((m) => ({ default: m.TermGraph })));
 
 export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
   const [lang] = useLang();
   const [, navigate] = useLocation();
-  const [data, setData] = useState<TermResponse | null>(null);
+  const [data, setData] = useState<TermResponse | null>(() => takeBootTerm(id, lang));
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!meta) return;
+    if (!meta || (data && data.term.id === id && data.term.translations[0]?.lang === lang)) return;
     let live = true;
     setError(null);
     fetchTerm(id, lang, meta.dataVersion).then(
@@ -25,10 +28,10 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
   }, [id, lang, meta]);
 
   useEffect(() => {
-    if (data) document.title = `${data.term.en} — Padkosh`;
-    return () => {
-      document.title = "Padkosh · पदकोश";
-    };
+    if (!data) return;
+    const hi = data.term.translations.find((t) => t.lang === lang)?.text;
+    setTitle(hi ? `${data.term.en} in Hindi: ${hi}` : data.term.en);
+    return () => setTitle();
   }, [data]);
 
   const langInfo = meta?.languages.find((l) => l.code === lang);
@@ -122,7 +125,9 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
             <p className="mt-2 text-sm text-muted">Terms sharing a word with “{term.en}”.</p>
           </div>
           <div className="col-span-12 lg:col-span-10">
-            <TermGraph data={data} lang={lang} onOpen={(nid) => navigate(`/term/${nid}`)} />
+            <Suspense fallback={<div className="h-[440px] w-full border border-rule sm:h-[600px]" />}>
+              <TermGraph data={data} lang={lang} onOpen={(nid) => navigate(`/term/${nid}`)} />
+            </Suspense>
             {groups.map(([domainId, items]) => (
               <div key={domainId} className="mt-8">
                 {groups.length > 1 && (

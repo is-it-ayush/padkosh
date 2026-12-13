@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { useEffect } from "react";
 import type { Meta } from "@padkosh/shared";
+import { setTitle } from "../lib/boot";
 
 function Row({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
@@ -18,6 +20,10 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => (
 );
 
 export function AboutPage({ meta }: { meta: Meta | null }) {
+  useEffect(() => {
+    setTitle("About");
+    return () => setTitle();
+  }, []);
   return (
     <div className="pt-10 sm:pt-16">
       <h1 className="mb-12 max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">

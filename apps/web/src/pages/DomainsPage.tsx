@@ -1,7 +1,13 @@
 import { Link } from "wouter";
+import { useEffect } from "react";
 import type { Meta } from "@padkosh/shared";
+import { setTitle } from "../lib/boot";
 
 export function DomainsPage({ meta }: { meta: Meta | null }) {
+  useEffect(() => {
+    setTitle("Subject areas");
+    return () => setTitle();
+  }, []);
   const domains = meta?.domains ?? [];
   const max = Math.max(1, ...domains.map((d) => d.terms));
   return (

@@ -28,7 +28,7 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
       <header className="grid-swiss rule-b items-end gap-y-3 pt-6 pb-3">
         <Link href="/" className="col-span-12 flex items-baseline gap-3 sm:col-span-4">
           <span className="text-xl font-bold tracking-tight">Padkosh</span>
-          <span lang="hi" className="text-xl font-semibold text-signal">
+          <span lang="hi" className="text-xl font-bold text-signal">
             पदकोश
           </span>
         </Link>
