@@ -61,6 +61,10 @@ def fix_hi_words(text: str, words: dict[str, str]) -> str:
     return re.sub(r"[\u0900-\u097f]+", lambda m: words.get(m.group(), m.group()), text)
 
 
+def item_url(sources: dict, g: dict) -> str:
+    return f"https://archive.org/details/{g['item']}" if "item" in g else sources["item_url"]
+
+
 def load_corrections() -> dict:
     p = ROOT / "corrections.json"
     return json.loads(p.read_text()) if p.exists() else {"en": {}, "drop": []}
@@ -75,14 +79,17 @@ def main() -> None:
     drop = {norm_en(x) for x in corr.get("drop", [])}
     drop_re = [re.compile(x) for x in corr.get("drop_regex", [])]
 
+    # "hold": parsed but not good enough to publish yet.
+    live = [g for g in sources["glossaries"] if not g.get("hold")]
     domains: dict[str, dict] = {}
-    for g in sources["glossaries"]:
+    for g in live:
         domains.setdefault(g["domain"], {"slug": g["domain"], "name_en": g["domain_en"], "name_hi": g["domain_hi"]})
-    domain_ids = {slug: i + 1 for i, slug in enumerate(sorted(domains))}
+    for sub in (x for group in sources.get("subjects", {}).values() for x in group.values()):
+        domains.setdefault(sub["slug"], {"slug": sub["slug"], "name_en": sub["name_en"], "name_hi": sub["name_hi"]})
     source_ids = {g["id"]: i + 1 for i, g in enumerate(sources["glossaries"])}
 
     terms: dict[tuple[str, str], dict] = {}
-    for g in sources["glossaries"]:
+    for g in live:
         path = OUT / f"{g['id']}.parsed.jsonl"
         if not path.exists():
             sys.exit(f"missing {path}; run parse_archive.py first")
@@ -104,6 +111,10 @@ def main() -> None:
                     seen.add(hi)
 
     ordered = sorted(terms.values(), key=lambda t: (t["en_norm"], t["domain"]))
+    # Only domains that have terms (a glossary split into subject codes may leave its own empty).
+    used = {t["domain"] for t in ordered}
+    domains = {k: v for k, v in domains.items() if k in used}
+    domain_ids = {slug: i + 1 for i, slug in enumerate(sorted(domains))}
     with (OUT / "terms.jsonl").open("w") as f:
         for t in ordered:
             f.write(json.dumps(t, ensure_ascii=False) + "\n")
@@ -125,8 +136,8 @@ def main() -> None:
         "sources",
         ["id", "slug", "title", "url", "publisher", "lang_pair"],
         [
-            (source_ids[g["id"]], g["id"], g["title"], sources["item_url"], sources["publisher"], g["lang_pair"])
-            for g in sources["glossaries"]
+            (source_ids[g["id"]], g["id"], g["title"], item_url(sources, g), sources["publisher"], g["lang_pair"])
+            for g in live
         ],
     )
     term_rows, tr_rows = [], []

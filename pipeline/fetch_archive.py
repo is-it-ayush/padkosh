@@ -1,15 +1,20 @@
 """Download the CSTT glossary OCR files (hOCR with word boxes + page numbers) from the Internet Archive.
 
+Files come straight from the item's own storage server (read from its metadata), gzipped in
+transit: archive.org's download redirect often lands on a slow mirror, and hOCR compresses ~10x.
+
 Polite by design: one request at a time, a pause between requests, a local
 cache keyed by sha256 in manifest.lock.json, and never re-downloading a file
 that is already present and matches its recorded checksum.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -29,11 +34,12 @@ def sha256(path: Path) -> str:
 
 
 def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = r.read()
+                return gzip.decompress(data) if r.headers.get("Content-Encoding") == "gzip" else data
         except Exception as e:  # noqa: BLE001
             wait = DELAY_S * (2**attempt)
             print(f"  ! {e} — retrying in {wait:.0f}s", file=sys.stderr)
@@ -43,21 +49,35 @@ def get(url: str) -> bytes:
 
 def main() -> None:
     sources = json.loads((ROOT / "sources.json").read_text())
-    item = sources["item"]
     lock = json.loads(LOCK.read_text()) if LOCK.exists() else {}
     RAW.mkdir(exist_ok=True)
     fetched = 0
-    names = [g["base"] + suf for g in sources["glossaries"] for suf in sources["files_per_glossary"]]
-    for name in names:
+    only = set(sys.argv[1:])
+    names = [
+        (g.get("item", sources["item"]), g["base"] + suf)
+        for g in sources["glossaries"]
+        if not only or g["id"] in only
+        for suf in sources["files_per_glossary"]
+    ]
+    servers: dict[str, str] = {}
+
+    def file_url(item: str, name: str) -> str:
+        if item not in servers:
+            meta = json.loads(get(f"https://archive.org/metadata/{item}"))
+            servers[item] = f"https://{meta['server']}{meta['dir']}" if "server" in meta else f"https://archive.org/download/{item}"
+            time.sleep(DELAY_S)
+        return f"{servers[item]}/{urllib.parse.quote(name)}"
+
+    for item, name in names:
         dest = RAW / name
         if dest.exists() and lock.get(name, {}).get("sha256") == sha256(dest):
             print(f"= {name} (cached)")
             continue
         if fetched:
             time.sleep(DELAY_S)
-        url = f"https://archive.org/download/{item}/{name}"
-        print(f"↓ {url}")
-        data = get(url)
+        url = f"https://archive.org/download/{item}/{urllib.parse.quote(name)}"
+        print(f"↓ {name}", flush=True)
+        data = get(file_url(item, name))
         dest.write_bytes(data)
         lock[name] = {"url": url, "sha256": sha256(dest), "bytes": len(data)}
         fetched += 1

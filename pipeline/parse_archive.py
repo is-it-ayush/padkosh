@@ -73,6 +73,7 @@ class Entry:
     en_lines: list[Line]
     hi_lines: list[Line] = field(default_factory=list)
     page: int = 0
+    parent: Entry | None = None  # "Radio" for the subentry "— Mechanic"
 
     @property
     def y0(self) -> int:
@@ -150,7 +151,23 @@ def column_lines(col: Column, h: float) -> list[Line]:
     return out
 
 
-def parse_page(page: Page) -> list[Entry]:
+def indented_flags(lines: list[Line], thr: float) -> list[bool]:
+    """Which lines start right of the column's left edge. The edge is the leftmost start among
+    nearby lines; the window is kept short because skewed scans drift sideways down the page."""
+    out = []
+    for i, ln in enumerate(lines):
+        base = min(x.x0 for x in lines[max(0, i - 2) : i + 3])
+        out.append(ln.x0 - base > thr)
+    return out
+
+
+DASH = re.compile(r"^[—–\-_~]+$")
+
+
+def parse_page(page: Page, subentries: bool = False) -> list[Entry]:
+    """With subentries=True (administrative glossaries), an indented line is a subentry of the
+    headword above when it has its own Hindi on the same row ("Radio" / "— Mechanic"), and a
+    wrapped part of the previous entry when it does not ("Rationing" / "Officer")."""
     if len(page.words) < 20:
         return []
     h = statistics.median(w.y1 - w.y0 for w in page.words)
@@ -166,20 +183,33 @@ def parse_page(page: Page) -> list[Entry]:
     assign(page, cols, h)
     entries: list[Entry] = []
     for en_col, hi_col in pairs:
+        if subentries:
+            en_col.words = [w for w in en_col.words if not DASH.match(w.text)]
         en_lines = column_lines(en_col, h)
         hi_lines = column_lines(hi_col, h)
         if not en_lines or not hi_lines:
             continue
         col_entries: list[Entry] = []
+        head: Entry | None = None
+        flags = indented_flags(en_lines, max(INDENT_PX, 0.4 * h))
         for i, ln in enumerate(en_lines):
-            window = en_lines[max(0, i - 4) : i + 5]
-            base = min(x.x0 for x in window)
-            indented = ln.x0 - base > INDENT_PX
+            indented = flags[i]
             first = ln.words[0].text[:1]
-            if col_entries and ((indented and first.islower()) or first == "("):
+            if subentries and col_entries:
+                if indented or first == "(":
+                    if head is not None and any(abs(hl.y0 - ln.y0) <= h * 0.6 for hl in hi_lines):
+                        col_entries.append(Entry([ln], page=page.leaf, parent=head))
+                    else:
+                        col_entries[-1].en_lines.append(ln)
+                    continue
+            # In an alphabetical list a line that repeats the entry's first word is the next entry
+            # ("civil liberty" / "civil list"), however indented it looks on a skewed scan.
+            repeats = bool(col_entries) and ln.words[0].text.lower() == col_entries[-1].en_lines[0].words[0].text.lower()
+            if col_entries and not repeats and ((indented and first.islower()) or first == "("):
                 col_entries[-1].en_lines.append(ln)
             else:
                 col_entries.append(Entry([ln], page=page.leaf))
+                head = col_entries[-1]
         tol = h * 0.6
         for hl in hi_lines:
             owner = None
@@ -201,19 +231,29 @@ _LATIN_TOKEN = re.compile(r"^[A-Za-z][A-Za-z.,'’\-]*[,;]?$")
 _EN_OK = re.compile(r"^[A-Za-z][A-Za-z0-9 .,'’()\-/&+:]*$")
 
 
+# Scan watermark of the Madhuban Trust copies: "Digitized by Madhuban Trust, Delhi", "CC-0. ...".
+_WATERMARK = re.compile(r"\b(?:Digitized|Madhuban|Trust,?|CC-0\.?)(?:\s+(?:Digitized|by|Madhuban|Trust,?|Delhi))*")
+
+
 def clean_en(lines: list[Line]) -> str:
-    text = " ".join(ln.text for ln in lines)
+    text = _WATERMARK.sub(" ", " ".join(ln.text for ln in lines))
     text = re.sub(r"\(\s*=[^)]*\)?", "", text)  # drop "(= synonym)" cross-references
     text = re.sub(r"-\s+(?=[a-z])", "", text)  # de-hyphenate line wraps: "hydrometeorologic- al"
     text = re.sub(r"\s+", " ", text).strip(" ,;:.-")
     return unicodedata.normalize("NFC", text)
 
 
-def split_hi(lines: list[Line]) -> list[str]:
+_MIXED_JUNK = re.compile(r"CC-0|[A-Za-z][\u0900-\u097f]|[\u0900-\u097f][A-Za-z]|[A-Za-z]\|")
+_LONE_LETTER = re.compile(r"^[\u0915-\u0939\u0958-\u095f][|.]?$")
+
+
+def split_hi(lines: list[Line], specks: bool = False, slash: bool = False) -> list[str]:
+    """Split the Hindi column into equivalents. specks: drop lone letters at the ends. slash: "/" and
+    "|" (how OCR reads a slash) also separate equivalents, as in the administrative glossaries."""
     raw = " ".join(ln.text for ln in lines)
     raw = unicodedata.normalize("NFC", raw)
     # drop OCR junk: Latin-only tokens inside the Hindi column
-    toks = [t for t in raw.split() if not _LATIN_TOKEN.match(t)]
+    toks = [t for t in raw.split() if not _LATIN_TOKEN.match(t) and not _MIXED_JUNK.search(t)]
     raw = " ".join(toks)
     parts: list[str] = []
     for sense in _SENSE.split(raw):
@@ -223,7 +263,7 @@ def split_hi(lines: list[Line]) -> list[str]:
                 depth += 1
             elif ch == ")":
                 depth = max(0, depth - 1)
-            if ch in ",;" and depth == 0:
+            if (ch in ",;" or (slash and ch in "/|")) and depth == 0:
                 parts.append(cur)
                 cur = ""
             else:
@@ -232,6 +272,16 @@ def split_hi(lines: list[Line]) -> list[str]:
     out = []
     for p in parts:
         p = re.sub(r"\s+", " ", p).strip(" .,;:-|")
+        if "[" not in p:
+            p = p.rstrip("] ")  # a stray bracket from a speck: "अवकाश]"
+        # a lone letter at either end is a speck or a cut-off neighbour: "ट विद्युत-परिपथ". Opt-in,
+        # since in linguistics a lone letter is often the term itself ("पश्च ल", dark l).
+        words = p.split()
+        while specks and len(words) > 1 and _LONE_LETTER.match(words[0]):
+            words.pop(0)
+        while specks and len(words) > 1 and _LONE_LETTER.match(words[-1]):
+            words.pop()
+        p = " ".join(words)
         if p and DEVANAGARI.search(p) and p not in out:
             out.append(p)
     return out
@@ -245,21 +295,88 @@ def page_number_map(base: str) -> dict[int, str]:
     return {pg["leafNum"]: pg.get("pageNumber") or "" for pg in data.get("pages", [])}
 
 
-def parse_glossary(g: dict) -> tuple[list[dict], list[dict], Counter]:
+def code_table(subjects: dict, fragments: list[str]) -> dict[str, str]:
+    """Subject code and its OCR misreadings → domain slug. Two-word codes ("Pol. Sc.") are keyed
+    with a space ("Pol Sc"); fragments map to "" and are dropped without giving a subject."""
+    out = {f: "" for f in fragments}
+    for code, s in subjects.items():
+        for c in [code, *s.get("ocr", [])]:
+            out[c] = s["slug"]
+    return out
+
+
+def strip_codes(en: str, codes: dict[str, str]) -> tuple[str, list[str]]:
+    """Take subject codes out of a headword: "horizontal control Gl, Gg survey" →
+    ("horizontal control survey", ["geology", "geography"]). OCR often puts the code mid-line."""
+    found: list[str] = []
+    kept = []
+    toks = en.split()
+    key = lambda t: t.strip(",;:").rstrip(".")
+    i = 0
+    while i < len(toks):
+        pair = f"{key(toks[i])} {key(toks[i + 1])}" if i + 1 < len(toks) else ""
+        if pair in codes:
+            slug, i = codes[pair], i + 2
+        elif key(toks[i]) in codes:
+            slug, i = codes[key(toks[i])], i + 1
+        else:
+            kept.append(toks[i])
+            i += 1
+            continue
+        if slug and slug not in found:
+            found.append(slug)
+    return re.sub(r"\s+", " ", " ".join(kept)).strip(" ,;:.-"), found
+
+
+# Short tokens a real headword can contain; anything else this short is OCR debris ("ae", "iz").
+_SHORT_OK = set("a of in on to by at as or an no up is it be per via vs pH".split()) | set(
+    "He Li Be Ne Na Mg Al Si Cl Ar Ca Sc Ti Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Zr Nb Mo Tc Ru Rh Pd Ag Cd "
+    "In Sn Sb Te Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr "
+    "Ra Ac Th Pa Np Pu Am Cm Bk Cf Es Fm Md No Lr DNA RNA ATP".split()
+)
+
+
+_STOP = set("a an the of in on to by at as or and for with from per via into under over without".split())
+
+
+def looks_garbled(en: str) -> bool:
+    """For the noisy scans: 5+ content words is nearly always neighbours run together, and a short
+    token that is not a word or symbol is a speck read as letters."""
+    toks = [t.strip(".,;:()'’") for t in en.split()]
+    if sum(t.lower() not in _STOP for t in toks) >= 5:
+        return True
+    if any(a.lower() == b.lower() for a, b in zip(toks, toks[1:])):
+        return True  # "edge edge", "vein vein": a word read twice
+    for t in toks:
+        if len(t) == 1 and t.islower() and t != "a":
+            return True
+        if len(t) == 2 and t not in _SHORT_OK and t.lower() not in _SHORT_OK:
+            return True
+    return False
+
+
+def parse_glossary(g: dict, sources: dict) -> tuple[list[dict], list[dict], Counter]:
     pages = read_hocr(RAW / f"{g['base']}_hocr.html")
     pnums = page_number_map(g["base"])
+    group = g.get("subject_codes")
+    codes = code_table(sources["subjects"][group], sources.get("subject_fragments", {}).get(group, [])) if group else {}
     stats: Counter = Counter()
     good, review = [], []
     for page in pages:
-        for e in parse_page(page):
+        for e in parse_page(page, subentries=g.get("subentries", False)):
             stats["entries"] += 1
             en = clean_en(e.en_lines)
-            hi = split_hi(e.hi_lines)
+            if e.parent is not None:
+                en = f"{clean_en(e.parent.en_lines)} {en}"
+            hi = split_hi(e.hi_lines, specks=g.get("strip_specks", False), slash=g.get("slash_separates", False))
+            found: list[str] = []
+            if codes:
+                en, found = strip_codes(en, codes)
             rec = {
                 "en": en,
                 "hi": hi,
                 "glossary": g["id"],
-                "domain": g["domain"],
+                "domain": found[0] if found else g["domain"],
                 "leaf": page.leaf,
                 "page": pnums.get(page.leaf, ""),
             }
@@ -267,11 +384,26 @@ def parse_glossary(g: dict) -> tuple[list[dict], list[dict], Counter]:
                 stats["no_hindi"] += 1
                 review.append(rec | {"reason": "no_hindi"})
                 continue
+            # Every headword in these glossaries is capitalised; a lowercase start is a cut-off fragment.
+            if g.get("capitalised") and not en[:1].isupper():
+                stats["fragment"] += 1
+                review.append(rec | {"reason": "fragment"})
+                continue
+            if all(t.lower().strip(".,") in _STOP for t in en.split()):
+                stats["bad_en"] += 1  # "in", "of the": a cut-off scrap, never a headword
+                review.append(rec | {"reason": "bad_en"})
+                continue
+            if g.get("strict") and looks_garbled(en):
+                stats["garbled"] += 1
+                review.append(rec | {"reason": "garbled"})
+                continue
             if not _EN_OK.match(en) or len(en) > 80:
                 stats["bad_en"] += 1
                 review.append(rec | {"reason": "bad_en"})
                 continue
             good.append(rec)
+            # A term marked for several subjects is listed under each of them.
+            good.extend(rec | {"domain": d} for d in found[1:])
     stats["kept"] = len(good)
     return good, review, stats
 
@@ -283,7 +415,7 @@ def main(argv: list[str]) -> None:
     for g in sources["glossaries"]:
         if only and g["id"] not in only:
             continue
-        good, review, stats = parse_glossary(g)
+        good, review, stats = parse_glossary(g, sources)
         (OUT / f"{g['id']}.parsed.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in good))
         (OUT / f"{g['id']}.review.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in review))
         print(f"{g['id']:>9}: {dict(stats)}")

@@ -10,7 +10,17 @@ import pytest  # noqa: E402
 
 from build_sql import norm_en, prefix2  # noqa: E402
 from hocr import Page, Word  # noqa: E402
-from parse_archive import Line, clean_en, parse_page, script, split_hi  # noqa: E402
+from parse_archive import (  # noqa: E402
+    Line,
+    clean_en,
+    code_table,
+    indented_flags,
+    looks_garbled,
+    parse_page,
+    script,
+    split_hi,
+    strip_codes,
+)
 
 
 def line(*texts: str, x: int = 100, y: int = 100) -> Line:
@@ -80,6 +90,60 @@ def test_split_hi_keeps_commas_inside_parentheses() -> None:
 
 def test_split_hi_drops_latin_ocr_junk() -> None:
     assert split_hi([line("Ra", "उपग्रह")]) == ["उपग्रह"]
+
+
+def test_split_hi_slash_only_when_asked() -> None:
+    assert split_hi([line("उपस्कर-अधिकारी/इक्विपमेंट", "अफसर")], slash=True) == ["उपस्कर-अधिकारी", "इक्विपमेंट अफसर"]
+    assert split_hi([line("परिपालन", "अधिकारी|कार्यान्वयन")], slash=True) == ["परिपालन अधिकारी", "कार्यान्वयन"]
+    assert split_hi([line("क/ख")]) == ["क/ख"]
+
+
+def test_split_hi_specks_only_when_asked() -> None:
+    assert split_hi([line("ट", "विद्युत-परिपथ")], specks=True) == ["विद्युत-परिपथ"]
+    assert split_hi([line("पश्च", "ल")]) == ["पश्च ल"]  # dark l, in linguistics
+
+
+def test_split_hi_drops_watermark_and_stray_bracket() -> None:
+    assert split_hi([line("CC-0", "अवकाश]")]) == ["अवकाश"]
+
+
+# ---------- subject codes and noisy headwords ----------
+
+CODES = code_table(
+    {"Gl": {"slug": "geology", "ocr": ["Gi"]}, "Gg": {"slug": "geography"}, "Pol. Sc.": {"slug": "political-science"}},
+    ["Sc"],
+)
+
+
+def test_code_table_keys_two_word_codes_with_a_space() -> None:
+    assert CODES["Gi"] == "geology" and CODES["Sc"] == ""
+    assert strip_codes("federal state Pol. Sc.", {**CODES, "Pol Sc": "political-science"}) == (
+        "federal state",
+        ["political-science"],
+    )
+
+
+def test_strip_codes_mid_line_and_misread() -> None:
+    assert strip_codes("horizontal control Gi, Gg survey", CODES) == ("horizontal control survey", ["geology", "geography"])
+    assert strip_codes("scale Sc.", CODES) == ("scale", [])
+
+
+def test_looks_garbled() -> None:
+    assert not looks_garbled("basis of a vector space")
+    assert not looks_garbled("Fe ion")
+    assert not looks_garbled("erosion by snow and ice")
+    assert looks_garbled("cloth printing clotting cloud band")
+    assert looks_garbled("duodenal vein vein")
+    assert looks_garbled("back ack edge edge Ss")
+    assert looks_garbled("hesitation form ees x")
+    assert looks_garbled("apraxia iz")
+
+
+def test_indented_flags_follow_a_drifting_margin() -> None:
+    # A skewed scan: the margin drifts right 3px a line, one line is truly indented.
+    xs = [100, 103, 106, 140, 112, 115, 118, 121]
+    lines = [Line(x, 100 + i * 30, 120 + i * 30, []) for i, x in enumerate(xs)]
+    assert indented_flags(lines, 10) == [False, False, False, True, False, False, False, False]
 
 
 # ---------- page layout ----------
