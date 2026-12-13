@@ -1,79 +1,66 @@
 # Padkosh · पदकोश
 
-A fast, open explorer for the **standard scientific and technical terms** fixed by India's
-[Commission for Scientific and Technical Terminology](https://cstt.education.gov.in/) (CSTT).
-Type an English term, get the approved equivalent in your chosen language (Hindi today), grouped by
-domain, with a graph of related terms.
-
-- **Search runs in the browser.** The index is split into shards by the first two letters of a term;
-  each shard is fetched once, kept in IndexedDB, and searched locally with MiniSearch (prefix + typo
-  tolerant, exact matches first).
-- **Cloudflare D1** stores the data; a small Hono Worker serves shards, term detail and the SPA.
-- **Swiss design:** 12-column grid, Inter + Noto Sans Devanagari, one signal red, dark mode,
-  keyboard-first (`/` to search, `↑ ↓ Enter`), reduced-motion aware.
+Look up the standard Hindi word for an English scientific or technical term. The terms come from
+glossaries published by India's [Commission for Scientific and Technical Terminology](https://cstt.education.gov.in/)
+(CSTT). Each term shows its glossary, page number and a graph of related terms.
 
 ## Data
 
-| Glossary (CSTT, English–Hindi) | Domain | Entries parsed |
-|---|---|---:|
-| Glossary of Computer Science | Computer Science | 7,841 |
-| Glossary of Information Technology | Information Technology | 7,938 |
-| Glossary of Linguistics (enlarged edition) | Linguistics | 6,757 |
-| Glossary of Linguistics | Linguistics | 6,969 |
-| Learner's Glossary of History | History | 923 |
-| Space Science Glossary | Space Science | 8,282 |
+| CSTT glossary (English–Hindi) | Entries |
+|---|---:|
+| Computer Science | 7,841 |
+| Information Technology | 7,938 |
+| Linguistics (enlarged edition) | 6,757 |
+| Linguistics | 6,969 |
+| Learner's Glossary of History | 923 |
+| Space Science | 8,282 |
 
-After merging duplicates per domain: **32,427 terms, 39,375 Hindi equivalents.**
+After merging duplicates within each subject: 32,427 terms and 39,375 Hindi equivalents.
 
-**Source policy.** v1 uses only the scans in the Internet Archive item
-[`cstt-gloassaries`](https://archive.org/details/cstt-gloassaries). Nothing is scraped from CSTT
-or the Shabd portal. The fetcher downloads one file at a time with a pause between requests and never
-re-downloads a cached file. A structured export has been requested from CSTT.
+The only source is the Internet Archive item
+[`cstt-gloassaries`](https://archive.org/details/cstt-gloassaries). Nothing is scraped from CSTT or
+the Shabd portal. The fetcher downloads one file at a time, waits between requests and never
+downloads the same file twice.
 
-**Quality.** Entries are rebuilt from OCR word coordinates (two-column en | hi layouts, with
-continuation lines and cross-references handled). A plausibility spot-check of 90 random pairs
-(15 per glossary) found ~87 correctly paired; about 7 % of English headwords carry OCR typos
-(e.g. "tranfer"), and a handful of entries (4 of ~38.7k) absorbed neighbouring sub-entries. Pairs
-that could not be parsed go to `pipeline/out/*.review.jsonl`; fixes go in
-`pipeline/corrections.json`. **The printed glossary is authoritative.**
+The pages are rebuilt from OCR word positions, so there are mistakes. In a check of 90 random pairs,
+about 87 were right. Around 7% of English headwords have OCR typos ("tranfer"), and a few entries
+swallowed a neighbour. Lines the parser couldn't handle go to `pipeline/out/*.review.jsonl`, and
+fixes go in `pipeline/corrections.json`. When in doubt, the printed glossary is the reference.
 
-Terminology © CSTT, Ministry of Education, Government of India. Credit is shown on every page.
+Terms © CSTT, Ministry of Education, Government of India.
 
-## Layout
+## How it works
 
-```
-apps/web/          Vite + React 19 + TypeScript + Tailwind v4 SPA
-worker/            Cloudflare Worker (Hono): /api/meta, /api/shard/:lang/:prefix, /api/term/:id
-  migrations/      D1 schema + the 22 scheduled languages
-packages/shared/   types + normalise() shared by web and worker
-pipeline/          Python (stdlib only): fetch → parse hOCR → SQL seed
-```
+- `pipeline/` (Python, stdlib only) downloads the scans, parses the two-column pages and builds
+  `pipeline/out/padkosh.db`, a small read-only SQLite file.
+- `api/` is a Hono app that reads that file: `/api/meta`, `/api/shard/:lang/:prefix`, `/api/term/:id`.
+- `apps/web/` is the React site. Search runs in the browser: terms are split into shards by their
+  first two letters, each shard is fetched once, kept in IndexedDB and searched with MiniSearch.
+- `packages/shared/` has the types and `normalise()`, which must match `norm_en()` in
+  `pipeline/build_sql.py`. Both are tested.
 
 ## Develop
 
+Needs Node 22.13+ (for `node:sqlite`), pnpm and Python 3.
+
 ```sh
 pnpm install
-pnpm data:fetch          # polite download from the Internet Archive into pipeline/raw/
-pnpm data:parse          # → pipeline/out/terms.jsonl + seed.sql
-pnpm db:migrate:local && pnpm db:seed:local
-pnpm dev                 # web on :5173 (proxies /api) + worker on :8787
-pnpm typecheck && pnpm test && pnpm build
+pnpm data:fetch     # download the scans into pipeline/raw/
+pnpm data:parse     # parse, then build pipeline/out/padkosh.db
+pnpm dev            # site on :5173, API on :8787
+pnpm typecheck && pnpm test
 ```
-
-`normalise()` in `packages/shared` and `norm_en()` in `pipeline/build_sql.py` must stay identical;
-both are covered by tests.
 
 ## Deploy
 
-```sh
-pnpm --filter @padkosh/worker exec wrangler d1 create padkosh   # put the id in worker/wrangler.jsonc
-pnpm db:migrate:remote && pnpm db:seed:remote
-pnpm deploy
-```
+The site is deployed to Vercel from a local build. `scripts/vercel-output.mjs` writes
+`.vercel/output` with the static site and the API as one Node function, with the database
+bundled next to it.
 
-Shard responses are cached as immutable only when the request's `?v=` matches the live data version,
-so reseeding never pins stale shards.
+```sh
+pnpm deploy         # build, write .vercel/output, vercel deploy --prebuilt --prod
+```
 
 ## Licence
 
-Code: [MIT](LICENSE). Data: CSTT, not covered by the MIT licence.
+The code is [MIT](LICENSE). The terms belong to CSTT and aren't covered by that licence.
