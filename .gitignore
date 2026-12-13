@@ -11,3 +11,6 @@ pipeline/out/
 
 # personal notes and drafts (not part of the project)
 docs/
+
+# vercel build output and project link
+.vercel/
