@@ -30,7 +30,7 @@ export function SavedPage() {
         <div className="col-span-12 lg:col-span-10">
           <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Saved terms</h1>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Kept in this browser only. Download them as a spreadsheet to keep or share.
+            Kept in this browser only, and they open offline too. Download them as a spreadsheet to keep or share.
           </p>
           {items.length > 0 ? (
             <>

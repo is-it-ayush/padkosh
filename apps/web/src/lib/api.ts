@@ -58,8 +58,10 @@ export function fetchShard(version: string, lang: string, prefix: string, kind: 
   return p;
 }
 
+export const termUrl = (id: number, lang: string, version: string) => `/api/term/${id}?lang=${lang}&v=${version}`;
+
 export function fetchTerm(id: number, lang: string, version: string): Promise<TermResponse> {
-  return json<TermResponse>(`/api/term/${id}?lang=${lang}&v=${version}`);
+  return json<TermResponse>(termUrl(id, lang, version));
 }
 
 /** One page of a subject's A–Z list; no letter gives the subject's first. */

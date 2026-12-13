@@ -2,6 +2,8 @@ import { useEffect } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import { Layout } from "./components/Layout";
 import { useMeta } from "./lib/useMeta";
+import { keepOffline } from "./lib/bookmarks";
+import { useLang } from "./lib/prefs";
 import { SearchPage } from "./pages/SearchPage";
 import { TermPage } from "./pages/TermPage";
 import { DomainsPage } from "./pages/DomainsPage";
@@ -34,6 +36,15 @@ export function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location]);
+
+  // Saved terms readable offline: fetched once the page is idle, for the current data and language.
+  const [lang] = useLang();
+  const version = meta?.dataVersion;
+  useEffect(() => {
+    if (!version) return;
+    const t = setTimeout(() => void keepOffline(lang, version), 4000);
+    return () => clearTimeout(t);
+  }, [lang, version]);
 
   return (
     <Layout meta={meta}>

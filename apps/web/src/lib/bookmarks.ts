@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { termUrl } from "./api";
 
 /** A saved term, kept in this browser only. */
 export interface Bookmark {
@@ -73,4 +74,22 @@ const cell = (raw: string) => {
 export function toCsv(items: Bookmark[], origin: string): string {
   const rows = [["English", "Hindi", "Subject", "Link"], ...items.map((b) => [b.en, b.text ?? "", b.domain, `${origin}/term/${b.id}`])];
   return "﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n";
+}
+
+/**
+ * Fetch each saved term the service worker has not kept yet for this data version and language,
+ * one at a time, so saved terms open offline. Data updates change the URL, hence the check on load.
+ */
+export async function keepOffline(lang: string, version: string): Promise<number> {
+  if (typeof caches === "undefined" || !navigator.serviceWorker?.controller || !navigator.onLine) return 0;
+  let n = 0;
+  for (const { id } of list) {
+    const url = termUrl(id, lang, version);
+    if (await caches.match(url)) continue;
+    const res = await fetch(url).catch(() => null);
+    if (!res?.ok) break;
+    await res.arrayBuffer(); // read it through, so the worker's copy completes
+    n++;
+  }
+  return n;
 }

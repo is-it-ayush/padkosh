@@ -2,6 +2,10 @@
 // a new deploy is never hidden behind the cache; a slow network gets the saved copy after 3 s. Hashed /assets/ files never change, so they are
 // served from the cache. Search slices are already kept in IndexedDB by the app.
 const SHELL = "/";
+// Term and subject answers live in their own cache that a deploy does not clear, so saved terms
+// stay readable offline after an update. The oldest go first past MAX_API.
+const API = "padkosh-api";
+const MAX_API = 600;
 
 async function shellAssets() {
   const html = await (await fetch(SHELL, { cache: "no-cache" })).text();
@@ -30,8 +34,8 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      const names = await caches.keys();
-      // Keep only the newest cache: the one opened last by install.
+      const names = (await caches.keys()).filter((n) => n !== API);
+      // Keep only the newest shell cache (the one opened last by install) and the API cache.
       const keep = names[names.length - 1];
       await Promise.all(names.filter((n) => n !== keep).map((n) => caches.delete(n)));
       await self.clients.claim();
@@ -40,18 +44,30 @@ self.addEventListener("activate", (event) => {
 });
 
 async function current() {
-  const names = await caches.keys();
+  const names = (await caches.keys()).filter((n) => n !== API);
   return caches.open(names[names.length - 1] ?? "padkosh");
+}
+
+async function trim(cache) {
+  const keys = await cache.keys();
+  await Promise.all(keys.slice(0, Math.max(0, keys.length - MAX_API)).map((k) => cache.delete(k)));
 }
 
 // How long to wait for the network before showing the saved copy. The request carries on, and its
 // answer replaces the saved copy for next time, so an updated term never stays stale for long.
 const PATIENCE = 3000;
 
-async function networkFirst(request, fallback) {
-  const cache = await current();
+async function networkFirst(request, fallback, cache, capped = false) {
   const fresh = fetch(request).then((response) => {
-    if (response.ok) cache.put(request, response.clone());
+    if (response.ok) {
+      const copy = response.clone();
+      // Deleted and put again, so the order of keys is the order last fetched and trim drops the oldest.
+      cache
+        .delete(request)
+        .then(() => cache.put(request, copy))
+        .then(() => capped && trim(cache))
+        .catch(() => undefined);
+    }
     return response;
   });
   fresh.catch(() => undefined); // a late failure after the saved copy was shown is not an error
@@ -77,7 +93,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || url.origin !== location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request, SHELL));
+    event.respondWith(current().then((cache) => networkFirst(request, SHELL, cache)));
   } else if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
       (async () => {
@@ -90,6 +106,6 @@ self.addEventListener("fetch", (event) => {
       })(),
     );
   } else if (url.pathname.startsWith("/api/term/") || url.pathname.startsWith("/api/browse/") || url.pathname === "/api/meta") {
-    event.respondWith(networkFirst(request));
+    event.respondWith(caches.open(API).then((cache) => networkFirst(request, undefined, cache, true)));
   }
 });
