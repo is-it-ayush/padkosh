@@ -22,6 +22,8 @@ const html = (body: string, status: number, cache: string) =>
 api.get("/term/:id{[0-9]+}", async (c) => {
   const lang = "hi"; // the only language with data; the client refetches for others
   const [m, res] = await Promise.all([getMeta(), api.request(`/api/term/${c.req.param("id")}?lang=${lang}`)]);
+  const moved = res.status === 301 && res.headers.get("location")?.match(/^\/api\/term\/(\d+)/);
+  if (moved) return c.redirect(`/term/${moved[1]}`, 301);
   if (!res.ok) return html(renderHtml(template, __SITE__, notFoundPage(m)), 404, "public, max-age=300");
   const t = (await res.json()) as TermResponse;
   return html(renderHtml(template, __SITE__, termPage(__SITE__, m, t, lang)), 200, "public, max-age=300, s-maxage=31536000");

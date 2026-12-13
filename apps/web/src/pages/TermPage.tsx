@@ -38,7 +38,12 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
     let live = true;
     setError(null);
     fetchTerm(id, lang, meta.dataVersion).then(
-      (d) => live && setData(d),
+      (d) => {
+        if (!live) return;
+        setData(d);
+        // An old link: the server followed the term to its new id.
+        if (d.term.id !== id) navigate(`/term/${d.term.id}`, { replace: true });
+      },
       (e: Error) => live && setError(e.message),
     );
     return () => {

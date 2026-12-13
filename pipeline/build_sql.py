@@ -50,6 +50,93 @@ def previous_ids() -> dict[tuple[str, str], int]:
     return ids
 
 
+def sql_values(line: str) -> list:
+    """The values of one "(…)," row in seed.sql: ints, strings and None."""
+    out, i, body = [], 0, line.rstrip(",;")[1:-1]
+    while i < len(body):
+        if body[i] == "'":
+            j, buf = i + 1, []
+            while True:
+                k = body.index("'", j)
+                buf.append(body[j:k])
+                if body[k + 1 : k + 2] == "'":
+                    buf.append("'")
+                    j = k + 2
+                else:
+                    break
+            out.append("".join(buf))
+            i = k + 2
+        else:
+            k = body.find(",", i)
+            k = len(body) if k < 0 else k
+            v = body[i:k]
+            out.append(None if v == "NULL" else int(v))
+            i = k + 1
+    return out
+
+
+def read_seed(text: str) -> tuple[dict[int, str], dict[int, set], dict[int, int]]:
+    """From a seed.sql: term id -> domain slug, term id -> its readings (text, source, leaf), and
+    the moved rows it carried."""
+    slugs: dict[int, str] = {}
+    dom: dict[int, str] = {}
+    readings: dict[int, set] = {}
+    moved: dict[int, int] = {}
+    table = ""
+    for line in text.splitlines():
+        if line.startswith("INSERT"):
+            table = line.split()[2] if line.startswith("INSERT INTO ") else ""
+            continue
+        if not line.startswith("("):
+            continue
+        v = sql_values(line)
+        if table == "domains":
+            slugs[v[0]] = v[1]
+        elif table == "terms":
+            dom[v[0]] = slugs[v[4]]
+        elif table == "translations":
+            readings.setdefault(v[0], set()).add((v[2], v[3], v[5]))
+        elif table == "moved":
+            moved[v[0]] = v[1]
+    return dom, readings, moved
+
+
+def find_moved(bases: list[str], term_rows: list[tuple], tr_rows: list[tuple], slug_of: dict[int, str]) -> dict[int, int]:
+    """old id -> new id for terms in earlier seeds that are gone now. A gone term maps to the one
+    current term in its subject that holds all its readings (same text, source and print page)."""
+    live = {r[0] for r in term_rows}
+    dom_now = {r[0]: slug_of[r[4]] for r in term_rows}
+    holders: dict[tuple, set[int]] = {}
+    by_text: dict[str, set[int]] = {}
+    for r in tr_rows:
+        holders.setdefault((r[2], r[3], r[5]), set()).add(r[0])
+        by_text.setdefault(r[2], set()).add(r[0])
+    moved: dict[int, int] = {}
+    for text in bases:
+        dom, readings, carried = read_seed(text)
+        moved.update(carried)
+        for old, rs in readings.items():
+            if old in live or old in moved:
+                continue
+            cands: set[int] = set()
+            # Same readings; failing that (merged into a term that had the text from another
+            # glossary), the same Hindi texts.
+            for key, idx in ((lambda x: x, holders), (lambda x: x[0], by_text)):
+                cands = set.intersection(*(idx.get(key(x), set()) for x in rs))
+                cands = {c for c in cands if dom_now[c] == dom[old]}
+                if cands:
+                    break
+            if len(cands) == 1:
+                moved[old] = cands.pop()
+    # Follow chains (a term that moved twice) and drop ids that are live again.
+    for old in list(moved):
+        seen = {old}
+        while moved[old] not in live and moved[old] in moved and moved[old] not in seen:
+            seen.add(moved[old])
+            moved[old] = moved[moved[old]]
+    return {o: n for o, n in moved.items() if o not in live and n in live}
+
+
 def prefix2(n: str) -> str:
     return n.replace(" ", "")[:2]
 
@@ -274,11 +361,17 @@ def main() -> None:
             tr_rows.append((i, x["lang"], x["text"], source_ids[x["source"]], x["page"], x["leaf"], hkey or None))
     stmts += inserts("terms", ["id", "en", "en_norm", "prefix2", "domain_id"], term_rows, by_id=True)
     stmts += inserts("translations", ["term_id", "lang_code", "text", "source_id", "page", "leaf", "hkey"], tr_rows, by_id=True)
+    # Earlier seeds to look for moved terms in: the last one, plus any given on the command line
+    # (e.g. one from git history).
+    bases = [p.read_text() for p in [DATA / "seed.sql", *map(Path, sys.argv[1:])] if p.exists()]
+    moved = find_moved(bases, term_rows, tr_rows, {i: s for s, i in domain_ids.items()})
+    stmts.insert(0, "DELETE FROM moved;")
+    stmts += inserts("moved", ["old_id", "new_id"], sorted(moved.items()), by_id=True)
     stmts.append(f"INSERT OR REPLACE INTO meta (key, value) VALUES ('dataVersion', {q(digest)});")
 
     DATA.mkdir(exist_ok=True)
     (DATA / "seed.sql").write_text("\n".join(stmts) + "\n")
-    print(f"{len(term_rows)} terms, {len(tr_rows)} translations, {len(domains)} domains → data/seed.sql (v {digest})")
+    print(f"{len(term_rows)} terms, {len(tr_rows)} translations, {len(moved)} moved, {len(domains)} domains → data/seed.sql (v {digest})")
 
 
 if __name__ == "__main__":

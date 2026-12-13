@@ -314,7 +314,12 @@ export function createApp(db: Db) {
       )
       .bind(id)
       .first<{ id: number; en: string; en_norm: string; did: number; slug: string; name_en: string; name_hi: string; field: Domain["field"]; dterms: number }>();
-    if (!term) return c.json({ error: "not found" }, 404);
+    if (!term) {
+      // A data fix changed this term's headword and so its id (pipeline/schema/0006_moved.sql).
+      const to = await db.prepare("SELECT new_id AS id FROM moved WHERE old_id = ?").bind(id).first<{ id: number }>();
+      if (to) return c.redirect(`/api/term/${to.id}?${new URL(c.req.url).searchParams}`, 301);
+      return c.json({ error: "not found" }, 404);
+    }
 
     const tr = await db
       .prepare(
