@@ -34,7 +34,7 @@ export function LangPicker({ meta }: { meta: Meta | null }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-8 items-center gap-2 border border-rule px-3 text-sm transition-colors duration-150 hover:bg-ink hover:text-paper"
+        className="flex h-8 items-center gap-1.5 border border-rule px-2.5 text-sm whitespace-nowrap sm:gap-2 sm:px-3 transition-colors duration-150 hover:bg-ink hover:text-paper"
       >
         <span className="label !text-current">EN →</span>
         <span lang={lang} className="font-semibold">

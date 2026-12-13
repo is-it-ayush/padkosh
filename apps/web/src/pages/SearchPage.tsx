@@ -95,7 +95,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
               aria-expanded={showResults && hits.length > 0}
               aria-controls="results"
               aria-activedescendant={hits[active] ? `hit-${hits[active].id}` : undefined}
-              className="w-full min-w-0 bg-transparent text-4xl font-semibold tracking-tight placeholder:text-muted/50 focus:outline-none sm:text-6xl lg:text-display [&::-webkit-search-cancel-button]:hidden"
+              className="w-full min-w-0 bg-transparent text-3xl font-semibold tracking-tight placeholder:text-muted/50 focus:outline-none sm:text-6xl lg:text-display [&::-webkit-search-cancel-button]:hidden"
             />
             <kbd className="mb-2 hidden shrink-0 border border-rule px-1.5 text-2xs text-muted sm:block">/</kbd>
           </div>
@@ -139,15 +139,18 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
             <p className="mt-1 text-3xl font-semibold tabular-nums">{hits.length}</p>
           </div>
           <div className="col-span-12 mt-4 lg:col-span-10 lg:mt-0">
-            <div className="rule-b label grid grid-cols-12 gap-x-6 pb-2">
-              <span className="col-span-1">No.</span>
-              <span className="col-span-5 sm:col-span-4">English</span>
-              <span lang={lang} className="col-span-6 sm:col-span-5">
+            <div className="rule-b label grid grid-cols-[2rem_1fr] gap-x-3 pb-2 sm:grid-cols-12 sm:gap-x-6">
+              <span className="sm:col-span-1">No.</span>
+              <span className="sm:col-span-4">English</span>
+              <span lang={lang} className="hidden sm:col-span-5 sm:block">
                 {langInfo?.native ?? "हिन्दी"}
               </span>
               <span className="hidden sm:col-span-2 sm:block">Domain</span>
             </div>
-            {hits.length === 0 && !loading ? (
+            {hits.length === 0 && loading ? (
+              // Holds the page height while the first shard loads, so the footer doesn't jump.
+              <div aria-hidden className="min-h-[100svh]" />
+            ) : hits.length === 0 ? (
               <p className="py-10 text-muted">
                 Nothing for “{query.trim()}”. Try another spelling, or clear the subject filters.
               </p>
@@ -162,7 +165,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
                     aria-selected={i === active}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => navigate(`/term/${h.id}`)}
-                    className={`group relative grid cursor-pointer grid-cols-12 items-baseline gap-x-6 border-b border-rule/15 py-3 transition-colors duration-100 ${
+                    className={`group relative grid cursor-pointer grid-cols-[2rem_1fr] items-baseline gap-x-3 gap-y-0.5 border-b border-rule/15 py-3 transition-colors duration-100 sm:grid-cols-12 sm:gap-x-6 sm:gap-y-0 ${
                       i === active ? "bg-wash" : ""
                     }`}
                     style={{ animationDelay: `${Math.min(i, 12) * 12}ms` }}
@@ -173,15 +176,15 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
                         i === active ? "opacity-100" : "opacity-0"
                       }`}
                     />
-                    <span className="col-span-1 text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="col-span-5 font-medium sm:col-span-4">
+                    <span className="text-xs text-muted tabular-nums sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-medium sm:col-span-4">
                       <Highlight text={h.en} q={normalised} />
                     </span>
-                    <span lang={lang} className="col-span-6 text-lg sm:col-span-5">
+                    <span lang={lang} className="col-start-2 text-lg sm:col-span-5 sm:col-start-auto">
                       {h.tx[0]}
                       {h.tx.length > 1 && <span className="text-muted">, {h.tx.slice(1).join(", ")}</span>}
                     </span>
-                    <span className="col-span-11 col-start-2 text-xs text-muted sm:col-span-2 sm:col-start-auto">
+                    <span className="col-start-2 text-xs text-muted sm:col-span-2 sm:col-start-auto">
                       {domainById.get(h.domainId)?.nameEn}
                     </span>
                   </li>

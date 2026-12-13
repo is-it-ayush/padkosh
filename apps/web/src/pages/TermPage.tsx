@@ -87,7 +87,7 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
             <p className="label">{langInfo?.name ?? lang}</p>
             {primary ? (
               <>
-                <p lang={lang} className="mt-2 text-5xl leading-tight font-semibold text-signal sm:text-7xl">
+                <p lang={lang} className="mt-2 text-5xl leading-tight font-semibold break-words text-signal sm:text-7xl">
                   {primary.text}
                 </p>
                 {rest.length > 0 && (

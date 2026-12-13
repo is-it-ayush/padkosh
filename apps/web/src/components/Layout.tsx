@@ -35,6 +35,12 @@ function Footer({ meta }: { meta: Meta | null }) {
         <p className="label mb-2">Padkosh</p>
         <p>Standard Hindi words for English scientific and technical terms.</p>
         <p>Terms © CSTT, Ministry of Education, Government of India.</p>
+        <p className="mt-2">
+          Made by{" "}
+          <a className={link} href="https://x.com/is_it_ayush" rel="me">
+            @is_it_ayush
+          </a>
+        </p>
       </div>
       <div className="col-span-12 sm:col-span-6 lg:col-span-3">
         <p className="label mb-2">Source</p>

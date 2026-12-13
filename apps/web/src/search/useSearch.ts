@@ -19,7 +19,8 @@ async function engineFor(version: string, lang: string): Promise<Engine> {
 
 export function useSearch(query: string, lang: string, version: string | undefined, domains: Set<number>) {
   const [hits, setHits] = useState<Hit[]>([]);
-  const [loading, setLoading] = useState(false);
+  // Loading from the first render when the page opens with a query, so the results area is reserved.
+  const [loading, setLoading] = useState(() => prefix2(normalise(query)).length >= 2);
   const [error, setError] = useState<string | null>(null);
   const seq = useRef(0);
   const domainKey = [...domains].sort().join(",");
