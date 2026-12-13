@@ -23,11 +23,12 @@ You can browse each subject A–Z, save terms and download them as CSV, or pick 
 | Learner's Glossary of History | 923 |
 | Space Science | 8,297 |
 | Comprehensive Glossary: Sciences, Vol. 1 (A–K), 1994 | 52,840 |
+| Comprehensive Glossary: Sciences, Vol. 2 (L–Z), 1994 | 60,325 |
 | Comprehensive Glossary: Humanities and Social Sciences, Vol. 1 (A–K), 1973 | 24,977 |
 | Comprehensive Glossary: Humanities and Social Sciences, Vol. 2 (L–Z), 1973 | 16,924 |
 | Glossary of Designational Terms | 1,543 |
 
-After merging duplicates within each subject: 126,096 terms and 151,591 Hindi equivalents. The
+After merging duplicates within each subject: 186,006 terms and 219,387 Hindi equivalents. The
 comprehensive glossaries tag each term with a subject code, so their terms are filed under physics,
 economics, psychology and so on.
 
@@ -35,14 +36,17 @@ The only source is the Internet Archive; each glossary's item is listed in
 [`pipeline/sources.json`](pipeline/sources.json). Nothing is scraped from CSTT or the Shabd portal.
 The fetcher downloads each file once, straight from the server that holds the item.
 
+Sciences Vol. 2 is the exception to "download the OCR": the archive's text layer reads its Hindi as
+Cyrillic. I OCR its page images (the item's `_jp2.zip`) myself with Tesseract, in Docker:
+`sh pipeline/ocr/run.sh sci-2` (about 6 s a page, so a couple of hours on a laptop).
+
 Not here yet:
-- **Sciences Vol. 2 (L–Z):** the only scan has its Hindi read as Cyrillic, so it can't be used.
 - **Consolidated Glossary of Administrative Terms:** parsed, but too many entries come out wrong
   (about one in three), so it is held back for now.
 
 The pages are rebuilt from OCR word positions, so there are mistakes. In a check of 90 random pairs
 from the first six glossaries, about 87 were right. The older comprehensive volumes are noisier
-scans: about 4 in 5 entries are fully right, and entries with garbled English are held back rather
+scans: about 4 in 5 entries are fully right (Sciences Vol. 2, from my own OCR, is about the same), and entries with garbled English are held back rather
 than published. Lines the parser couldn't handle go to `pipeline/out/*.review.jsonl`, and fixes go
 in `pipeline/corrections.json`. When in doubt, the printed glossary is the reference.
 

@@ -56,7 +56,7 @@ def main() -> None:
     names = [
         (g.get("item", sources["item"]), g["base"] + suf)
         for g in sources["glossaries"]
-        if not only or g["id"] in only
+        if (not only or g["id"] in only) and "local" not in g
         for suf in sources["files_per_glossary"]
     ]
     servers: dict[str, str] = {}

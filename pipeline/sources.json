@@ -71,6 +71,20 @@
       "strict": true
     },
     {
+      "id": "sci-2",
+      "title": "Comprehensive Glossary of Technical Terms: Sciences, Vol. 2 (L–Z), 1994",
+      "domain": "sciences",
+      "domain_en": "Science (other)",
+      "domain_hi": "विज्ञान (अन्य)",
+      "lang_pair": "en-hi",
+      "item": "cmwb_bruhad-paribhashika-shabda-sangrah-vigyan-comprehensive-glossary-of-technical-te",
+      "base": "sci-2-padkosh-ocr",
+      "local": "ocr/run.sh sci-2",
+      "subject_codes": "sciences",
+      "strip_specks": true,
+      "strict": true
+    },
+    {
       "id": "hum-1",
       "title": "Comprehensive Glossary of Technical Terms: Humanities and Social Sciences, Vol. 1 (A–K), 1973",
       "domain": "humanities",
@@ -126,7 +140,7 @@
     "_hocr.html",
     "_page_numbers.json"
   ],
-  "_doc": "Each glossary comes from the Internet Archive item `item` (default: the top-level item), files `base` + files_per_glossary.",
+  "_doc": "Each glossary comes from the Internet Archive item `item` (default: the top-level item), files `base` + files_per_glossary. A glossary with `local` is not fetched: its hOCR is made here by that command (Tesseract on the archive's page images), because the archive's own OCR of it is unusable.",
   "subjects": {
     "sciences": {
       "Bot": {
