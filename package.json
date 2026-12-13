@@ -1,0 +1,19 @@
+{
+  "name": "viswakosh",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @viswakosh/web --filter @viswakosh/worker dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && python3 -I -m pytest -q pipeline/tests",
+    "data:fetch": "python3 -I pipeline/fetch_archive.py",
+    "data:parse": "python3 -I pipeline/parse_archive.py && python3 -I pipeline/build_sql.py",
+    "db:migrate:local": "pnpm --filter @viswakosh/worker exec wrangler d1 migrations apply viswakosh --local",
+    "db:seed:local": "pnpm --filter @viswakosh/worker exec wrangler d1 execute viswakosh --local --file ../pipeline/out/seed.sql",
+    "db:migrate:remote": "pnpm --filter @viswakosh/worker exec wrangler d1 migrations apply viswakosh --remote",
+    "db:seed:remote": "pnpm --filter @viswakosh/worker exec wrangler d1 execute viswakosh --remote --file ../pipeline/out/seed.sql",
+    "deploy": "pnpm --filter @viswakosh/web build && pnpm --filter @viswakosh/worker exec wrangler deploy"
+  }
+}
