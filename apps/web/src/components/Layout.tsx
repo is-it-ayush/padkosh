@@ -22,7 +22,7 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
   const [theme, toggle] = useTheme();
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1440px] flex-col px-5 sm:px-8 lg:px-12">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-signal focus:px-3 focus:py-1 focus:text-white">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-signal focus:px-3 focus:py-1 focus:text-paper">
         Skip to content
       </a>
       <header className="grid-swiss rule-b items-end gap-y-3 pt-6 pb-3">

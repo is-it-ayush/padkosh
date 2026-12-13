@@ -120,7 +120,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
                     aria-pressed={on}
                     onClick={() => toggleDomain(d.slug)}
                     className={`border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
-                      on ? "border-signal bg-signal text-white" : "border-rule hover:bg-ink hover:text-paper"
+                      on ? "border-signal bg-signal text-paper" : "border-rule hover:bg-ink hover:text-paper"
                     }`}
                   >
                     {d.nameEn}

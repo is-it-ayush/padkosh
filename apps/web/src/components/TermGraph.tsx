@@ -505,7 +505,7 @@ export function TermGraph({
             <button
               type="button"
               onClick={() => onOpen(sel.termId!)}
-              className="shrink-0 bg-signal px-3 py-2 text-sm font-semibold text-white"
+              className="shrink-0 bg-signal px-3 py-2 text-sm font-semibold text-paper"
             >
               Open →
             </button>

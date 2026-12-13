@@ -23,7 +23,7 @@
   --color-muted: var(--muted);
   --color-rule: var(--rule);
   --color-wash: var(--wash);
-  --color-signal: #e30613;
+  --color-signal: var(--signal);
 
   --ease-swiss: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -31,9 +31,11 @@
 :root {
   --paper: #f4f2ee;
   --ink: #0e0e0e;
-  --muted: #6b6965;
+  --muted: #63615d;
   --rule: #0e0e0e;
   --wash: #e8e5df;
+  /* text-safe red: 4.5:1 on paper and wash, and with paper-coloured text on it */
+  --signal: #cc0011;
   color-scheme: light;
 }
 
@@ -43,6 +45,7 @@
   --muted: #9a978f;
   --rule: #f4f2ee;
   --wash: #1c1c1b;
+  --signal: #ff5a5f;
   color-scheme: dark;
 }
 
@@ -57,7 +60,7 @@
   }
   ::selection {
     background: var(--color-signal);
-    color: #fff;
+    color: var(--paper);
   }
   :focus-visible {
     outline: 2px solid var(--color-signal);
