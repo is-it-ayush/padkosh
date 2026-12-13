@@ -116,6 +116,24 @@ def strip_stray(en: str) -> str:
     return _STRAY_A.sub("", en)
 
 
+_BREAK = re.compile(r"([A-Za-z]+)- ([a-z]+)")
+
+
+def join_breaks(en: str, vocab: set[str], words: dict[str, int]) -> str:
+    """Undo hyphens left by a line break in the print ("expres- sionism"). Join when the glossaries
+    print the joined word whole; keep the hyphen when they print the hyphenated pair ("commander-in-
+    chief") or both halves are common words ("water- crystal"); otherwise join."""
+    def fix(m: re.Match) -> str:
+        a, b = m.group(1), m.group(2)
+        al = a.lower()
+        if words.get(al + b, 0):
+            return a + b
+        if f"{al}-{b}" in vocab or (words.get(al, 0) >= 3 and words.get(b, 0) >= 3):
+            return f"{a}-{b}"
+        return a + b
+    return _BREAK.sub(fix, en)
+
+
 def fix_words(en: str, words: dict[str, str]) -> str:
     """Replace OCR-misspelt words (corrections.json en_words), keeping everything around them."""
     if not words:
@@ -167,6 +185,18 @@ def main() -> None:
     fields: dict[str, str] = sources.get("fields", {})
     source_ids = {g["id"]: i + 1 for i, g in enumerate(sources["glossaries"])}
 
+    # Hyphenated pairs and whole words the glossaries print, to tell a real hyphen from a line break.
+    vocab: set[str] = set()
+    whole: dict[str, int] = {}
+    for g in live:
+        path = OUT / f"{g['id']}.parsed.jsonl"
+        if path.exists():
+            for line in path.read_text().splitlines():
+                en = json.loads(line)["en"].lower()
+                vocab.update(f"{a}-{b}" for a, b in re.findall(r"(?=(?<![a-z])([a-z]+)-([a-z]+)(?![a-z]))", en))
+                for w in re.findall(r"(?<![-a-z])[a-z]{2,}(?![-a-z])", en):
+                    whole[w] = whole.get(w, 0) + 1
+
     terms: dict[tuple[str, str], dict] = {}
     for g in live:
         path = OUT / f"{g['id']}.parsed.jsonl"
@@ -176,7 +206,7 @@ def main() -> None:
             r = json.loads(line)
             if any(rx.search(r["en"]) for rx in drop_re):
                 continue
-            en = fix_words(strip_stray(en_fix.get(r["en"], r["en"])), en_words)
+            en = fix_words(join_breaks(strip_stray(en_fix.get(r["en"], r["en"])), vocab, whole), en_words)
             n = norm_en(en)
             if not n or n in drop:
                 continue
