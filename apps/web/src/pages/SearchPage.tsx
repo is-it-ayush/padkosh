@@ -44,13 +44,11 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
     list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
   }, [active]);
 
-  const toggleDomain = (slug: string) => {
-    const next = new Set(domainSlugs);
-    if (next.has(slug)) next.delete(slug);
-    else next.add(slug);
+  // one subject at a time from the menu; ?d= still accepts a comma list
+  const setDomain = (slug: string) => {
     const p = new URLSearchParams();
     if (query) p.set("q", query);
-    if (next.size) p.set("d", [...next].join(","));
+    if (slug) p.set("d", slug);
     navigate(`/?${p.toString()}`, { replace: true });
   };
 
@@ -121,29 +119,28 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
                 or type in <span lang="hi">हिन्दी</span>
               </span>
             )}
+            {meta && (
+              <label className="flex items-center gap-2">
+                <span className="sr-only">Subject</span>
+                <select
+                  value={[...domainSlugs][0] ?? ""}
+                  onChange={(e) => setDomain(e.target.value)}
+                  className={`max-w-56 cursor-pointer border-b bg-transparent py-0.5 pr-1 text-sm transition-colors hover:text-ink focus:outline-none focus-visible:border-signal ${
+                    domainSlugs.size ? "border-signal font-semibold text-signal" : "border-rule"
+                  }`}
+                >
+                  <option value="" className="bg-paper text-ink">All subjects</option>
+                  {meta.domains.map((d) => (
+                    <option key={d.slug} value={d.slug} className="bg-paper text-ink">
+                      {d.nameEn} ({d.terms.toLocaleString("en-IN")})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             {loading && <span className="text-signal">loading index…</span>}
             {error && <span className="text-signal">Couldn’t load: {error}</span>}
           </div>
-          {meta && (
-            <div role="group" aria-label="Filter by domain" className="mt-5 flex flex-wrap gap-2">
-              {meta.domains.map((d) => {
-                const on = domainSlugs.has(d.slug);
-                return (
-                  <button
-                    key={d.slug}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggleDomain(d.slug)}
-                    className={`border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
-                      on ? "border-signal bg-signal text-paper" : "border-rule hover:bg-ink hover:text-paper"
-                    }`}
-                  >
-                    {d.nameEn}
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
       </section>
 
@@ -294,21 +291,28 @@ function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => voi
         </div>
       </div>
       <div className="col-span-12 sm:col-span-6 lg:col-span-5">
-        <p className="label rule-b pb-2">Domains</p>
+        <p className="label rule-b pb-2">Largest subjects</p>
         <ol>
-          {(meta?.domains ?? []).map((d, i) => (
-            <li key={d.slug} className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-3 border-b border-rule/15 py-3">
-              <span className="text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <Link href={`/domains/${d.slug}`} className="group">
-                <span className="font-medium group-hover:text-signal">{d.nameEn}</span>{" "}
-                <span lang="hi" className="text-muted">
-                  {d.nameHi}
-                </span>
-              </Link>
-              <span className="tabular-nums">{d.terms.toLocaleString("en-IN")}</span>
-            </li>
-          ))}
+          {[...(meta?.domains ?? [])]
+            .sort((a, b) => b.terms - a.terms)
+            .slice(0, 6)
+            .map((d) => (
+              <li key={d.slug} className="border-b border-rule/15">
+                <Link href={`/domains/${d.slug}`} className="group flex items-baseline justify-between gap-3 py-3">
+                  <span>
+                    <span className="font-medium group-hover:text-signal">{d.nameEn}</span>{" "}
+                    <span lang="hi" className="text-muted">
+                      {d.nameHi}
+                    </span>
+                  </span>
+                  <span className="text-muted tabular-nums">{d.terms.toLocaleString("en-IN")}</span>
+                </Link>
+              </li>
+            ))}
         </ol>
+        <Link href="/domains" className="label mt-4 inline-block hover:text-signal">
+          All {meta?.domains.length ?? ""} subjects →
+        </Link>
       </div>
     </section>
   );
