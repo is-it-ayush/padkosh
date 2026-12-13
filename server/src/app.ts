@@ -425,12 +425,16 @@ export function createApp(db: Db) {
       neighbours = [...neighbours, ...extra.sort((a, b) => b.sharedHi.length - a.sharedHi.length).slice(0, 40 - neighbours.length)];
     }
 
+    // The viewer highlights this word on the scan (archive.org's search inside, ?q=). The longest
+    // word of the headword is the one least likely to also match its neighbours on the page.
+    const find = term.en_norm.split(" ").reduce((a, w) => (w.length > a.length && /^[a-z]+$/.test(w) ? w : a), "");
+    const q = find.length >= 3 ? `?q=${encodeURIComponent(find)}` : "";
     const translations: Translation[] = tr.results.map((r) => ({
       lang: r.lang,
       text: r.text,
       page: r.page,
       source: { slug: r.slug, title: r.title, url: r.url },
-      scan: r.scanUrl && r.leaf != null ? r.scanUrl.replace("{n}", String(r.leaf)) : null,
+      scan: r.scanUrl && r.leaf != null ? r.scanUrl.replace("{n}", String(r.leaf)) + q : null,
       noisy: r.noisy === 1,
       doubt: r.doubt,
     }));
