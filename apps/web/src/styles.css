@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Swiss tokens ----------
+   One typeface family per script, a strict scale, an 8px rhythm,
+   black on paper, and a single signal colour. */
+@theme {
+  --font-sans: "Inter Variable", "Noto Sans Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-indic: "Noto Sans Devanagari Variable", "Inter Variable", sans-serif;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-display: 4.5rem;
+  --text-display--line-height: 1;
+  --text-mega: 9rem;
+  --text-mega--line-height: 0.88;
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-wash: var(--wash);
+  --color-signal: #e30613;
+
+  --ease-swiss: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root {
+  --paper: #f4f2ee;
+  --ink: #0e0e0e;
+  --muted: #6b6965;
+  --rule: #0e0e0e;
+  --wash: #e8e5df;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0e0e0e;
+  --ink: #f4f2ee;
+  --muted: #9a978f;
+  --rule: #f4f2ee;
+  --wash: #1c1c1b;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11", "tnum";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+  [lang="hi"] {
+    font-family: var(--font-indic);
+  }
+}
+
+@layer components {
+  /* the 12-column page grid */
+  .grid-swiss {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+  .label {
+    font-size: var(--text-2xs);
+    line-height: var(--text-2xs--line-height);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rule-t {
+    border-top: 1px solid var(--rule);
+  }
+  .rule-b {
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 220ms var(--ease-swiss) backwards;
+}
