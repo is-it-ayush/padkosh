@@ -141,10 +141,15 @@ def prefix2(n: str) -> str:
     return n.replace(" ", "")[:2]
 
 
+# A half nasal before a consonant of its own class is written either way: चन्द्र = चंद्र.
+_HALF_NASAL = re.compile("ङ्(?=[क-ङ])|ञ्(?=[च-ञ])|ण्(?=[ट-ण])|न्(?=[त-न])|म्(?=[प-म])")
+
+
 def norm_hi(s: str) -> str:
     """Must stay identical to normaliseHi in packages/shared/src/hindi.ts."""
     s = unicodedata.normalize("NFC", unicodedata.normalize("NFD", s).replace("\u093c", ""))
     s = s.replace("\u0901", "\u0902").replace("\u200c", "").replace("\u200d", "")
+    s = _HALF_NASAL.sub("\u0902", s)
     return re.sub(r"[^\u0900-\u0963\u0966-\u097f0-9]+", " ", s).strip()
 
 

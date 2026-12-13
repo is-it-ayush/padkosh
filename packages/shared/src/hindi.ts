@@ -1,5 +1,6 @@
 /**
- * Normalise Hindi (Devanagari) text for matching: no nukta, chandrabindu as anusvara, no joiners,
+ * Normalise Hindi (Devanagari) text for matching: no nukta, chandrabindu as anusvara, a half nasal
+ * before a consonant of its own class as anusvara (चन्द्र = चंद्र, सम्बन्ध = संबंध), no joiners,
  * punctuation as spaces. Must stay identical to `norm_hi` in pipeline/build_sql.py
  * (both are tested against hindi.fixtures.json).
  */
@@ -9,6 +10,7 @@ export function normaliseHi(s: string): string {
     .replace(/़/g, "")
     .normalize("NFC")
     .replace(/ँ/g, "ं")
+    .replace(/ङ्(?=[क-ङ])|ञ्(?=[च-ञ])|ण्(?=[ट-ण])|न्(?=[त-न])|म्(?=[प-म])/g, "ं")
     .replace(/[‌‍]/g, "")
     .replace(/[^ऀ-ॣ०-ॿ0-9]+/g, " ")
     .trim();
