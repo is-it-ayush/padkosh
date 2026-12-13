@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useRoute } from "wouter";
 import type { Meta } from "@padkosh/shared";
-import { useTheme } from "../lib/prefs";
+import { useColour, useTheme } from "../lib/prefs";
 import { HANDLE, REPO, tweetMe, tweetShare } from "../lib/social";
 import { LangPicker } from "./LangPicker";
 
@@ -70,6 +70,7 @@ function Footer({ meta }: { meta: Meta | null }) {
 
 export function Layout({ meta, children }: { meta: Meta | null; children: ReactNode }) {
   const [theme, toggle] = useTheme();
+  const [colour, toggleColour] = useColour();
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1440px] flex-col px-5 sm:px-8 lg:px-12">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-signal focus:px-3 focus:py-1 focus:text-paper">
@@ -90,6 +91,22 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
         </nav>
         <div className="col-span-5 flex items-center justify-end gap-3 sm:col-span-4">
           <LangPicker meta={meta} />
+          <button
+            type="button"
+            onClick={toggleColour}
+            aria-label={colour === "plain" ? "Switch to full colours" : "Switch to simple colours"}
+            title={colour === "plain" ? "Full colours" : "Simple colours"}
+            className="grid size-8 place-items-center border border-rule transition-colors duration-150 hover:bg-wash"
+          >
+            {colour === "plain" ? (
+              <span aria-hidden className="grid size-3.5 grid-cols-2">
+                <span className="bg-[#c2006b]" />
+                <span className="bg-[#ffa62b]" />
+              </span>
+            ) : (
+              <span aria-hidden className="size-3.5 border border-ink" />
+            )}
+          </button>
           <button
             type="button"
             onClick={toggle}

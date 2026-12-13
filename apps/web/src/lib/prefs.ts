@@ -29,6 +29,23 @@ export const themeStore = persisted<"light" | "dark">(
   typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light",
 );
 
+export const colourStore = persisted<"rang" | "plain">(
+  "pk:colour",
+  typeof document !== "undefined" && document.documentElement.classList.contains("plain") ? "plain" : "rang",
+);
+
+export function useColour(): ["rang" | "plain", () => void] {
+  const c = useSyncExternalStore(colourStore.subscribe, colourStore.get);
+  return [
+    c,
+    () => {
+      const next = c === "plain" ? "rang" : "plain";
+      document.documentElement.classList.toggle("plain", next === "plain");
+      colourStore.set(next);
+    },
+  ];
+}
+
 export function useLang(): [string, (l: string) => void] {
   return [useSyncExternalStore(langStore.subscribe, langStore.get), langStore.set];
 }

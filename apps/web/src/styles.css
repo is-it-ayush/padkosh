@@ -6,7 +6,10 @@
 
 /* ---------- Swiss tokens ----------
    One typeface family per script, a strict scale, an 8px rhythm,
-   black on paper, and a single signal colour. */
+   black on paper, and a single signal colour.
+   On top of that, "rang": a few big flat blocks in rani pink, kesar saffron and hara green,
+   the way a film poster or a painted truck uses colour. `.plain` (a saved setting) turns the
+   blocks back into plain paper and ink. */
 @theme {
   --font-sans: "Inter Variable", "Noto Sans Devanagari Variable", ui-sans-serif, system-ui, sans-serif;
   --font-indic: "Noto Sans Devanagari Variable", "Inter Variable", sans-serif;
@@ -24,18 +27,37 @@
   --color-rule: var(--rule);
   --color-wash: var(--wash);
   --color-signal: var(--signal);
+  --color-hero: var(--hero);
+  --color-hero-k: var(--hero-k);
+  --color-card: var(--card);
+  --color-card-ink: var(--card-ink);
+  --color-card-term: var(--card-term);
+  --color-band: var(--band);
+  --color-band-ink: var(--band-ink);
+  --color-bar: var(--bar);
+  --color-bar-hover: var(--bar-hover);
 
   --ease-swiss: cubic-bezier(0.2, 0, 0, 1);
 }
 
 :root {
-  --paper: #f4f2ee;
+  --paper: #fcfcfb;
   --ink: #0e0e0e;
   --muted: #63615d;
   --rule: #0e0e0e;
-  --wash: #e8e5df;
+  --wash: #efefed;
   /* text-safe red: 4.5:1 on paper and wash, and with paper-coloured text on it */
   --signal: #cc0011;
+  --hero: #c2006b;
+  --hero-k: #ffffff;
+  --card: #ffa62b;
+  --card-ink: #141012;
+  --card-term: #8a0014;
+  --band: #0f6b4f;
+  --band-ink: #fff6e8;
+  --bar: #c2006b;
+  --bar-hover: #0f6b4f;
+  --pad: 1.25rem;
   color-scheme: light;
 }
 
@@ -46,7 +68,26 @@
   --rule: #f4f2ee;
   --wash: #1c1c1b;
   --signal: #ff5a5f;
+  --hero: #a8005c;
+  --card: #f59a1f;
+  --band: #0d5c44;
+  --bar: #e0167f;
+  --bar-hover: #1f9a72;
   color-scheme: dark;
+}
+
+/* simple colours: paper, ink and the red signal only */
+.plain {
+  --hero: transparent;
+  --hero-k: var(--signal);
+  --card: transparent;
+  --card-ink: var(--ink);
+  --card-term: var(--signal);
+  --band: transparent;
+  --band-ink: var(--muted);
+  --bar: var(--ink);
+  --bar-hover: var(--signal);
+  --pad: 0;
 }
 
 @layer base {
@@ -85,6 +126,10 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+  /* a flat block of colour; no padding in simple colours, so text stays on the grid */
+  .slab {
+    padding: var(--pad);
   }
   .rule-t {
     border-top: 1px solid var(--rule);

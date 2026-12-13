@@ -4,17 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Translate apps write एल्गोरिदम. The standard Hindi term is कलन विधि. Look up the official Hindi word for English scientific and technical terms, from CSTT glossaries." />
-    <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Padkosh · पदकोश</title>
     <script>
-      // apply theme before paint
+      // apply theme and colours before paint
       try {
         const t = localStorage.getItem("pk:theme");
         const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", dark);
+        document.documentElement.classList.toggle("plain", localStorage.getItem("pk:colour") === "plain");
       } catch {}
     </script>
   </head>
