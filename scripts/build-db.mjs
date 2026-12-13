@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { normaliseHi } from "../packages/shared/src/hindi.ts";
-import { romanKey, romanShard } from "../packages/shared/src/roman.ts";
+import { englishSoundKey, romanKey, romanShard, soundSkeleton } from "../packages/shared/src/roman.ts";
 
 const out = process.argv[2] ?? "data/padkosh.db";
 const tmp = `${out}.tmp`;
@@ -26,6 +26,19 @@ for (const { lang, text, id } of db.prepare("SELECT lang_code AS lang, text, ter
     if (k) addRoman.run(lang, k, id);
   }
 }
+// English headwords by sound, for /api/check.
+const addSound = db.prepare("INSERT OR IGNORE INTO ekeys (skel, k, term_id) VALUES (?, ?, ?)");
+for (const { id, en } of db.prepare("SELECT id, en_norm AS en FROM terms WHERE en_norm NOT LIKE '% %' AND length(en_norm) >= 4").iterate()) {
+  const k = englishSoundKey(en);
+  const skel = soundSkeleton(k);
+  if (skel.length >= 3) addSound.run(skel, k, id);
+}
+// Readings that may be wrong (see pipeline/schema/0005_check_text.sql). Only flagged, never edited.
+db.exec(`UPDATE translations SET doubt = 'letters' WHERE text GLOB '*[A-Za-z0-9]*'`);
+db.exec(`CREATE TEMP TABLE one AS SELECT tr.id, t.en_norm AS en, tr.text FROM terms t JOIN translations tr ON tr.term_id = t.id WHERE t.en_norm NOT LIKE '% %'`);
+db.exec(`CREATE INDEX temp.one_en ON one (en)`);
+db.exec(`UPDATE translations SET doubt = 'longer' WHERE doubt IS NULL AND id IN (
+  SELECT a.id FROM one a JOIN one b ON b.en = a.en AND b.id <> a.id AND b.text <> a.text AND a.text LIKE '% ' || b.text)`);
 db.exec("COMMIT");
 db.exec("ANALYZE");
 db.exec("VACUUM");

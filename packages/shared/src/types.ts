@@ -49,7 +49,11 @@ export interface Translation {
   scan: string | null;
   /** From a volume whose OCR is noticeably rough, so worth checking against the scan. */
   noisy: boolean;
+  /** This reading may be wrong (see pipeline/schema/0005_check_text.sql); the text is as read. */
+  doubt: Doubt | null;
 }
+
+export type Doubt = "letters" | "longer";
 
 export interface TermDetail {
   id: number;
@@ -100,4 +104,23 @@ export interface PickedTerm {
   en: string;
   text: string;
   domain: { slug: string; nameEn: string };
+}
+
+/** A word in checked text that looks like English spelled out (or written in English letters). */
+export interface CheckMatch {
+  /** The word as it appears in the text. */
+  word: string;
+  /** "sound": English spelled out in the script; "english": an English headword as is. */
+  kind: "sound" | "english";
+  en: string;
+  /** The term to link to. */
+  id: number;
+  domain: string;
+  /** CSTT's terms for it, exactly as published (several subjects may differ). */
+  terms: string[];
+}
+
+export interface CheckResponse {
+  lang: string;
+  matches: CheckMatch[];
 }

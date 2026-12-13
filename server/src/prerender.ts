@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import type { Browse, Meta } from "@padkosh/shared";
 import { createApp } from "./app";
 import { openDb } from "./db";
-import { aboutPage, browsePath, domainsPage, homePage, notFoundPage, renderHtml, savedPage } from "./html";
+import { aboutPage, browsePath, checkPage, domainsPage, homePage, notFoundPage, renderHtml, savedPage } from "./html";
 
 const [dbPath, templatePath, out, site] = process.argv.slice(2) as [string, string, string, string];
 if (!site) throw new Error("usage: prerender <db> <template> <out> <site>");
@@ -14,7 +14,7 @@ const template = readFileSync(templatePath, "utf8");
 const app = createApp(db);
 const meta = (await (await app.request("/api/meta")).json()) as Meta;
 
-const pages = { "index.html": homePage(site, meta), "domains.html": domainsPage(meta), "about.html": aboutPage(meta), "saved.html": savedPage(meta), "404.html": notFoundPage(meta) };
+const pages = { "index.html": homePage(site, meta), "domains.html": domainsPage(meta), "about.html": aboutPage(meta), "check.html": checkPage(meta), "saved.html": savedPage(meta), "404.html": notFoundPage(meta) };
 for (const [file, page] of Object.entries(pages)) writeFileSync(`${out}/${file}`, renderHtml(template, site, page));
 
 const { results: ids } = await db.prepare("SELECT id FROM terms ORDER BY id").all<{ id: number }>();
@@ -26,7 +26,7 @@ for (const d of meta.domains) {
     for (let page = 1; page <= Math.ceil(n / 200); page++) browse.push(browsePath({ ...b, letter, page }));
   }
 }
-const urls = ["/", "/domains", "/about", ...browse, ...ids.map((r) => `/term/${r.id}`)];
+const urls = ["/", "/check", "/domains", "/about", ...browse, ...ids.map((r) => `/term/${r.id}`)];
 // Sitemaps hold at most 50,000 URLs each, so split them behind an index.
 const loc = (u: string) => `<loc>${(site + u).replace(/&/g, "&amp;")}</loc>`;
 const PER = 45000;
@@ -63,11 +63,13 @@ The terms were read from scans on the Internet Archive, so some have OCR mistake
 - [Term page](${site}/term/1): one term, its Hindi equivalents, source glossary and page, and related terms
 - [Subject areas](${site}/domains): the glossaries included
 - [Subject A–Z](${site}/domains/computer-science?l=a): \`/domains/{subject}?l={letter}&p={page}\`, a subject's terms by first letter
+- [Check my text](${site}/check): paste Hindi; words that are English spelled out are marked with the standard term
 - [About](${site}/about): sources and accuracy
 
 ## JSON API
 
 - [Metadata](${site}/api/meta): languages, subjects, counts and the data version
+- Check text: \`POST ${site}/api/check\` with \`{"text": "…", "lang": "hi"}\`; returns the words that look like English spelled out, each with CSTT's terms
 - [Term](${site}/api/term/1?lang=hi): \`/api/term/{id}?lang=hi\`, one term with translations, sources and related terms
 - [Shard](${site}/api/shard/hi/al): \`/api/shard/{lang}/{first two letters}\`, every term starting with those letters
 - [Hindi shard](${site}/api/hshard/hi/%E0%A4%95%E0%A4%B2): \`/api/hshard/{lang}/{first two Hindi letters}\`, every term with a Hindi equivalent starting with them (कल here)

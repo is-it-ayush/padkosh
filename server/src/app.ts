@@ -1,6 +1,9 @@
 import { Hono, type Context } from "hono";
 import type {
   Browse,
+  CheckMatch,
+  CheckResponse,
+  Doubt,
   Domain,
   Language,
   Meta,
@@ -12,7 +15,7 @@ import type {
   TermResponse,
   Translation,
 } from "@padkosh/shared";
-import { hiKey, normalise, normaliseHi, romanisable } from "@padkosh/shared";
+import { hiKey, normalise, normaliseHi, romanisable, romanKey, soundSkeleton } from "@padkosh/shared";
 import type { Db } from "./db";
 
 const SEP = "\u001f";
@@ -23,6 +26,27 @@ const STOP = new Set(["of", "the", "and", "for", "in", "on", "to", "a", "an", "b
 const STOP_HI = new Set(["का", "की", "के", "और", "में", "से", "को", "या", "एवं", "तथा", "पर", "है", "लिए", "द्वारा"]);
 const PAGE = 200;
 const LANG = /^[a-z]{2,3}$/;
+
+const MAX_CHECK = 20_000;
+/** How far apart two sound keys may be, as a share of the longer one, and still count as the same word. */
+const NEAR = 0.3;
+
+function distance(a: string, b: string): number {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j]! + 1, row[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = row;
+  }
+  return prev[b.length]!;
+}
+
+/** Distinct values, the most frequent first (ties keep their order). */
+function byCount(list: string[]): string[] {
+  const n = new Map<string, number>();
+  for (const x of list) n.set(x, (n.get(x) ?? 0) + 1);
+  return [...n.keys()].sort((a, b) => n.get(b)! - n.get(a)!);
+}
 
 /** FNV-1a, so the same seed (a date) always picks the same term. */
 function hash(s: string): number {
@@ -134,6 +158,75 @@ export function createApp(db: Db) {
     return json(shard, await versioned(c));
   });
 
+  // Check my text: words that look like English spelled out in the script (कैटलिस्ट), or English
+  // headwords written as is, with CSTT's terms for them. Nothing is stored.
+  app.post("/api/check", async (c) => {
+    const body = await c.req.json<{ text?: unknown; lang?: unknown }>().catch(() => null);
+    const text = typeof body?.text === "string" ? body.text.slice(0, MAX_CHECK) : "";
+    const lang = typeof body?.lang === "string" && LANG.test(body.lang) ? body.lang : "hi";
+    const out: CheckResponse = { lang, matches: [] };
+    if (!romanisable(lang)) return c.json(out, 200, { "cache-control": "no-store" });
+
+    const tokens = [...new Set(text.match(/[\p{L}\p{M}]+/gu) ?? [])].slice(0, 3000);
+    const native = tokens.filter((w) => romanKey(w, lang) !== "");
+    const known = db.prepare("SELECT 1 AS x FROM hwords WHERE lang_code = ?1 AND word = ?2 LIMIT 1");
+    const near = db.prepare("SELECT e.k, e.term_id AS id, t.en_norm AS en FROM ekeys e JOIN terms t ON t.id = e.term_id WHERE e.skel = ?1");
+    const exact = db.prepare("SELECT id FROM terms WHERE en_norm = ?1");
+    const terms = db.prepare(
+      `SELECT t.id, t.en, t.en_norm AS norm, d.name_en AS domain, d.field, group_concat(tr.text, ?3) AS tx
+       FROM terms t JOIN domains d ON d.id = t.domain_id
+       JOIN translations tr ON tr.term_id = t.id AND tr.lang_code = ?1 AND tr.doubt IS NULL
+       WHERE t.id IN (SELECT value FROM json_each(?2))
+       GROUP BY t.id`,
+    );
+
+    const describe = async (word: string, kind: CheckMatch["kind"], ids: number[]): Promise<CheckMatch | null> => {
+      const { results } = await terms
+        .bind(lang, JSON.stringify(ids), SEP)
+        .all<{ id: number; en: string; norm: string; domain: string; field: string; tx: string }>();
+      if (!results.length) return null;
+      const rows = results.map((r) => ({ ...r, list: r.tx.split(SEP) }));
+      // CSTT itself writes it this way somewhere, so it is a real term as published.
+      if (rows.some((r) => r.list.some((t) => t.split(/\s+/).includes(word)))) return null;
+      rows.sort((a, b) => Number(a.field === "humanities") - Number(b.field === "humanities") || a.id - b.id);
+      const first = rows[0]!;
+      return { word, kind, en: first.en, id: first.id, domain: first.domain, terms: byCount(rows.flatMap((r) => r.list)).slice(0, 3) };
+    };
+
+    for (const word of tokens) {
+      let match: CheckMatch | null = null;
+      if (/^[a-z]+$/i.test(word)) {
+        // English left as is in a text that is otherwise in the script.
+        if (word.length < 4 || !native.length) continue;
+        const { results } = await exact.bind(word.toLowerCase()).all<{ id: number }>();
+        if (results.length) match = await describe(word, "english", results.map((r) => r.id));
+      } else {
+        if (await known.bind(lang, normaliseHi(word)).first()) continue; // a word CSTT uses
+        const k = romanKey(word, lang);
+        const skel = soundSkeleton(k);
+        if (skel.length < 3) continue;
+        const { results } = await near.bind(skel).all<{ k: string; id: number; en: string }>();
+        // Group by headword; closest in sound first, then one spelled exactly as it sounds ("sort",
+        // not "short", for सॉर्ट), then the one more subjects use.
+        const groups = new Map<string, { k: string; ids: number[] }>();
+        for (const r of results) {
+          const g = groups.get(r.en);
+          if (g) g.ids.push(r.id);
+          else groups.set(r.en, { k: r.k, ids: [r.id] });
+        }
+        const best = [...groups]
+          .map(([en, g]) => ({ ids: g.ids, d: distance(k, g.k) / Math.max(k.length, g.k.length), spelt: k === en.replace(/[^a-z]/g, "") }))
+          .sort((a, b) => a.d - b.d || Number(b.spelt) - Number(a.spelt) || b.ids.length - a.ids.length)[0];
+        // Short words need an exact match, and a loose match needs a headword in more than one
+        // subject: ordinary Hindi words otherwise collide with rare English ones.
+        const ok = best && (skel.length >= 4 ? best.d <= NEAR && (best.d <= 0.15 || best.ids.length > 1) : best.d === 0);
+        if (ok) match = await describe(word, "sound", best.ids);
+      }
+      if (match) out.matches.push(match);
+    }
+    return c.json(out, 200, { "cache-control": "no-store" });
+  });
+
   // A subject's terms by first letter, a page at a time. No letter: the subject's first one.
   app.get("/api/browse/:slug/:letter?", async (c) => {
     const asked = c.req.param("letter");
@@ -225,9 +318,9 @@ export function createApp(db: Db) {
 
     const tr = await db
       .prepare(
-        `SELECT tr.lang_code AS lang, tr.text, tr.page, tr.leaf, s.slug, s.title, s.url, s.scan_url AS scanUrl, s.noisy
+        `SELECT tr.lang_code AS lang, tr.text, tr.page, tr.leaf, s.slug, s.title, s.url, s.scan_url AS scanUrl, s.noisy, tr.doubt
          FROM translations tr JOIN sources s ON s.id = tr.source_id
-         WHERE tr.term_id = ? ORDER BY tr.lang_code = ? DESC, tr.id`,
+         WHERE tr.term_id = ? ORDER BY tr.lang_code = ? DESC, tr.doubt IS NOT NULL, tr.id`,
       )
       .bind(id, lang)
       .all<{
@@ -240,6 +333,7 @@ export function createApp(db: Db) {
         url: string;
         scanUrl: string | null;
         noisy: number;
+        doubt: Doubt | null;
       }>();
 
     // the same headword in other subjects
@@ -338,6 +432,7 @@ export function createApp(db: Db) {
       source: { slug: r.slug, title: r.title, url: r.url },
       scan: r.scanUrl && r.leaf != null ? r.scanUrl.replace("{n}", String(r.leaf)) : null,
       noisy: r.noisy === 1,
+      doubt: r.doubt,
     }));
     const body: TermResponse = {
       term: {

@@ -100,6 +100,16 @@ export function aboutPage(meta: Meta): Page {
   };
 }
 
+export function checkPage(meta: Meta): Page {
+  return {
+    path: "/check",
+    title: `Check my text · ${SITE_NAME}`,
+    description:
+      "Paste Hindi from a translate app or an AI. Padkosh marks the words that are English spelled out, like एल्गोरिदम, and shows the standard CSTT term for each.",
+    data: { meta },
+  };
+}
+
 export function savedPage(meta: Meta): Page {
   return { path: "/saved", title: `Saved terms · ${SITE_NAME}`, description: DESCRIPTION, noindex: true, data: { meta } };
 }

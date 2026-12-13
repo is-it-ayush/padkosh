@@ -85,6 +85,7 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
         </Link>
         <nav aria-label="Primary" className="order-last col-span-12 flex gap-6 sm:order-none sm:col-span-4">
           <NavLink href="/">Search</NavLink>
+          <NavLink href="/check">Check</NavLink>
           <NavLink href="/domains">Subjects</NavLink>
           <NavLink href="/saved">Saved</NavLink>
           <NavLink href="/about">About</NavLink>

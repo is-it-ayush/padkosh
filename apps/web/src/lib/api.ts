@@ -1,4 +1,4 @@
-import type { Browse, Meta, PickedTerm, Shard, TermResponse } from "@padkosh/shared";
+import type { Browse, CheckResponse, Meta, PickedTerm, Shard, TermResponse } from "@padkosh/shared";
 import { createStore, delMany, get, keys, set } from "idb-keyval";
 import { boot } from "./boot";
 
@@ -71,4 +71,15 @@ export function fetchBrowse(slug: string, letter: string | null, page: number, l
 /** The same seed gives the same term; leave it out for a random one. */
 export function fetchPick(seed?: string): Promise<PickedTerm> {
   return json<PickedTerm>(seed ? `/api/pick?seed=${encodeURIComponent(seed)}` : `/api/pick?r=${Math.random().toString(36).slice(2)}`);
+}
+
+/** Words in the text that look like English spelled out, with CSTT's terms. The text is not stored. */
+export async function checkText(text: string, lang: string): Promise<CheckResponse> {
+  const res = await fetch("/api/check", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text, lang }),
+  });
+  if (!res.ok) throw new Error(`${res.status} /api/check`);
+  return (await res.json()) as CheckResponse;
 }

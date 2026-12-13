@@ -109,3 +109,33 @@ export function romanShard(key: string): string {
   const k = key.replace(/ /g, "").slice(0, 2);
   return k.length === 2 ? k : "";
 }
+
+/**
+ * Sound key of an English word as it is said, so it can be compared with the same word spelled out
+ * in an Indian script ("catalyst" and कैटलिस्ट). Rough English spelling rules, then romanKeyLatin.
+ */
+export function englishSoundKey(en: string): string {
+  return romanKeyLatin(
+    en
+      .toLowerCase()
+      .replace(/[ts]ion\b/g, "shan")
+      .replace(/ck/g, "k")
+      .replace(/c(?=[eiy])/g, "s")
+      .replace(/c/g, "k")
+      .replace(/qu/g, "kv")
+      .replace(/y/g, "i")
+      .replace(/gh/g, "g")
+      .replace(/([^aeiou])e\b/g, "$1"), // silent final e
+  );
+}
+
+/** Consonants only, with voicing folded (t/d, k/g, p/b, c/j): the coarse key both sides are looked up by. */
+export function soundSkeleton(key: string): string {
+  return key
+    .replace(/[aeiouy ]/g, "")
+    .replace(/d/g, "t")
+    .replace(/g/g, "k")
+    .replace(/b/g, "p")
+    .replace(/j/g, "c")
+    .replace(/(.)\1+/g, "$1");
+}
