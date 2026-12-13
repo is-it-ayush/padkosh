@@ -1,4 +1,4 @@
-import type { Meta, Shard, TermResponse } from "@padkosh/shared";
+import type { Browse, Meta, PickedTerm, Shard, TermResponse } from "@padkosh/shared";
 import { createStore, get, set } from "idb-keyval";
 import { boot } from "./boot";
 
@@ -26,8 +26,9 @@ const shardMemo = new Map<string, Promise<Shard>>();
  * Cached in memory and in IndexedDB, keyed by data version, so each shard is
  * downloaded once per dataset release.
  */
-export function fetchShard(version: string, lang: string, prefix: string): Promise<Shard> {
-  const key = `${version}:${lang}:${prefix}`;
+export function fetchShard(version: string, lang: string, prefix: string, hindi = false): Promise<Shard> {
+  const kind = hindi ? "hshard" : "shard";
+  const key = `${version}:${kind}:${lang}:${prefix}`;
   let p = shardMemo.get(key);
   if (!p) {
     p = (async () => {
@@ -35,7 +36,7 @@ export function fetchShard(version: string, lang: string, prefix: string): Promi
         const hit = await get<Shard>(key, idb).catch(() => undefined);
         if (hit) return hit;
       }
-      const shard = await json<Shard>(`/api/shard/${lang}/${encodeURIComponent(prefix)}?v=${version}`);
+      const shard = await json<Shard>(`/api/${kind}/${lang}/${encodeURIComponent(prefix)}?v=${version}`);
       if (idb) void set(key, shard, idb).catch(() => undefined);
       return shard;
     })();
@@ -47,4 +48,15 @@ export function fetchShard(version: string, lang: string, prefix: string): Promi
 
 export function fetchTerm(id: number, lang: string, version: string): Promise<TermResponse> {
   return json<TermResponse>(`/api/term/${id}?lang=${lang}&v=${version}`);
+}
+
+/** One page of a subject's A–Z list; no letter gives the subject's first. */
+export function fetchBrowse(slug: string, letter: string | null, page: number, lang: string): Promise<Browse> {
+  const l = letter ? `/${encodeURIComponent(letter)}` : "";
+  return json<Browse>(`/api/browse/${encodeURIComponent(slug)}${l}?p=${page}&lang=${lang}`);
+}
+
+/** The same seed gives the same term; leave it out for a random one. */
+export function fetchPick(seed?: string): Promise<PickedTerm> {
+  return json<PickedTerm>(seed ? `/api/pick?seed=${encodeURIComponent(seed)}` : `/api/pick?r=${Math.random().toString(36).slice(2)}`);
 }

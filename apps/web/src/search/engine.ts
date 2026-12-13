@@ -1,5 +1,5 @@
 import MiniSearch from "minisearch";
-import { normalise, prefix2, type ShardRow } from "@padkosh/shared";
+import { normalise, normaliseHi, prefix2, type ShardRow } from "@padkosh/shared";
 
 export interface Hit {
   id: number;
@@ -18,6 +18,10 @@ interface Doc {
   d: number;
 }
 
+/** "en" matches English headwords; "hi" matches the Hindi terms (searching from Hindi to English). */
+export type Mode = "en" | "hi";
+const norm = (mode: Mode, s: string) => (mode === "hi" ? normaliseHi(s) : normalise(s));
+
 /**
  * Client-side index over the shards loaded so far for one language.
  * Shards are added incrementally; search is prefix + fuzzy over headwords,
@@ -31,6 +35,9 @@ export class Engine {
     processTerm: (t) => t,
   });
   private loaded = new Set<string>();
+  private ids = new Set<number>(); // a term can sit in several Hindi shards, once per translation
+
+  constructor(private mode: Mode = "en") {}
 
   hasShard(prefix: string): boolean {
     return this.loaded.has(prefix);
@@ -39,11 +46,17 @@ export class Engine {
   addShard(prefix: string, rows: ShardRow[]): void {
     if (this.loaded.has(prefix)) return;
     this.loaded.add(prefix);
-    this.ms.addAll(rows.map(([id, en, tx, d]) => ({ id, en, norm: normalise(en), tx, d })));
+    const docs: Doc[] = [];
+    for (const [id, en, tx, d] of rows) {
+      if (this.ids.has(id)) continue;
+      this.ids.add(id);
+      docs.push({ id, en, norm: this.mode === "hi" ? tx.map(normaliseHi).join(" ") : normalise(en), tx, d });
+    }
+    this.ms.addAll(docs);
   }
 
   search(query: string, opts: { domains?: Set<number>; limit?: number } = {}): Hit[] {
-    const q = normalise(query);
+    const q = norm(this.mode, query);
     if (prefix2(q).length < 2) return [];
     const words = q.split(" ");
     const results = this.ms.search(q, {
@@ -54,13 +67,15 @@ export class Engine {
     });
     const hits: Hit[] = [];
     for (const r of results) {
-      const norm = r.norm as string;
       if (opts.domains?.size && !opts.domains.has(r.d as number)) continue;
+      // English: the headword; Hindi: each translation on its own
+      const forms = this.mode === "hi" ? (r.tx as string[]).map(normaliseHi) : [r.norm as string];
       let score = r.score;
-      const exact = norm === q;
+      const exact = forms.includes(q);
+      const starts = forms.filter((f) => f.startsWith(q));
       if (exact) score += 1000;
-      else if (norm.startsWith(q)) score += 200 - norm.length;
-      else if (words.every((w) => norm.split(" ").includes(w))) score += 50;
+      else if (starts.length) score += 200 - Math.min(...starts.map((f) => f.length));
+      else if (forms.some((f) => words.every((w) => f.split(" ").includes(w)))) score += 50;
       hits.push({ id: r.id as number, en: r.en as string, tx: r.tx as string[], domainId: r.d as number, score, exact });
     }
     hits.sort((a, b) => b.score - a.score || a.en.localeCompare(b.en));

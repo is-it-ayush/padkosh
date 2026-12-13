@@ -55,6 +55,7 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
         <p>
           Terms are split into small files by their first two letters. Your browser downloads a file the first time it
           needs it, keeps it, and searches it on your device. Results show up as you type, and small typos still match.
+          Type in Devanagari and it searches the Hindi side instead.
         </p>
       </Row>
       <Row n="05" title="Credits">

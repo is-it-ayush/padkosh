@@ -1,10 +1,12 @@
-import type { Meta, TermResponse } from "@padkosh/shared";
+import type { Browse, Meta, TermResponse } from "@padkosh/shared";
 
 /** Data the server put in the page (see server/src/html.ts), so the first render needs no fetch. */
 export interface Boot {
   meta?: Meta;
   term?: TermResponse;
   termLang?: string;
+  /** A subject's A–Z page, with the ?l= and ?p= it was rendered for. */
+  browse?: Browse;
 }
 
 declare global {
@@ -27,3 +29,11 @@ const BASE = "Padkosh · पदकोश · English to Hindi technical terms";
 export const setTitle = (t?: string) => {
   document.title = t ? `${t} · Padkosh` : BASE;
 };
+
+/** The inlined A–Z page, once. */
+export function takeBootBrowse(slug: string, letter: string | null, page: number): Browse | null {
+  const b = boot.browse;
+  if (!b || b.domain.slug !== slug || (letter !== null && b.letter !== letter) || b.page !== page) return null;
+  boot.browse = undefined;
+  return b;
+}

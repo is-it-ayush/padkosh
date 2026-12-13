@@ -6,6 +6,8 @@ import { SearchPage } from "./pages/SearchPage";
 import { TermPage } from "./pages/TermPage";
 import { DomainsPage } from "./pages/DomainsPage";
 import { AboutPage } from "./pages/AboutPage";
+import { BrowsePage } from "./pages/BrowsePage";
+import { SavedPage } from "./pages/SavedPage";
 
 export function App() {
   const { meta, error } = useMeta();
@@ -46,6 +48,10 @@ export function App() {
         <Route path="/term/:id">{(p) => <TermPage id={Number(p.id)} meta={meta} />}</Route>
         <Route path="/domains">
           <DomainsPage meta={meta} />
+        </Route>
+        <Route path="/domains/:slug">{(p) => <BrowsePage slug={p.slug} meta={meta} />}</Route>
+        <Route path="/saved">
+          <SavedPage />
         </Route>
         <Route path="/about">
           <AboutPage meta={meta} />

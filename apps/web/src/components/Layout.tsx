@@ -68,15 +68,16 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
         Skip to content
       </a>
       <header className="grid-swiss rule-b items-end gap-y-3 pt-6 pb-3">
-        <Link href="/" className="col-span-12 flex items-baseline gap-3 sm:col-span-4">
+        <Link href="/" className="col-span-7 flex items-baseline gap-3 sm:col-span-4">
           <span className="text-xl font-bold tracking-tight">Padkosh</span>
           <span lang="hi" className="text-xl font-bold text-signal">
             पदकोश
           </span>
         </Link>
-        <nav aria-label="Primary" className="col-span-7 flex gap-6 sm:col-span-4">
+        <nav aria-label="Primary" className="order-last col-span-12 flex gap-6 sm:order-none sm:col-span-4">
           <NavLink href="/">Search</NavLink>
-          <NavLink href="/domains">Domains</NavLink>
+          <NavLink href="/domains">Subjects</NavLink>
+          <NavLink href="/saved">Saved</NavLink>
           <NavLink href="/about">About</NavLink>
         </nav>
         <div className="col-span-5 flex items-center justify-end gap-3 sm:col-span-4">

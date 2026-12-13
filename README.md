@@ -4,7 +4,11 @@
 
 Look up the standard Hindi word for an English scientific or technical term. The terms come from
 glossaries published by India's [Commission for Scientific and Technical Terminology](https://cstt.education.gov.in/)
-(CSTT). Each term shows its glossary, page number and a graph of related terms.
+(CSTT). You can also search in Hindi to find the English term.
+
+Each term shows its glossary and page, with a link to that page in the scan. It also shows the same
+English word in other subjects, and a graph of related terms, including ones that share a Hindi word.
+You can browse each subject A–Z, save terms and download them as CSV, or pick a random term.
 
 ## Data
 
@@ -47,11 +51,13 @@ Terms © CSTT, Ministry of Education, Government of India.
 - `pipeline/` (Python, stdlib only) downloads the scans, parses the two-column pages and writes
   `data/seed.sql`, which is committed. `scripts/build-db.mjs` turns it into `data/padkosh.db`, a
   small read-only SQLite file.
-- `server/` is a Hono app that reads that file: `/api/meta`, `/api/shard/:lang/:prefix`, `/api/term/:id`.
+- `server/` is a Hono app that reads that file: `/api/meta`, `/api/shard/:lang/:prefix`,
+  `/api/hshard/:lang/:key` (Hindi), `/api/term/:id`, `/api/browse/:subject/:letter` and `/api/pick`.
 - `apps/web/` is the Preact site. Search runs in the browser: terms are split into shards by their
   first two letters, each shard is fetched once, kept in IndexedDB and searched with MiniSearch.
-- `packages/shared/` has the types and `normalise()`, which must match `norm_en()` in
-  `pipeline/build_sql.py`. Both are tested.
+- `packages/shared/` has the types, `normalise()` and `normaliseHi()`/`hiKey()`, which must match
+  `norm_en()`, `norm_hi()` and `hi_key()` in `pipeline/build_sql.py`. Both sides test against the
+  same fixtures.
 
 ## Develop
 

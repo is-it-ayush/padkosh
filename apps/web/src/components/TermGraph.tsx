@@ -10,9 +10,10 @@ import {
   type SimulationLinkDatum,
   type SimulationNodeDatum,
 } from "d3-force";
-import type { TermResponse } from "@padkosh/shared";
+import { normaliseHi, type TermResponse } from "@padkosh/shared";
 
-type Kind = "center" | "tr" | "token" | "nb";
+// token: a shared English word; htoken: a shared Hindi word, hanging off the translation that has it
+type Kind = "center" | "tr" | "token" | "htoken" | "nb";
 
 interface N extends SimulationNodeDatum {
   key: string;
@@ -30,11 +31,22 @@ function build(data: TermResponse, lang: string): { nodes: N[]; links: L[] } {
   const own = term.translations.filter((t) => t.lang === lang);
   const center: N = { key: "c", kind: "center", label: term.en, sub: own[0]?.text, fx: 0, fy: 0 };
   nodes.push(center);
-  own.slice(0, 6).forEach((t, i) => {
+  const trs = own.slice(0, 6).map((t, i) => {
     const n: N = { key: `tr${i}`, kind: "tr", label: t.text };
     nodes.push(n);
     links.push({ source: center, target: n, kind: "tr" });
+    return { n, words: normaliseHi(t.text).split(" ") };
   });
+  const hwords = new Map<string, N>();
+  for (const nb of neighbours) {
+    for (const w of nb.sharedHi) {
+      if (hwords.has(w)) continue;
+      const hn: N = { key: `htok:${w}`, kind: "htoken", label: w };
+      hwords.set(w, hn);
+      nodes.push(hn);
+      links.push({ source: trs.find((t) => t.words.includes(w))?.n ?? center, target: hn, kind: "htoken" });
+    }
+  }
   const tokens = new Map<string, N>();
   for (const nb of neighbours) {
     for (const s of nb.shared) {
@@ -50,6 +62,7 @@ function build(data: TermResponse, lang: string): { nodes: N[]; links: L[] } {
     const n: N = { key: `nb${nb.id}`, kind: "nb", label: nb.en, sub: nb.text, termId: nb.id };
     nodes.push(n);
     for (const s of nb.shared) links.push({ source: tokens.get(s)!, target: n, kind: "nb" });
+    for (const w of nb.sharedHi) links.push({ source: hwords.get(w)!, target: n, kind: "nb" });
   }
   return { nodes, links };
 }
@@ -60,7 +73,8 @@ function css(name: string): string {
 
 /**
  * Canvas force graph of a term's lexical neighbourhood:
- * centre term → its translations, centre → shared word hubs → related terms.
+ * centre term → its translations, centre → shared English words and translation → shared Hindi
+ * words → related terms.
  */
 export function TermGraph({
   data,
@@ -198,6 +212,14 @@ export function TermGraph({
             ctx.letterSpacing = "0px";
             break;
           }
+          case "htoken": {
+            ctx.fillStyle = colors.signal;
+            ctx.fillRect(x - 4 * u, y - 4 * u, 8 * u, 8 * u);
+            ctx.fillStyle = colors.ink;
+            ctx.font = font(600, 13, "hi");
+            ctx.fillText(n.label, x + 9 * u, y);
+            break;
+          }
           case "nb": {
             const on = n === f;
             ctx.fillStyle = on ? colors.signal : colors.paper;
@@ -232,14 +254,14 @@ export function TermGraph({
       .force(
         "link",
         forceLink<N, L>(links)
-          .distance((l) => (l.kind === "tr" ? 70 : l.kind === "token" ? 120 : 90))
+          .distance((l) => (l.kind === "tr" ? 70 : l.kind === "token" ? 120 : l.kind === "htoken" ? 60 : 90))
           .strength((l) => (l.kind === "nb" ? 0.03 : 0.9)),
       )
       .force("charge", forceManyBody<N>().strength((n) => (n.kind === "nb" ? -120 : -300)))
       .force("collide", forceCollide<N>((n) => (n.kind === "nb" ? 30 : 22)))
       .force(
         "radial",
-        forceRadial<N>((n) => (n.kind === "tr" ? 80 : n.kind === "token" ? 120 : nbRing), 0, 0).strength((n) =>
+        forceRadial<N>((n) => (n.kind === "tr" ? 80 : n.kind === "token" ? 120 : n.kind === "htoken" ? 135 : nbRing), 0, 0).strength((n) =>
           n.kind === "nb" ? 0.8 : 0.3,
         ),
       )
@@ -523,6 +545,11 @@ export function TermGraph({
             <span className="flex items-center gap-1.5">
               <i className="inline-block size-2 bg-ink" /> shared word
             </span>
+            {data.neighbours.some((n) => n.sharedHi.length) && (
+              <span className="flex items-center gap-1.5">
+                <i className="inline-block size-2 bg-signal" /> shared Hindi word
+              </span>
+            )}
             <span className="flex items-center gap-1.5">
               <i className="inline-block size-2 rounded-full border border-ink" /> related
             </span>

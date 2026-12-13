@@ -25,7 +25,7 @@ export function DomainsPage({ meta }: { meta: Meta | null }) {
           <ol className="rule-t mt-10">
             {domains.map((d, i) => (
               <li key={d.slug} className="border-b border-rule/15">
-                <Link href={`/?d=${d.slug}`} className="group grid grid-cols-12 items-baseline gap-x-6 py-5">
+                <Link href={`/domains/${d.slug}`} className="group grid grid-cols-12 items-baseline gap-x-6 py-5">
                   <span className="col-span-1 text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   <span className="col-span-11 sm:col-span-5">
                     <span className="block text-2xl font-semibold tracking-tight group-hover:text-signal">{d.nameEn}</span>

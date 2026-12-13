@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import type { Meta, TermResponse } from "@padkosh/shared";
 import { fetchTerm } from "../lib/api";
 import { useLang } from "../lib/prefs";
+import { useBookmarks } from "../lib/bookmarks";
 import { setTitle, takeBootTerm } from "../lib/boot";
 
 // d3-force and the canvas code load after the term is on screen
@@ -23,6 +24,7 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
   const [, navigate] = useLocation();
   const [data, setData] = useState<TermResponse | null>(() => takeBootTerm(id, lang));
   const [error, setError] = useState<string | null>(null);
+  const marks = useBookmarks();
 
   useEffect(() => {
     if (!meta || (data && data.term.id === id && data.term.translations[0]?.lang === lang)) return;
@@ -62,7 +64,7 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
     return <div className="label pt-16">Loading…</div>;
   }
 
-  const { term, neighbours } = data;
+  const { term, neighbours, senses } = data;
   // neighbours grouped by glossary, this term's own domain first
   const byDomain = new Map<number, typeof neighbours>();
   for (const n of neighbours) byDomain.set(n.domainId, [...(byDomain.get(n.domainId) ?? []), n]);
@@ -82,7 +84,7 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
             ← Back
           </button>
           <p className="label mt-6">Domain</p>
-          <Link href={`/?d=${term.domain.slug}`} className="mt-1 block font-medium hover:text-signal">
+          <Link href={`/domains/${term.domain.slug}`} className="mt-1 block font-medium hover:text-signal">
             {term.domain.nameEn}
           </Link>
           <p lang="hi" className="text-muted">
@@ -93,6 +95,18 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
         <div className="col-span-12 lg:col-span-10">
           <p className="label">English</p>
           <h1 className="mt-1 text-4xl font-semibold tracking-tight break-words sm:text-6xl lg:text-display">{term.en}</h1>
+          <button
+            type="button"
+            aria-pressed={marks.has(term.id)}
+            onClick={() =>
+              marks.toggle({ id: term.id, en: term.en, text: primary?.text ?? null, domain: term.domain.nameEn })
+            }
+            className={`label mt-4 border px-2.5 py-1.5 transition-colors duration-150 ${
+              marks.has(term.id) ? "border-signal bg-signal text-paper" : "border-rule hover:bg-ink hover:text-paper"
+            }`}
+          >
+            {marks.has(term.id) ? "★ Saved" : "☆ Save"}
+          </button>
           <div className="rule-t mt-8 pt-3">
             <p className="label">{langInfo?.name ?? lang}</p>
             {primary ? (
@@ -120,6 +134,24 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
                     {t.source.title}
                   </a>
                   {t.page && <span className="text-muted"> · p. {t.page}</span>}
+                  {t.scan && (
+                    <a
+                      href={t.scan}
+                      target="_blank"
+                      rel="noopener"
+                      className="mt-1 block font-medium text-signal underline decoration-1 underline-offset-2"
+                    >
+                      See it in the print ↗
+                    </a>
+                  )}
+                  {t.noisy && (
+                    <span
+                      className="label mt-1 inline-block border border-rule px-1.5 py-0.5"
+                      title="This volume's scan is hard to read, so the OCR has more mistakes. Check the print."
+                    >
+                      OCR · may have errors
+                    </span>
+                  )}
                 </dd>
               </div>
             ))}
@@ -133,12 +165,58 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
         </div>
       </div>
 
+      {senses.length > 0 && (
+        <section className="grid-swiss mt-16 gap-y-4">
+          <div className="col-span-12 lg:col-span-2">
+            <p className="label">Other subjects</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums">{senses.length + 1}</p>
+            <p className="mt-2 text-sm text-muted">The same word, as each subject's glossary gives it.</p>
+          </div>
+          <div className="col-span-12 lg:col-span-10">
+            <table className="w-full text-left">
+              <thead className="label">
+                <tr className="rule-b">
+                  <th scope="col" className="w-1/3 pb-2 font-[inherit]">Subject</th>
+                  <th scope="col" lang={lang} className="pb-2 font-[inherit]">
+                    {langInfo?.native ?? "हिन्दी"}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-rule/15 bg-wash">
+                  <td className="py-2.5 pr-4 align-baseline font-medium">
+                    {term.domain.nameEn} <span className="text-xs text-muted">· this page</span>
+                  </td>
+                  <td lang={lang} className="py-2.5 align-baseline text-lg">
+                    {own.map((t) => t.text).join(" · ") || "—"}
+                  </td>
+                </tr>
+                {senses.map((x) => (
+                  <tr key={x.id} className="border-b border-rule/15">
+                    <td className="py-2.5 pr-4 align-baseline">
+                      <Link href={`/term/${x.id}`} className="font-medium underline decoration-1 underline-offset-2 hover:text-signal">
+                        {x.domain.nameEn}
+                      </Link>
+                    </td>
+                    <td lang={lang} className="py-2.5 align-baseline text-lg">
+                      {x.texts.join(" · ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {neighbours.length > 0 && (
         <section className="grid-swiss mt-16 gap-y-4">
           <div className="col-span-12 lg:col-span-2">
             <p className="label">Neighbourhood</p>
             <p className="mt-1 text-3xl font-semibold tabular-nums">{neighbours.length}</p>
-            <p className="mt-2 text-sm text-muted">Terms sharing a word with “{term.en}”.</p>
+            <p className="mt-2 text-sm text-muted">
+              Terms sharing an English word with “{term.en}”, or a Hindi word with its term.
+            </p>
           </div>
           <div className="col-span-12 lg:col-span-10">
             <Suspense fallback={<div className="h-[440px] w-full border border-rule sm:h-[600px]" />}>
@@ -160,6 +238,11 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
                         {n.text && (
                           <span lang={lang} className="block text-muted">
                             {n.text}
+                          </span>
+                        )}
+                        {n.shared.length === 0 && n.sharedHi.length > 0 && (
+                          <span className="label mt-0.5 block">
+                            shares <span lang={lang}>{n.sharedHi.join(", ")}</span>
                           </span>
                         )}
                       </Link>

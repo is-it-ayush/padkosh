@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useSearch as useQueryString } from "wouter";
-import type { Meta } from "@padkosh/shared";
+import { Link, useLocation, useSearch as useQueryString } from "wouter";
+import type { Meta, PickedTerm } from "@padkosh/shared";
+import { fetchPick } from "../lib/api";
 import { useLang } from "../lib/prefs";
 import { useSearch } from "../search/useSearch";
 
@@ -21,7 +22,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
     [meta, domainSlugs],
   );
   const domainById = useMemo(() => new Map((meta?.domains ?? []).map((d) => [d.id, d])), [meta]);
-  const { hits, loading, error, normalised } = useSearch(query, lang, meta?.dataVersion, domainIds);
+  const { hits, loading, error, normalised, mode } = useSearch(query, lang, meta?.dataVersion, domainIds);
   const langInfo = meta?.languages.find((l) => l.code === lang);
 
   // keep ?q= and ?d= in the URL so searches are shareable
@@ -77,7 +78,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
         </div>
         <div className="col-span-12 lg:col-span-10">
           <label htmlFor="q" className="sr-only">
-            English term
+            English or Hindi term
           </label>
           <div className="rule-b flex items-end gap-4 pb-2">
             <input
@@ -90,7 +91,8 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={onKey}
-              placeholder="Type an English term"
+              placeholder="Type a term"
+              lang={mode === "hi" ? "hi" : "en"}
               role="combobox"
               aria-expanded={showResults && hits.length > 0}
               aria-controls="results"
@@ -104,8 +106,21 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
               {meta ? meta.totals.terms.toLocaleString("en-IN") : "—"} terms
             </span>
             <span>
-              English → <span lang={lang} className="font-semibold text-ink">{langInfo?.native ?? "हिन्दी"}</span>
+              {mode === "hi" ? (
+                <>
+                  <span lang={lang} className="font-semibold text-ink">{langInfo?.native ?? "हिन्दी"}</span> → English
+                </>
+              ) : (
+                <>
+                  English → <span lang={lang} className="font-semibold text-ink">{langInfo?.native ?? "हिन्दी"}</span>
+                </>
+              )}
             </span>
+            {mode === "en" && !query && (
+              <span>
+                or type in <span lang="hi">हिन्दी</span>
+              </span>
+            )}
             {loading && <span className="text-signal">loading index…</span>}
             {error && <span className="text-signal">Couldn’t load: {error}</span>}
           </div>
@@ -178,10 +193,10 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
                     />
                     <span className="text-xs text-muted tabular-nums sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
                     <span className="font-medium sm:col-span-4">
-                      <Highlight text={h.en} q={normalised} />
+                      {mode === "en" ? <Highlight text={h.en} q={normalised} /> : h.en}
                     </span>
                     <span lang={lang} className="col-start-2 text-lg sm:col-span-5 sm:col-start-auto">
-                      {h.tx[0]}
+                      {mode === "hi" ? <Highlight text={h.tx[0]!} q={normalised} /> : h.tx[0]}
                       {h.tx.length > 1 && <span className="text-muted">, {h.tx.slice(1).join(", ")}</span>}
                     </span>
                     <span className="col-start-2 text-xs text-muted sm:col-span-2 sm:col-start-auto">
@@ -213,6 +228,40 @@ function Highlight({ text, q }: { text: string; q: string }) {
   );
 }
 
+/** Today's date in India, so everyone gets the same term of the day. */
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+function Daily() {
+  const [pick, setPick] = useState<PickedTerm | null>(null);
+  const [daily, setDaily] = useState(true);
+  useEffect(() => {
+    fetchPick(today()).then(setPick, () => undefined);
+  }, []);
+  const another = () => {
+    setDaily(false);
+    fetchPick().then(setPick, () => undefined);
+  };
+  return (
+    <div className="rule-t mt-8 min-h-[7.5rem] pt-3">
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="label">{daily ? "Term of the day" : "Random term"}</p>
+        <button type="button" onClick={another} className="label transition-colors hover:text-signal">
+          Another ↻
+        </button>
+      </div>
+      {pick && (
+        <Link href={`/term/${pick.id}`} className="group mt-2 block">
+          <span className="block text-xl font-semibold group-hover:text-signal">{pick.en}</span>
+          <span lang="hi" className="block text-2xl text-signal">
+            {pick.text}
+          </span>
+          <span className="text-xs text-muted">{pick.domain.nameEn}</span>
+        </Link>
+      )}
+    </div>
+  );
+}
+
 function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => void }) {
   return (
     <section className="grid-swiss mt-16 gap-y-10">
@@ -227,6 +276,7 @@ function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => voi
         <p className="mt-4 max-w-sm text-lg leading-snug">
           standard scientific and technical terms from CSTT glossaries.
         </p>
+        <Daily />
         <div className="mt-8">
           <p className="label mb-2">Try</p>
           <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -249,12 +299,12 @@ function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => voi
           {(meta?.domains ?? []).map((d, i) => (
             <li key={d.slug} className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-3 border-b border-rule/15 py-3">
               <span className="text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="font-medium">{d.nameEn}</span>{" "}
+              <Link href={`/domains/${d.slug}`} className="group">
+                <span className="font-medium group-hover:text-signal">{d.nameEn}</span>{" "}
                 <span lang="hi" className="text-muted">
                   {d.nameHi}
                 </span>
-              </span>
+              </Link>
               <span className="tabular-nums">{d.terms.toLocaleString("en-IN")}</span>
             </li>
           ))}
