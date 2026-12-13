@@ -58,7 +58,9 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
       </Row>
       <Row n="05" title="Credits">
         <p>
-          Terms © CSTT, Ministry of Education, Government of India. Scans from the{" "}
+          Terms ©{" "}
+          <A href="https://cstt.education.gov.in/">CSTT, Ministry of Education, Government of India</A>. Scans from
+          the{" "}
           <A href="https://archive.org/details/cstt-gloassaries">Internet Archive</A>
           . When in doubt, the printed glossary is the reference.
         </p>

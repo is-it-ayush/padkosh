@@ -32,7 +32,11 @@ function Footer({ meta }: { meta: Meta | null }) {
   return (
     <footer className="rule-t mt-24 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 text-xs text-muted">
       <p>
-        Terms © CSTT, Government of India · Made by{" "}
+        Terms ©{" "}
+        <a className={link} href="https://cstt.education.gov.in/">
+          CSTT, Government of India
+        </a>{" "}
+        · Made by{" "}
         <a className={link} href="https://x.com/is_it_ayush" rel="me">
           @is_it_ayush
         </a>
