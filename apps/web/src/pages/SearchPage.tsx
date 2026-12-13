@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useSearch as useQueryString } from "wouter";
-import type { Meta } from "@viswakosh/shared";
+import type { Meta } from "@padkosh/shared";
 import { useLang } from "../lib/prefs";
 import { useSearch } from "../search/useSearch";
 

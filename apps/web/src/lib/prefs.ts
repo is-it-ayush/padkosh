@@ -23,9 +23,9 @@ function persisted<T extends string>(key: string, fallback: T) {
   };
 }
 
-export const langStore = persisted<string>("vk:lang", "hi");
+export const langStore = persisted<string>("pk:lang", "hi");
 export const themeStore = persisted<"light" | "dark">(
-  "vk:theme",
+  "pk:theme",
   typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light",
 );
 

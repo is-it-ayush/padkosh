@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
-import type { Meta, TermResponse } from "@viswakosh/shared";
+import type { Meta, TermResponse } from "@padkosh/shared";
 import { fetchTerm } from "../lib/api";
 import { useLang } from "../lib/prefs";
 import { TermGraph } from "../components/TermGraph";
@@ -25,9 +25,9 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
   }, [id, lang, meta]);
 
   useEffect(() => {
-    if (data) document.title = `${data.term.en} — Viswakosh`;
+    if (data) document.title = `${data.term.en} — Padkosh`;
     return () => {
-      document.title = "Viswakosh — विश्वकोश";
+      document.title = "Padkosh · पदकोश";
     };
   }, [data]);
 

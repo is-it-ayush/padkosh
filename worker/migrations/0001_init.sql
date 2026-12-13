@@ -1,4 +1,4 @@
--- Viswakosh core schema
+-- Padkosh core schema
 CREATE TABLE languages (
   code        TEXT PRIMARY KEY,
   name        TEXT NOT NULL,

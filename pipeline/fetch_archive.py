@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 RAW = ROOT / "raw"
 LOCK = ROOT / "manifest.lock.json"
-UA = "ViswakoshPipeline/0.1 (one-time archival fetch; open-source glossary project)"
+UA = "PadkoshPipeline/0.1 (one-time archival fetch; open-source glossary project)"
 DELAY_S = 4.0
 
 

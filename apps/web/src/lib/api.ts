@@ -1,7 +1,7 @@
-import type { Meta, Shard, TermResponse } from "@viswakosh/shared";
+import type { Meta, Shard, TermResponse } from "@padkosh/shared";
 import { createStore, get, set } from "idb-keyval";
 
-const idb = typeof indexedDB !== "undefined" ? createStore("viswakosh", "shards") : null;
+const idb = typeof indexedDB !== "undefined" ? createStore("padkosh", "shards") : null;
 
 async function json<T>(url: string): Promise<T> {
   const res = await fetch(url);

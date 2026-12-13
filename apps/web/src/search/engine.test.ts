@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ShardRow } from "@viswakosh/shared";
+import type { ShardRow } from "@padkosh/shared";
 import { Engine } from "./engine";
 
 const rows: ShardRow[] = [

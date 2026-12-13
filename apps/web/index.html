@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Viswakosh — search CSTT standard scientific and technical terms from English into Indian languages." />
+    <meta name="description" content="Padkosh — search CSTT standard scientific and technical terms from English into Indian languages." />
     <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Viswakosh — विश्वकोश</title>
+    <title>Padkosh · पदकोश</title>
     <script>
       // apply theme before paint
       try {
-        const t = localStorage.getItem("vk:theme");
+        const t = localStorage.getItem("pk:theme");
         const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.classList.toggle("dark", dark);
       } catch {}

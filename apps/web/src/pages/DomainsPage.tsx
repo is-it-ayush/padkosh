@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import type { Meta } from "@viswakosh/shared";
+import type { Meta } from "@padkosh/shared";
 
 export function DomainsPage({ meta }: { meta: Meta | null }) {
   const domains = meta?.domains ?? [];

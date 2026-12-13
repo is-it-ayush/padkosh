@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Meta } from "@viswakosh/shared";
+import type { Meta } from "@padkosh/shared";
 import { fetchMeta } from "./api";
 
 export function useMeta(): { meta: Meta | null; error: string | null } {

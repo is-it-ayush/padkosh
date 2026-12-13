@@ -8,8 +8,8 @@ import type {
   ShardRow,
   TermResponse,
   Translation,
-} from "@viswakosh/shared";
-import { normalise } from "@viswakosh/shared";
+} from "@padkosh/shared";
+import { normalise } from "@padkosh/shared";
 
 type Env = { DB: D1Database; ASSETS: Fetcher };
 type C = Context<{ Bindings: Env }>;

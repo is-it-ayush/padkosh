@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "viswakosh",
+  "name": "padkosh",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
@@ -12,8 +12,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "viswakosh",
-      // Replace with the id printed by `wrangler d1 create viswakosh` before deploying.
+      "database_name": "padkosh",
+      // Replace with the id printed by `wrangler d1 create padkosh` before deploying.
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }

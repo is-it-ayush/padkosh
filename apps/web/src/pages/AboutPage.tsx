@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Meta } from "@viswakosh/shared";
+import type { Meta } from "@padkosh/shared";
 
 function Row({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
@@ -26,7 +26,7 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
       <Row n="01" title="What this is">
         <p>
           The <A href="https://cstt.education.gov.in/">Commission for Scientific and Technical Terminology</A> (CSTT)
-          fixes the official Hindi and regional-language equivalents for English technical terms. Viswakosh lets you
+          fixes the official Hindi and regional-language equivalents for English technical terms. Padkosh lets you
           type an English term and see its standard equivalent, by domain, with related terms around it.
         </p>
       </Row>

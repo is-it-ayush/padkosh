@@ -10,7 +10,7 @@ import {
   type SimulationLinkDatum,
   type SimulationNodeDatum,
 } from "d3-force";
-import type { TermResponse } from "@viswakosh/shared";
+import type { TermResponse } from "@padkosh/shared";
 
 type Kind = "center" | "tr" | "token" | "nb";
 

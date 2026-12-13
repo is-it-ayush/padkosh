@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { normalise, prefix2 } from "@viswakosh/shared";
+import { normalise, prefix2 } from "@padkosh/shared";
 import { fetchShard } from "../lib/api";
 import { Engine, type Hit } from "./engine";
 

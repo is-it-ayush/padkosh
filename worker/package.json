@@ -1,5 +1,5 @@
 {
-  "name": "@viswakosh/worker",
+  "name": "@padkosh/worker",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@viswakosh/shared": "workspace:*",
+    "@padkosh/shared": "workspace:*",
     "hono": "^5.0.2"
   },
   "devDependencies": {

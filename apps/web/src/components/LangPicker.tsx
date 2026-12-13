@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Meta } from "@viswakosh/shared";
+import type { Meta } from "@padkosh/shared";
 import { useLang } from "../lib/prefs";
 
 /**

@@ -1,4 +1,4 @@
-# Viswakosh · विश्वकोश
+# Padkosh · पदकोश
 
 A fast, open explorer for the **standard scientific and technical terms** fixed by India's
 [Commission for Scientific and Technical Terminology](https://cstt.education.gov.in/) (CSTT).
@@ -66,7 +66,7 @@ both are covered by tests.
 ## Deploy
 
 ```sh
-pnpm --filter @viswakosh/worker exec wrangler d1 create viswakosh   # put the id in worker/wrangler.jsonc
+pnpm --filter @padkosh/worker exec wrangler d1 create padkosh   # put the id in worker/wrangler.jsonc
 pnpm db:migrate:remote && pnpm db:seed:remote
 pnpm deploy
 ```

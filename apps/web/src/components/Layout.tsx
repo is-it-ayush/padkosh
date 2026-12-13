@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useRoute } from "wouter";
-import type { Meta } from "@viswakosh/shared";
+import type { Meta } from "@padkosh/shared";
 import { useTheme } from "../lib/prefs";
 import { LangPicker } from "./LangPicker";
 
@@ -27,9 +27,9 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
       </a>
       <header className="grid-swiss rule-b items-end gap-y-3 pt-6 pb-3">
         <Link href="/" className="col-span-12 flex items-baseline gap-3 sm:col-span-4">
-          <span className="text-xl font-bold tracking-tight">Viswakosh</span>
+          <span className="text-xl font-bold tracking-tight">Padkosh</span>
           <span lang="hi" className="text-xl font-semibold text-signal">
-            विश्वकोश
+            पदकोश
           </span>
         </Link>
         <nav aria-label="Primary" className="col-span-7 flex gap-6 sm:col-span-4">

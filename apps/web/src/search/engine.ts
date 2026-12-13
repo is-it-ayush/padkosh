@@ -1,5 +1,5 @@
 import MiniSearch from "minisearch";
-import { normalise, prefix2, type ShardRow } from "@viswakosh/shared";
+import { normalise, prefix2, type ShardRow } from "@padkosh/shared";
 
 export interface Hit {
   id: number;
