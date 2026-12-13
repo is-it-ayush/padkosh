@@ -12,7 +12,7 @@ const db = "data/padkosh.db";
 // Canonical origin for links, sitemap and Open Graph. Vercel sets the production domain at build.
 const site =
   process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://padkosh.vercel.app");
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://www.padkosh.in");
 
 for (const f of ["apps/web/dist/index.html", db]) {
   if (!existsSync(f)) throw new Error(`missing ${f}`);

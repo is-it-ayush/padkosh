@@ -18,6 +18,61 @@ function NavLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
+const REPO = "https://github.com/is-it-ayush/padkosh";
+const link = "underline decoration-1 underline-offset-2 transition-colors duration-150 hover:text-signal";
+const builtOn = new Date(__BUILD__.date).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
+
+function Footer({ meta }: { meta: Meta | null }) {
+  const sha = __BUILD__.sha;
+  return (
+    <footer className="grid-swiss rule-t mt-24 gap-y-8 pt-6 pb-10 text-xs leading-relaxed text-muted">
+      <div className="col-span-12 sm:col-span-6 lg:col-span-4">
+        <p className="label mb-2">Padkosh</p>
+        <p>Standard Hindi words for English scientific and technical terms.</p>
+        <p>Terms © CSTT, Ministry of Education, Government of India.</p>
+      </div>
+      <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+        <p className="label mb-2">Source</p>
+        <p>
+          Read from scans on the{" "}
+          <a className={link} href="https://archive.org/details/cstt-gloassaries">
+            Internet Archive
+          </a>
+          , so expect the odd OCR mistake. The printed glossary is the reference.
+        </p>
+      </div>
+      <div className="col-span-6 lg:col-span-2">
+        <p className="label mb-2">Code</p>
+        <p>
+          <a className={link} href={REPO}>
+            is-it-ayush/padkosh
+          </a>
+        </p>
+        <p>MIT licence</p>
+      </div>
+      <div className="col-span-6 tabular-nums lg:col-span-3 lg:text-right">
+        <p className="label mb-2">Build</p>
+        <p>
+          {sha ? (
+            <a className={`${link} font-mono`} href={`${REPO}/commit/${sha}`}>
+              {sha.slice(0, 7)}
+            </a>
+          ) : (
+            "local"
+          )}{" "}
+          · {builtOn}
+        </p>
+        {meta ? <p>Data {meta.dataVersion.slice(0, 7)}</p> : null}
+      </div>
+    </footer>
+  );
+}
+
 export function Layout({ meta, children }: { meta: Meta | null; children: ReactNode }) {
   const [theme, toggle] = useTheme();
   return (
@@ -54,21 +109,7 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
         {children}
       </main>
 
-      <footer className="grid-swiss rule-t mt-24 gap-y-2 py-6 text-xs text-muted">
-        <p className="col-span-12 sm:col-span-6">
-          Terms © CSTT, Ministry of Education, Government of India.
-        </p>
-        <p className="col-span-12 sm:col-span-4">
-          Read from scans on the{" "}
-          <a className="underline decoration-1 underline-offset-2 hover:text-signal" href="https://archive.org/details/cstt-gloassaries">
-            Internet Archive
-          </a>
-          , so expect the odd OCR mistake. The printed glossary is the reference.
-        </p>
-        <p className="col-span-12 sm:col-span-2 sm:text-right">
-          {meta ? <span className="tabular-nums">v {meta.dataVersion.slice(0, 7)}</span> : null}
-        </p>
-      </footer>
+      <Footer meta={meta} />
     </div>
   );
 }
