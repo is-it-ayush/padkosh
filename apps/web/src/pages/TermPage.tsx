@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
-import type { Meta, TermResponse } from "@padkosh/shared";
+import type { Doubt, Meta, TermResponse } from "@padkosh/shared";
 import { fetchTerm } from "../lib/api";
 import { useLang } from "../lib/prefs";
 import { useBookmarks } from "../lib/bookmarks";
@@ -9,6 +9,12 @@ import { WordActions } from "../components/WordActions";
 
 // d3-force and the canvas code load after the term is on screen
 const TermGraph = lazy(() => import("../components/TermGraph").then((m) => ({ default: m.TermGraph })));
+
+/** Why a reading is flagged (scripts/build-db.mjs). The text is shown exactly as read. */
+const DOUBT: Record<Doubt, string> = {
+  letters: "English letters or digits got mixed into this reading of the scan.",
+  longer: "This looks like a longer term whose first English word the scan reading lost, or two terms run together.",
+};
 
 /** A prefilled GitHub issue for a wrong term (see .github/ISSUE_TEMPLATE/term-mistake.yml). */
 function reportUrl(id: number, en: string, word?: string) {
@@ -115,6 +121,17 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
                 <p lang={lang} className="mt-2 text-5xl leading-tight font-semibold break-words text-signal sm:text-7xl">
                   {primary.text}
                 </p>
+                {primary.doubt && (
+                  <p className="mt-3 max-w-xl text-sm">
+                    <span className="label mr-2 border border-signal px-1.5 py-0.5 text-signal">May be misread</span>
+                    {DOUBT[primary.doubt]}{" "}
+                    {primary.scan && (
+                      <a href={primary.scan} target="_blank" rel="noopener" className="underline decoration-1 underline-offset-2 hover:text-signal">
+                        Check the print ↗
+                      </a>
+                    )}
+                  </p>
+                )}
                 {rest.length > 0 && (
                   <p lang={lang} className="mt-3 text-2xl">
                     {rest.map((t) => t.text).join(" · ")}
