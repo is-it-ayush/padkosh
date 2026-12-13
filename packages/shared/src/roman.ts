@@ -122,6 +122,7 @@ export function englishSoundKey(en: string): string {
       .replace(/ck/g, "k")
       .replace(/c(?=[eiy])/g, "s")
       .replace(/c/g, "k")
+      .replace(/ture\b/g, "char") // structure, temperature
       .replace(/qu/g, "kv")
       .replace(/y/g, "i")
       .replace(/gh/g, "g")

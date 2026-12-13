@@ -112,8 +112,15 @@ export function CheckPage({ meta }: { meta: Meta | null }) {
 
 function Results({ text, matches, lang }: { text: string; matches: CheckMatch[]; lang: string }) {
   const byWord = useMemo(() => new Map(matches.map((m) => [m.word, m])), [matches]);
-  // The same tokens the server reads: runs of letters and marks.
-  const parts = useMemo(() => text.split(/([\p{L}\p{M}]+)/u), [text]);
+  // Each match is a word or a phrase as it stands in the text; longest first, whole words only.
+  const parts = useMemo(() => {
+    if (!matches.length) return [text];
+    const alt = [...byWord.keys()]
+      .sort((a, b) => b.length - a.length)
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|");
+    return text.split(new RegExp(`(?<![\\p{L}\\p{M}])(${alt})(?![\\p{L}\\p{M}])`, "u"));
+  }, [text, byWord, matches.length]);
 
   if (!matches.length) {
     return (

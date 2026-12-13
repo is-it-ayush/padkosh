@@ -1,5 +1,5 @@
--- "Check my text": one-word English headwords by how they sound (englishSoundKey and
--- soundSkeleton in packages/shared/src/roman.ts), to spot English spelled out in Hindi.
+-- "Check my text": English headwords of one to three words by how they sound (englishSoundKey and
+-- soundSkeleton in packages/shared/src/roman.ts), to spot English spelled out in Hindi. Phrases keep a space between each word's skeleton.
 -- Filled by scripts/build-db.mjs.
 CREATE TABLE ekeys (
   skel TEXT NOT NULL,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { romanisable, romanKey, romanKeyLatin, romanShard } from "./roman";
+import { englishSoundKey, romanisable, romanKey, romanKeyLatin, romanShard, soundSkeleton } from "./roman";
 
 // [typed in English letters, Hindi term]: each pair must get the same key.
 const SAME: [string, string][] = [
@@ -38,4 +38,13 @@ describe("romanised search keys", () => {
     expect(romanShard("b")).toBe("");
     expect(romanShard("b l")).toBe("bl");
   });
+});
+
+describe("englishSoundKey", () => {
+  it.each([
+    ["structure", "स्ट्रक्चर"],
+    ["temperature", "टेम्परेचर"],
+    ["catalyst", "कैटलिस्ट"],
+    ["operating", "ऑपरेटिंग"],
+  ])("%s sounds like %s", (en, hi) => expect(soundSkeleton(englishSoundKey(en))).toBe(soundSkeleton(romanKey(hi, "hi"))));
 });

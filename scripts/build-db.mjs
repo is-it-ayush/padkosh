@@ -33,6 +33,12 @@ for (const { id, en } of db.prepare("SELECT id, en_norm AS en FROM terms WHERE e
   const skel = soundSkeleton(k);
   if (skel.length >= 3) addSound.run(skel, k, id);
 }
+// Two- and three-word headwords by the sound of each word ("operating system"), for phrases.
+for (const { id, en } of db.prepare("SELECT id, en_norm AS en FROM terms WHERE en_norm LIKE '% %' AND en_norm NOT LIKE '% % % %'").iterate()) {
+  const keys = en.split(" ").map(englishSoundKey);
+  const skel = keys.map(soundSkeleton).filter(Boolean).join(" ");
+  if (skel.split(" ").length >= 2 && skel.replace(/ /g, "").length >= 5) addSound.run(skel, keys.join(" "), id);
+}
 // Readings that may be wrong (see pipeline/schema/0005_check_text.sql). Only flagged, never edited.
 db.exec(`UPDATE translations SET doubt = 'letters' WHERE text GLOB '*[A-Za-z0-9]*'`);
 db.exec(`CREATE TEMP TABLE one AS SELECT tr.id, t.en_norm AS en, tr.text FROM terms t JOIN translations tr ON tr.term_id = t.id WHERE t.en_norm NOT LIKE '% %'`);

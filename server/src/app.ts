@@ -30,6 +30,10 @@ const LANG = /^[a-z]{2,3}$/;
 const MAX_CHECK = 20_000;
 /** How far apart two sound keys may be, as a share of the longer one, and still count as the same word. */
 const NEAR = 0.3;
+// Small Hindi words a spelled-out phrase never starts or ends with ("और ऑपरेटिंग" is not "air breathing").
+const GLUE = new Set(
+  "और का की के को में से है हैं था थी थे पर यह वह ये वे एक तो भी ने या हो न नहीं कि जो ही तक लिए इस उस इन उन कर".split(" "),
+);
 
 function distance(a: string, b: string): number {
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -167,7 +171,8 @@ export function createApp(db: Db) {
     const out: CheckResponse = { lang, matches: [] };
     if (!romanisable(lang)) return c.json(out, 200, { "cache-control": "no-store" });
 
-    const tokens = [...new Set(text.match(/[\p{L}\p{M}]+/gu) ?? [])].slice(0, 3000);
+    const found = [...text.matchAll(/[\p{L}\p{M}]+/gu)].slice(0, 6000);
+    const tokens = [...new Set(found.map((m) => m[0]))].slice(0, 3000);
     const native = tokens.filter((w) => romanKey(w, lang) !== "");
     const known = db.prepare("SELECT 1 AS x FROM hwords WHERE lang_code = ?1 AND word = ?2 LIMIT 1");
     const near = db.prepare("SELECT e.k, e.term_id AS id, t.en_norm AS en FROM ekeys e JOIN terms t ON t.id = e.term_id WHERE e.skel = ?1");
@@ -179,6 +184,7 @@ export function createApp(db: Db) {
        WHERE t.id IN (SELECT value FROM json_each(?2))
        GROUP BY t.id`,
     );
+    const spaced = (s: string) => ` ${s.trim().split(/\s+/).join(" ")} `;
 
     const describe = async (word: string, kind: CheckMatch["kind"], ids: number[]): Promise<CheckMatch | null> => {
       const { results } = await terms
@@ -187,40 +193,90 @@ export function createApp(db: Db) {
       if (!results.length) return null;
       const rows = results.map((r) => ({ ...r, list: r.tx.split(SEP) }));
       // CSTT itself writes it this way somewhere, so it is a real term as published.
-      if (rows.some((r) => r.list.some((t) => t.split(/\s+/).includes(word)))) return null;
+      if (rows.some((r) => r.list.some((t) => spaced(t).includes(spaced(word))))) return null;
       rows.sort((a, b) => Number(a.field === "humanities") - Number(b.field === "humanities") || a.id - b.id);
       const first = rows[0]!;
       return { word, kind, en: first.en, id: first.id, domain: first.domain, terms: byCount(rows.flatMap((r) => r.list)).slice(0, 3) };
     };
 
+    // English headwords that sound like `k`: closest in sound first, then one spelled exactly as it
+    // sounds ("sort", not "short", for सॉर्ट), then the one more subjects use. A loose match needs a
+    // headword in more than one subject: ordinary Hindi words otherwise collide with rare English ones.
+    const bySound = async (k: string, skel: string, loose: boolean): Promise<number[] | null> => {
+      const { results } = await near.bind(skel).all<{ k: string; id: number; en: string }>();
+      const groups = new Map<string, { k: string; ids: number[] }>();
+      for (const r of results) {
+        const g = groups.get(r.en);
+        if (g) g.ids.push(r.id);
+        else groups.set(r.en, { k: r.k, ids: [r.id] });
+      }
+      const best = [...groups]
+        .map(([en, g]) => ({ ids: g.ids, d: distance(k, g.k) / Math.max(k.length, g.k.length), spelt: k === en.replace(/[^a-z ]/g, "") }))
+        .sort((a, b) => a.d - b.d || Number(b.spelt) - Number(a.spelt) || b.ids.length - a.ids.length)[0];
+      const ok = best && (loose ? best.d <= NEAR && (best.d <= 0.15 || best.ids.length > 1) : best.d === 0);
+      return ok ? best.ids : null;
+    };
+    const latin = (w: string) => /^[a-z]+$/i.test(w);
+    const isKnown = async (w: string) => !!(await known.bind(lang, normaliseHi(w)).first());
+
+    // Two or three words in a row read as one term first: "operating system" is प्रचालन तंत्र,
+    // not "system" on its own. Words a phrase takes are not looked at again one by one.
+    const taken = new Set<number>();
+    const covered = new Set<string>();
+    const phrases = new Set<string>();
+    for (const n of [3, 2]) {
+      for (let i = 0; i + n <= found.length; i++) {
+        const run = found.slice(i, i + n);
+        if (run.some((_, j) => taken.has(i + j))) continue;
+        const joined = run.every((m, j) => j === 0 || /^[ \t -]+$/.test(text.slice(run[j - 1]!.index! + run[j - 1]![0].length, m.index!)));
+        if (!joined) continue;
+        const last = run[n - 1]!;
+        const phrase = text.slice(run[0]!.index!, last.index! + last[0].length);
+        const words = run.map((m) => m[0]);
+        let match: CheckMatch | null = null;
+        if (phrases.has(phrase)) match = null;
+        else if (words.every(latin)) {
+          if (!native.length) continue;
+          const { results } = await exact.bind(normalise(phrase)).all<{ id: number }>();
+          if (results.length) match = await describe(phrase, "english", results.map((r) => r.id));
+        } else if (!words.some(latin) && words.every((w) => romanKey(w, lang) !== "") && !GLUE.has(words[0]!) && !GLUE.has(words[n - 1]!)) {
+          let fresh = false;
+          for (const w of words) if (!(await isKnown(w))) fresh = true;
+          if (!fresh) continue; // all words CSTT uses: ordinary Hindi
+          const keys = words.map((w) => romanKey(w, lang));
+          const skel = keys.map(soundSkeleton).filter(Boolean).join(" ");
+          if (skel.split(" ").length < 2 || skel.replace(/ /g, "").length < 5) continue;
+          const ids = await bySound(keys.join(" "), skel, true);
+          if (ids) match = await describe(phrase, "sound", ids);
+        }
+        if (match || phrases.has(phrase)) {
+          for (let j = 0; j < n; j++) taken.add(i + j);
+          if (match) {
+            phrases.add(phrase);
+            out.matches.push(match);
+          }
+        }
+      }
+    }
+    // A word left over is looked at alone only where it also stands outside a phrase.
+    for (const [i, m] of found.entries()) if (!taken.has(i)) covered.add(m[0]);
+
     for (const word of tokens) {
+      if (!covered.has(word)) continue;
       let match: CheckMatch | null = null;
-      if (/^[a-z]+$/i.test(word)) {
+      if (latin(word)) {
         // English left as is in a text that is otherwise in the script.
         if (word.length < 4 || !native.length) continue;
         const { results } = await exact.bind(word.toLowerCase()).all<{ id: number }>();
         if (results.length) match = await describe(word, "english", results.map((r) => r.id));
       } else {
-        if (await known.bind(lang, normaliseHi(word)).first()) continue; // a word CSTT uses
+        if (await isKnown(word)) continue; // a word CSTT uses
         const k = romanKey(word, lang);
         const skel = soundSkeleton(k);
         if (skel.length < 3) continue;
-        const { results } = await near.bind(skel).all<{ k: string; id: number; en: string }>();
-        // Group by headword; closest in sound first, then one spelled exactly as it sounds ("sort",
-        // not "short", for सॉर्ट), then the one more subjects use.
-        const groups = new Map<string, { k: string; ids: number[] }>();
-        for (const r of results) {
-          const g = groups.get(r.en);
-          if (g) g.ids.push(r.id);
-          else groups.set(r.en, { k: r.k, ids: [r.id] });
-        }
-        const best = [...groups]
-          .map(([en, g]) => ({ ids: g.ids, d: distance(k, g.k) / Math.max(k.length, g.k.length), spelt: k === en.replace(/[^a-z]/g, "") }))
-          .sort((a, b) => a.d - b.d || Number(b.spelt) - Number(a.spelt) || b.ids.length - a.ids.length)[0];
-        // Short words need an exact match, and a loose match needs a headword in more than one
-        // subject: ordinary Hindi words otherwise collide with rare English ones.
-        const ok = best && (skel.length >= 4 ? best.d <= NEAR && (best.d <= 0.15 || best.ids.length > 1) : best.d === 0);
-        if (ok) match = await describe(word, "sound", best.ids);
+        // Short words need an exact match.
+        const ids = await bySound(k, skel, skel.length >= 4);
+        if (ids) match = await describe(word, "sound", ids);
       }
       if (match) out.matches.push(match);
     }
