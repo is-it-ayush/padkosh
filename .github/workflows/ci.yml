@@ -70,7 +70,8 @@ jobs:
           test -f .vercel/output/config.json
           test -f .vercel/output/functions/api.func/padkosh.db
           test -f .vercel/output/static/sitemap.xml
-          grep -q '__PK__' .vercel/output/static/index.html
+          grep -q 'id="pk-data"' .vercel/output/static/index.html
+          grep -q 'content-security-policy' .vercel/output/config.json
 
   lighthouse:
     runs-on: ubuntu-latest

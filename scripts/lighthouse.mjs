@@ -26,7 +26,18 @@ async function waitForServer() {
   throw new Error("server did not start");
 }
 
-async function audit(path, n) {
+// Lighthouse sometimes fails to record a trace (NO_NAVSTART and similar) on CI; try again.
+async function audit(path, n, tries = 3) {
+  try {
+    return await auditOnce(path, n);
+  } catch (e) {
+    if (tries <= 1) throw e;
+    console.log(path, "lighthouse failed, retrying:", String(e.stderr ?? e.message).trim().split("\n")[0]);
+    return audit(path, n, tries - 1);
+  }
+}
+
+async function auditOnce(path, n) {
   const file = `${OUT}/${n}.json`;
   await run("npx", [
     "-y",
