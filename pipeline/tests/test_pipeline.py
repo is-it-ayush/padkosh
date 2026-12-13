@@ -123,3 +123,20 @@ def test_parse_page_skips_reverse_index() -> None:
 
 def test_parse_page_ignores_sparse_pages() -> None:
     assert parse_page(page_from([(100, 100, "Preface")])) == []
+
+
+def test_fix_words_keeps_surroundings() -> None:
+    from build_sql import fix_words
+
+    words = {"svstem": "system", "tranfer": "transfer"}
+    assert fix_words("data collection svstem", words) == "data collection system"
+    assert fix_words("tranfer-rate (svstem)", words) == "transfer-rate (system)"
+    assert fix_words("systematic", words) == "systematic"
+
+
+def test_fix_hi_words_whole_words_only() -> None:
+    from build_sql import fix_hi_words
+
+    words = {"सकेत": "संकेत"}
+    assert fix_hi_words("सकेत संक्रिया", words) == "संकेत संक्रिया"
+    assert fix_hi_words("असकेत", words) == "असकेत"

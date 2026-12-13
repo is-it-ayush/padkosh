@@ -47,6 +47,20 @@ def inserts(table: str, cols: list[str], rows: list[tuple]) -> list[str]:
     return out
 
 
+def fix_words(en: str, words: dict[str, str]) -> str:
+    """Replace OCR-misspelt words (corrections.json en_words), keeping everything around them."""
+    if not words:
+        return en
+    return re.sub(r"[A-Za-z]+", lambda m: words.get(m.group().lower(), m.group()), en)
+
+
+def fix_hi_words(text: str, words: dict[str, str]) -> str:
+    """Replace OCR-misread Hindi words (corrections.json hi_words). Same word pattern as spellcheck.py."""
+    if not words:
+        return text
+    return re.sub(r"[\u0900-\u097f]+", lambda m: words.get(m.group(), m.group()), text)
+
+
 def load_corrections() -> dict:
     p = ROOT / "corrections.json"
     return json.loads(p.read_text()) if p.exists() else {"en": {}, "drop": []}
@@ -56,6 +70,8 @@ def main() -> None:
     sources = json.loads((ROOT / "sources.json").read_text())
     corr = load_corrections()
     en_fix: dict[str, str] = corr.get("en", {})
+    en_words: dict[str, str] = corr.get("en_words", {})
+    hi_words: dict[str, str] = corr.get("hi_words", {})
     drop = {norm_en(x) for x in corr.get("drop", [])}
     drop_re = [re.compile(x) for x in corr.get("drop_regex", [])]
 
@@ -74,7 +90,7 @@ def main() -> None:
             r = json.loads(line)
             if any(rx.search(r["en"]) for rx in drop_re):
                 continue
-            en = en_fix.get(r["en"], r["en"])
+            en = fix_words(en_fix.get(r["en"], r["en"]), en_words)
             n = norm_en(en)
             if not n or n in drop:
                 continue
@@ -82,7 +98,7 @@ def main() -> None:
             t = terms.setdefault(key, {"en": en, "en_norm": n, "domain": r["domain"], "tr": []})
             seen = {x["text"] for x in t["tr"]}
             for hi in r["hi"]:
-                hi = unicodedata.normalize("NFC", hi)
+                hi = fix_hi_words(unicodedata.normalize("NFC", hi), hi_words)
                 if hi not in seen:
                     t["tr"].append({"lang": "hi", "text": hi, "source": g["id"], "page": r["page"] or None})
                     seen.add(hi)
