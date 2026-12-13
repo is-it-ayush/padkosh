@@ -1,0 +1,263 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useSearch as useQueryString } from "wouter";
+import type { Meta } from "@viswakosh/shared";
+import { useLang } from "../lib/prefs";
+import { useSearch } from "../search/useSearch";
+
+const EXAMPLES = ["algorithm", "satellite", "phoneme", "dynasty", "bandwidth", "orbit"];
+
+export function SearchPage({ meta }: { meta: Meta | null }) {
+  const [, navigate] = useLocation();
+  const qs = new URLSearchParams(useQueryString());
+  const [query, setQuery] = useState(qs.get("q") ?? "");
+  const domainSlugs = useMemo(() => new Set((qs.get("d") ?? "").split(",").filter(Boolean)), [qs.get("d")]);
+  const [lang] = useLang();
+  const [active, setActive] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+
+  const domainIds = useMemo(
+    () => new Set((meta?.domains ?? []).filter((d) => domainSlugs.has(d.slug)).map((d) => d.id)),
+    [meta, domainSlugs],
+  );
+  const domainById = useMemo(() => new Map((meta?.domains ?? []).map((d) => [d.id, d])), [meta]);
+  const { hits, loading, error, normalised } = useSearch(query, lang, meta?.dataVersion, domainIds);
+  const langInfo = meta?.languages.find((l) => l.code === lang);
+
+  // keep ?q= and ?d= in the URL so searches are shareable
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (query) p.set("q", query);
+    if (domainSlugs.size) p.set("d", [...domainSlugs].join(","));
+    const next = p.toString();
+    if (next !== new URLSearchParams(window.location.search).toString()) {
+      navigate(next ? `/?${next}` : "/", { replace: true });
+    }
+  }, [query, domainSlugs, navigate]);
+
+  useEffect(() => {
+    setActive(0);
+  }, [normalised, lang, domainIds]);
+
+  useEffect(() => {
+    list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [active]);
+
+  const toggleDomain = (slug: string) => {
+    const next = new Set(domainSlugs);
+    if (next.has(slug)) next.delete(slug);
+    else next.add(slug);
+    const p = new URLSearchParams();
+    if (query) p.set("q", query);
+    if (next.size) p.set("d", [...next].join(","));
+    navigate(`/?${p.toString()}`, { replace: true });
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive((a) => Math.min(a + 1, hits.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((a) => Math.max(a - 1, 0));
+    } else if (e.key === "Enter" && hits[active]) {
+      navigate(`/term/${hits[active].id}`);
+    } else if (e.key === "Escape") {
+      setQuery("");
+    }
+  };
+
+  const showResults = normalised.replace(/ /g, "").length >= 2;
+
+  return (
+    <div className="pt-10 sm:pt-16">
+      <section className="grid-swiss gap-y-6">
+        <div className="col-span-12 lg:col-span-2">
+          <p className="label">01 — Search</p>
+        </div>
+        <div className="col-span-12 lg:col-span-10">
+          <label htmlFor="q" className="sr-only">
+            English term
+          </label>
+          <div className="rule-b flex items-end gap-4 pb-2">
+            <input
+              id="q"
+              ref={input}
+              type="search"
+              autoFocus
+              autoComplete="off"
+              spellCheck={false}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={onKey}
+              placeholder="Type an English term"
+              role="combobox"
+              aria-expanded={showResults && hits.length > 0}
+              aria-controls="results"
+              aria-activedescendant={hits[active] ? `hit-${hits[active].id}` : undefined}
+              className="w-full min-w-0 bg-transparent text-4xl font-semibold tracking-tight placeholder:text-muted/50 focus:outline-none sm:text-6xl lg:text-display [&::-webkit-search-cancel-button]:hidden"
+            />
+            <kbd className="mb-2 hidden shrink-0 border border-rule px-1.5 text-2xs text-muted sm:block">/</kbd>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+            <span className="tabular-nums">
+              {meta ? meta.totals.terms.toLocaleString("en-IN") : "—"} terms
+            </span>
+            <span>
+              English → <span lang={lang} className="font-semibold text-ink">{langInfo?.native ?? "हिन्दी"}</span>
+            </span>
+            {loading && <span className="text-signal">loading index…</span>}
+            {error && <span className="text-signal">Could not load: {error}</span>}
+          </div>
+          {meta && (
+            <div role="group" aria-label="Filter by domain" className="mt-5 flex flex-wrap gap-2">
+              {meta.domains.map((d) => {
+                const on = domainSlugs.has(d.slug);
+                return (
+                  <button
+                    key={d.slug}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggleDomain(d.slug)}
+                    className={`border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                      on ? "border-signal bg-signal text-white" : "border-rule hover:bg-ink hover:text-paper"
+                    }`}
+                  >
+                    {d.nameEn}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {showResults ? (
+        <section aria-live="polite" className="grid-swiss mt-12">
+          <div className="col-span-12 lg:col-span-2">
+            <p className="label">02 — Results</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums">{hits.length}</p>
+          </div>
+          <div className="col-span-12 mt-4 lg:col-span-10 lg:mt-0">
+            <div className="rule-b label grid grid-cols-12 gap-x-6 pb-2">
+              <span className="col-span-1">No.</span>
+              <span className="col-span-5 sm:col-span-4">English</span>
+              <span lang={lang} className="col-span-6 sm:col-span-5">
+                {langInfo?.native ?? "हिन्दी"}
+              </span>
+              <span className="hidden sm:col-span-2 sm:block">Domain</span>
+            </div>
+            {hits.length === 0 && !loading ? (
+              <p className="py-10 text-muted">
+                No match for “{query.trim()}”. The current dataset covers {meta?.domains.length ?? 5} domains — try a
+                different spelling or remove domain filters.
+              </p>
+            ) : (
+              <ol id="results" ref={list} role="listbox" aria-label="Results">
+                {hits.map((h, i) => (
+                  <li
+                    key={h.id}
+                    id={`hit-${h.id}`}
+                    data-i={i}
+                    role="option"
+                    aria-selected={i === active}
+                    onMouseEnter={() => setActive(i)}
+                    onClick={() => navigate(`/term/${h.id}`)}
+                    className={`group relative grid cursor-pointer grid-cols-12 items-baseline gap-x-6 border-b border-rule/15 py-3 transition-colors duration-100 ${
+                      i === active ? "bg-wash" : ""
+                    }`}
+                    style={{ animationDelay: `${Math.min(i, 12) * 12}ms` }}
+                  >
+                    <span
+                      aria-hidden
+                      className={`absolute top-0 bottom-0 -left-3 w-1 bg-signal transition-opacity duration-100 ${
+                        i === active ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                    <span className="col-span-1 text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="col-span-5 font-medium sm:col-span-4">
+                      <Highlight text={h.en} q={normalised} />
+                    </span>
+                    <span lang={lang} className="col-span-6 text-lg sm:col-span-5">
+                      {h.tx[0]}
+                      {h.tx.length > 1 && <span className="text-muted">, {h.tx.slice(1).join(", ")}</span>}
+                    </span>
+                    <span className="col-span-11 col-start-2 text-xs text-muted sm:col-span-2 sm:col-start-auto">
+                      {domainById.get(h.domainId)?.nameEn}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </section>
+      ) : (
+        <Intro meta={meta} onPick={(w) => { setQuery(w); input.current?.focus(); }} />
+      )}
+    </div>
+  );
+}
+
+function Highlight({ text, q }: { text: string; q: string }) {
+  if (!q) return <>{text}</>;
+  const i = text.toLowerCase().indexOf(q);
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="bg-transparent text-signal">{text.slice(i, i + q.length)}</mark>
+      {text.slice(i + q.length)}
+    </>
+  );
+}
+
+function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => void }) {
+  return (
+    <section className="grid-swiss mt-16 gap-y-10">
+      <div className="col-span-12 lg:col-span-2">
+        <p className="label">02 — Index</p>
+      </div>
+      <div className="col-span-12 sm:col-span-6 lg:col-span-5">
+        <p className="text-mega font-bold tracking-tighter tabular-nums">
+          {meta ? Math.round(meta.totals.terms / 1000) : "—"}
+          <span className="text-signal">k</span>
+        </p>
+        <p className="mt-4 max-w-sm text-lg leading-snug">
+          standard scientific and technical terms, as fixed by the Commission for Scientific and Technical Terminology.
+        </p>
+        <div className="mt-8">
+          <p className="label mb-2">Try</p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {EXAMPLES.map((w) => (
+              <button
+                key={w}
+                type="button"
+                onClick={() => onPick(w)}
+                className="text-lg font-medium underline decoration-1 underline-offset-4 transition-colors hover:text-signal"
+              >
+                {w}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="col-span-12 sm:col-span-6 lg:col-span-5">
+        <p className="label rule-b pb-2">Domains</p>
+        <ol>
+          {(meta?.domains ?? []).map((d, i) => (
+            <li key={d.slug} className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-3 border-b border-rule/15 py-3">
+              <span className="text-xs text-muted tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <span>
+                <span className="font-medium">{d.nameEn}</span>{" "}
+                <span lang="hi" className="text-muted">
+                  {d.nameHi}
+                </span>
+              </span>
+              <span className="tabular-nums">{d.terms.toLocaleString("en-IN")}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
