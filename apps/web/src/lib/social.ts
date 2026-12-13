@@ -10,7 +10,7 @@ export const tweetMe = intent({ text: `@${HANDLE} ` });
 
 /** A post sharing the site. */
 export const tweetShare = intent({
-  text: "Padkosh: look up the standard Hindi word for any English technical term, from CSTT glossaries.",
+  text: "Padkosh: the real Hindi term for a technical word, not a transliteration. algorithm → कलन विधि, not एल्गोरिदम.",
   url: SITE,
   via: HANDLE,
 });

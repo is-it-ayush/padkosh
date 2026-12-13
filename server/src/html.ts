@@ -5,8 +5,9 @@ import type { Browse, Meta, TermResponse } from "@padkosh/shared";
 
 export const SITE_NAME = "Padkosh";
 const TAGLINE = "Padkosh · पदकोश";
+export const HEADLINE = "The real Hindi term, not a transliteration";
 const DESCRIPTION =
-  "Look up the standard Hindi word for an English scientific or technical term, from CSTT glossaries.";
+  "Translate apps write एल्गोरिदम. The standard Hindi term is कलन विधि. Look up the official Hindi word for English scientific and technical terms, from the Government of India’s CSTT glossaries.";
 
 export interface Page {
   path: string;
@@ -39,7 +40,7 @@ export function renderHtml(template: string, site: string, p: Page): string {
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Padkosh: English to Hindi technical terms" />`,
+    `<meta property="og:image:alt" content="algorithm: not एल्गोरिदम but कलन विधि. Padkosh, the real Hindi term." />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:locale:alternate" content="hi_IN" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
@@ -60,8 +61,8 @@ const fmt = (n: number) => n.toLocaleString("en-IN");
 export function homePage(site: string, meta: Meta): Page {
   return {
     path: "/",
-    title: `${TAGLINE} · English to Hindi technical terms`,
-    description: `Find the standard Hindi term for ${fmt(meta.totals.terms)} English scientific and technical words, from CSTT glossaries.`,
+    title: `${TAGLINE} · ${HEADLINE}`,
+    description: `Translate apps write एल्गोरिदम. The standard Hindi term is कलन विधि. Look up ${fmt(meta.totals.terms)} scientific and technical terms from the Government of India’s CSTT glossaries.`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -153,7 +154,7 @@ export function termPage(site: string, meta: Meta, t: TermResponse, lang: string
     ? `${term.en} in Hindi: ${words[0]} · ${SITE_NAME}`
     : `${term.en} · ${SITE_NAME}`;
   const description = words.length
-    ? `“${term.en}” (${term.domain.nameEn}) in Hindi is ${words.map((w) => `“${w}”`).join(", ")}. ` +
+    ? `The standard Hindi term for “${term.en}” (${term.domain.nameEn}) is ${words.map((w) => `“${w}”`).join(", ")}. ` +
       `Standard term from the CSTT ${src?.title ?? "glossary"}${page ? `, page ${page}` : ""}.`
     : `“${term.en}” from the CSTT ${term.domain.nameEn} glossary.`;
   return {

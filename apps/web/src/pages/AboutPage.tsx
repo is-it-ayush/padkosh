@@ -49,11 +49,14 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
   return (
     <div className="pt-10 sm:pt-16">
       <h1 className="max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">
-        India’s standard technical terms, quick to look up.
+        The real Hindi term, <span className="text-signal">not a transliteration.</span>
       </h1>
       <p className="mt-6 max-w-2xl text-xl leading-relaxed text-muted">
-        The government decides the official Hindi word for each English technical term. Those words sit in thick
-        printed glossaries. Padkosh puts them in one search box.
+        Ask a translate app or a chatbot for “algorithm” in Hindi and you often get <span lang="hi">एल्गोरिदम</span>:
+        the English word, spelled in Devanagari. India already has a standard term,{" "}
+        <span lang="hi" className="font-semibold text-ink">कलन विधि</span>, set by the government’s Commission for
+        Scientific and Technical Terminology. Those terms sit in thick printed glossaries. Padkosh puts them in one
+        search box, science and technology first.
       </p>
 
       <div className="mt-12 mb-16 grid grid-cols-2 gap-y-8 sm:grid-cols-4">
@@ -66,8 +69,8 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
       <Row n="01" title="What you can do">
         <ul className="list-disc space-y-2 pl-5 marker:text-signal">
           <li>
-            <strong className="font-semibold">Search</strong> in English, or type in Devanagari to go from Hindi to
-            English. Small typos still match.
+            <strong className="font-semibold">Search</strong> in English, or in Hindi to go the other way. No Hindi
+            keyboard? Type it in English letters: “kalan” finds <span lang="hi">कलन</span>. Small typos still match.
           </li>
           <li>
             <strong className="font-semibold">Check the print.</strong> Every term links to its page in the scanned
@@ -80,6 +83,14 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
           <li>
             <strong className="font-semibold">Browse</strong> a <L href="/domains">subject</L> A to Z, or follow the
             graph of related terms.
+          </li>
+          <li>
+            <strong className="font-semibold">Copy or listen</strong> to a term. Listening uses your device’s own
+            Hindi voice, if it has one.
+          </li>
+          <li>
+            <strong className="font-semibold">Use it offline.</strong> Pages and searches you’ve opened keep working
+            without a connection, and update when you’re back online.
           </li>
           <li>
             <strong className="font-semibold">Save</strong> terms and download them as CSV from{" "}

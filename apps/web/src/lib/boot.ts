@@ -29,7 +29,7 @@ export function takeBootTerm(id: number, lang: string): TermResponse | null {
   return t;
 }
 
-const BASE = "Padkosh · पदकोश · English to Hindi technical terms";
+const BASE = "Padkosh · पदकोश · The real Hindi term, not a transliteration";
 export const setTitle = (t?: string) => {
   document.title = t ? `${t} · Padkosh` : BASE;
 };
