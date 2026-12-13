@@ -296,20 +296,20 @@ function Daily() {
     fetchPick().then(setPick, () => undefined);
   };
   return (
-    <div className="rule-t mt-8 min-h-[7.5rem] pt-3">
+    <div className="slab min-h-[7.5rem] border-t border-rule bg-card pt-3 text-card-ink">
       <div className="flex items-baseline justify-between gap-4">
-        <p className="label">{daily ? "Term of the day" : "Random term"}</p>
-        <button type="button" onClick={another} className="label transition-colors hover:text-signal">
+        <p className="label text-card-ink">{daily ? "Term of the day" : "Random term"}</p>
+        <button type="button" onClick={another} className="label text-card-ink transition-opacity hover:opacity-70">
           Another ↻
         </button>
       </div>
       {pick && (
         <Link href={`/term/${pick.id}`} className="group mt-2 block">
-          <span className="block text-xl font-semibold group-hover:text-signal">{pick.en}</span>
-          <span lang="hi" className="block text-2xl text-signal">
+          <span className="block text-xl font-semibold group-hover:underline">{pick.en}</span>
+          <span lang="hi" className="block text-2xl text-card-term">
             {pick.text}
           </span>
-          <span className="text-xs text-muted">{pick.domain.nameEn}</span>
+          <span className="text-xs">{pick.domain.nameEn}</span>
         </Link>
       )}
     </div>
@@ -320,68 +320,44 @@ function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => voi
   return (
     <section className="grid-swiss mt-16 gap-y-10">
       <div className="col-span-12 lg:col-span-2">
-        <p className="label">02 — Index</p>
+        <p className="label">02 — Why</p>
       </div>
-      <div className="col-span-12 sm:col-span-6 lg:col-span-5">
-        <p className="text-mega font-bold tracking-tighter tabular-nums">
-          {meta ? Math.round(meta.totals.terms / 1000) : "—"}
-          <span className="text-signal">k</span>
-        </p>
-        <p className="mt-4 max-w-sm text-lg leading-snug">
-          standard scientific and technical terms, as set by the Government of India’s CSTT.
-        </p>
-        <Daily />
-        <div className="mt-8">
-          <div className="rule-b label grid grid-cols-3 gap-x-4 pb-2">
-            <span>Try</span>
-            <span>Spelled out</span>
-            <span>The real term</span>
-          </div>
-          <ul>
-            {EXAMPLES.map(([en, spelled, term]) => (
-              <li key={en} className="border-b border-rule/15">
-                <button
-                  type="button"
-                  onClick={() => onPick(en)}
-                  className="group grid w-full grid-cols-3 items-baseline gap-x-4 py-2 text-left"
-                >
-                  <span className="font-medium underline decoration-1 underline-offset-4 group-hover:text-signal">{en}</span>
-                  <s lang="hi" className="text-muted decoration-signal/70">
-                    {spelled}
-                  </s>
-                  <span lang="hi" className="text-lg font-semibold text-signal">
-                    {term}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+      <div className="col-span-12 sm:col-span-7 lg:col-span-6">
+        <div className="slab label grid grid-cols-3 gap-x-4 bg-hero py-2 text-hero-k">
+          <span>Try</span>
+          <span>Spelled out</span>
+          <span>The real term</span>
         </div>
+        <ul className="rule-t">
+          {EXAMPLES.map(([en, spelled, term]) => (
+            <li key={en} className="border-b border-rule/15">
+              <button
+                type="button"
+                onClick={() => onPick(en)}
+                className="group grid w-full grid-cols-3 items-baseline gap-x-4 py-2 text-left"
+              >
+                <span className="font-medium underline decoration-1 underline-offset-4 group-hover:text-signal">{en}</span>
+                <s lang="hi" className="text-muted decoration-signal/70">
+                  {spelled}
+                </s>
+                <span lang="hi" className="text-lg font-semibold text-signal">
+                  {term}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/check" className="label hover:text-signal">
+            Check a whole paragraph →
+          </Link>
+          <Link href="/domains" className="label hover:text-signal">
+            All {meta?.domains.length ?? ""} subjects →
+          </Link>
+        </p>
       </div>
-      <div className="col-span-12 sm:col-span-6 lg:col-span-5">
-        <p className="label rule-b pb-2">Science and technology</p>
-        <ol>
-          {(meta?.domains ?? [])
-            .filter((d) => d.field !== "humanities")
-            .sort((a, b) => b.terms - a.terms)
-            .slice(0, 6)
-            .map((d) => (
-              <li key={d.slug} className="border-b border-rule/15">
-                <Link href={`/domains/${d.slug}`} className="group flex items-baseline justify-between gap-3 py-3">
-                  <span>
-                    <span className="font-medium group-hover:text-signal">{d.nameEn}</span>{" "}
-                    <span lang="hi" className="text-muted">
-                      {d.nameHi}
-                    </span>
-                  </span>
-                  <span className="text-muted tabular-nums">{d.terms.toLocaleString("en-IN")}</span>
-                </Link>
-              </li>
-            ))}
-        </ol>
-        <Link href="/domains" className="label mt-4 inline-block hover:text-signal">
-          All {meta?.domains.length ?? ""} subjects →
-        </Link>
+      <div className="col-span-12 sm:col-span-5 lg:col-span-4">
+        <Daily />
       </div>
     </section>
   );
