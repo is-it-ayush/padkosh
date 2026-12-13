@@ -1,0 +1,129 @@
+"""Merge parsed glossary entries, apply corrections, and emit D1 SQL.
+
+Outputs:
+  out/terms.jsonl   one merged term per line (for inspection / other tools)
+  out/seed.sql      full reload of domains, sources, terms, translations, meta
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "out"
+BATCH = 150
+
+
+def norm_en(s: str) -> str:
+    """Must stay identical to packages/shared/src/normalise.ts."""
+    s = unicodedata.normalize("NFKC", s).lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return s.strip()
+
+
+def prefix2(n: str) -> str:
+    return n.replace(" ", "")[:2]
+
+
+def q(v: object) -> str:
+    if v is None:
+        return "NULL"
+    if isinstance(v, int):
+        return str(v)
+    return "'" + str(v).replace("'", "''") + "'"
+
+
+def inserts(table: str, cols: list[str], rows: list[tuple]) -> list[str]:
+    out = []
+    for i in range(0, len(rows), BATCH):
+        chunk = rows[i : i + BATCH]
+        vals = ",\n".join("(" + ",".join(q(v) for v in r) + ")" for r in chunk)
+        out.append(f"INSERT INTO {table} ({','.join(cols)}) VALUES\n{vals};")
+    return out
+
+
+def load_corrections() -> dict:
+    p = ROOT / "corrections.json"
+    return json.loads(p.read_text()) if p.exists() else {"en": {}, "drop": []}
+
+
+def main() -> None:
+    sources = json.loads((ROOT / "sources.json").read_text())
+    corr = load_corrections()
+    en_fix: dict[str, str] = corr.get("en", {})
+    drop = {norm_en(x) for x in corr.get("drop", [])}
+    drop_re = [re.compile(x) for x in corr.get("drop_regex", [])]
+
+    domains: dict[str, dict] = {}
+    for g in sources["glossaries"]:
+        domains.setdefault(g["domain"], {"slug": g["domain"], "name_en": g["domain_en"], "name_hi": g["domain_hi"]})
+    domain_ids = {slug: i + 1 for i, slug in enumerate(sorted(domains))}
+    source_ids = {g["id"]: i + 1 for i, g in enumerate(sources["glossaries"])}
+
+    terms: dict[tuple[str, str], dict] = {}
+    for g in sources["glossaries"]:
+        path = OUT / f"{g['id']}.parsed.jsonl"
+        if not path.exists():
+            sys.exit(f"missing {path}; run parse_archive.py first")
+        for line in path.read_text().splitlines():
+            r = json.loads(line)
+            if any(rx.search(r["en"]) for rx in drop_re):
+                continue
+            en = en_fix.get(r["en"], r["en"])
+            n = norm_en(en)
+            if not n or n in drop:
+                continue
+            key = (n, r["domain"])
+            t = terms.setdefault(key, {"en": en, "en_norm": n, "domain": r["domain"], "tr": []})
+            seen = {x["text"] for x in t["tr"]}
+            for hi in r["hi"]:
+                hi = unicodedata.normalize("NFC", hi)
+                if hi not in seen:
+                    t["tr"].append({"lang": "hi", "text": hi, "source": g["id"], "page": r["page"] or None})
+                    seen.add(hi)
+
+    ordered = sorted(terms.values(), key=lambda t: (t["en_norm"], t["domain"]))
+    with (OUT / "terms.jsonl").open("w") as f:
+        for t in ordered:
+            f.write(json.dumps(t, ensure_ascii=False) + "\n")
+
+    digest = hashlib.sha256((OUT / "terms.jsonl").read_bytes()).hexdigest()[:12]
+
+    stmts = [
+        "DELETE FROM translations;",
+        "DELETE FROM terms;",
+        "DELETE FROM sources;",
+        "DELETE FROM domains;",
+    ]
+    stmts += inserts(
+        "domains",
+        ["id", "slug", "name_en", "name_hi"],
+        [(domain_ids[s], s, d["name_en"], d["name_hi"]) for s, d in sorted(domains.items())],
+    )
+    stmts += inserts(
+        "sources",
+        ["id", "slug", "title", "url", "publisher", "lang_pair"],
+        [
+            (source_ids[g["id"]], g["id"], g["title"], sources["item_url"], sources["publisher"], g["lang_pair"])
+            for g in sources["glossaries"]
+        ],
+    )
+    term_rows, tr_rows = [], []
+    for i, t in enumerate(ordered, start=1):
+        term_rows.append((i, t["en"], t["en_norm"], prefix2(t["en_norm"]), domain_ids[t["domain"]]))
+        for x in t["tr"]:
+            tr_rows.append((i, x["lang"], x["text"], source_ids[x["source"]], x["page"]))
+    stmts += inserts("terms", ["id", "en", "en_norm", "prefix2", "domain_id"], term_rows)
+    stmts += inserts("translations", ["term_id", "lang_code", "text", "source_id", "page"], tr_rows)
+    stmts.append(f"INSERT OR REPLACE INTO meta (key, value) VALUES ('dataVersion', {q(digest)});")
+
+    (OUT / "seed.sql").write_text("\n".join(stmts) + "\n")
+    print(f"{len(term_rows)} terms, {len(tr_rows)} translations, {len(domains)} domains → out/seed.sql (v {digest})")
+
+
+if __name__ == "__main__":
+    main()
