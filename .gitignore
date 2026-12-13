@@ -14,6 +14,7 @@ docs/
 
 # vercel build output, project link and env files
 .vercel/
+.lighthouse/
 .env*
 
 # built from data/seed.sql
