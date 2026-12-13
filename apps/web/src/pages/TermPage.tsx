@@ -5,6 +5,7 @@ import { fetchTerm } from "../lib/api";
 import { useLang } from "../lib/prefs";
 import { useBookmarks } from "../lib/bookmarks";
 import { setTitle, takeBootTerm } from "../lib/boot";
+import { WordActions } from "../components/WordActions";
 
 // d3-force and the canvas code load after the term is on screen
 const TermGraph = lazy(() => import("../components/TermGraph").then((m) => ({ default: m.TermGraph })));
@@ -119,6 +120,9 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
                     {rest.map((t) => t.text).join(" · ")}
                   </p>
                 )}
+                <div className="mt-5">
+                  <WordActions text={primary.text} lang={lang} />
+                </div>
               </>
             ) : (
               <p className="mt-2 text-xl text-muted">No {langInfo?.name ?? lang} equivalent recorded yet.</p>
