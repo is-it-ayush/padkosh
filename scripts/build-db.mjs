@@ -2,6 +2,7 @@
 // Usage: node scripts/build-db.mjs [out]   (default data/padkosh.db)
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { normaliseHi } from "../packages/shared/src/hindi.ts";
 
 const out = process.argv[2] ?? "data/padkosh.db";
 const tmp = `${out}.tmp`;
@@ -13,6 +14,11 @@ for (const f of readdirSync("pipeline/schema").filter((f) => f.endsWith(".sql"))
 }
 db.exec("BEGIN");
 db.exec(readFileSync("data/seed.sql", "utf8"));
+// Word index for Hindi word families (see /api/term in server/src/app.ts).
+const addWord = db.prepare("INSERT OR IGNORE INTO hwords (lang_code, word, term_id) VALUES (?, ?, ?)");
+for (const { lang, text, id } of db.prepare("SELECT lang_code AS lang, text, term_id AS id FROM translations").iterate()) {
+  for (const w of new Set(normaliseHi(text).split(" "))) if (w.length >= 3) addWord.run(lang, w, id);
+}
 db.exec("COMMIT");
 db.exec("ANALYZE");
 db.exec("VACUUM");

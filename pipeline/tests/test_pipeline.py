@@ -8,7 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest  # noqa: E402
 
-from build_sql import norm_en, prefix2  # noqa: E402
+import json  # noqa: E402
+
+from build_sql import hi_key, norm_en, norm_hi, prefix2  # noqa: E402
 from hocr import Page, Word  # noqa: E402
 from parse_archive import (  # noqa: E402
     Line,
@@ -204,3 +206,14 @@ def test_fix_hi_words_whole_words_only() -> None:
     words = {"सकेत": "संकेत"}
     assert fix_hi_words("सकेत संक्रिया", words) == "संकेत संक्रिया"
     assert fix_hi_words("असकेत", words) == "असकेत"
+
+
+# ---------- Hindi keys: same fixtures as packages/shared/src/hindi.test.ts ----------
+
+HI_FIXTURES = json.loads((Path(__file__).resolve().parents[2] / "packages/shared/src/hindi.fixtures.json").read_text())
+
+
+@pytest.mark.parametrize("raw,norm,key", HI_FIXTURES)
+def test_hindi_matches_the_web_app(raw: str, norm: str, key: str) -> None:
+    assert norm_hi(raw) == norm
+    assert hi_key(norm) == key

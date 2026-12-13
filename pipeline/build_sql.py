@@ -12,6 +12,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
@@ -28,6 +29,33 @@ def norm_en(s: str) -> str:
 
 def prefix2(n: str) -> str:
     return n.replace(" ", "")[:2]
+
+
+def norm_hi(s: str) -> str:
+    """Must stay identical to normaliseHi in packages/shared/src/hindi.ts."""
+    s = unicodedata.normalize("NFC", unicodedata.normalize("NFD", s).replace("\u093c", ""))
+    s = s.replace("\u0901", "\u0902").replace("\u200c", "").replace("\u200d", "")
+    return re.sub(r"[^\u0900-\u0963\u0966-\u097f0-9]+", " ", s).strip()
+
+
+_HI_LETTER = re.compile(r"[\u0905-\u0939\u0960\u0961]")
+
+
+def hi_key(n: str) -> str:
+    """Must stay identical to hiKey in packages/shared/src/hindi.ts."""
+    out, letters = "", 0
+    for ch in n:
+        if ch == "\u094d":
+            if letters == 1 and not out.endswith("\u094d"):
+                out += ch
+            continue
+        if not _HI_LETTER.match(ch):
+            continue
+        if letters == 2:
+            break
+        out += ch
+        letters += 1
+    return out if letters == 2 else ""
 
 
 def q(v: object) -> str:
@@ -63,6 +91,14 @@ def fix_hi_words(text: str, words: dict[str, str]) -> str:
 
 def item_url(sources: dict, g: dict) -> str:
     return f"https://archive.org/details/{g['item']}" if "item" in g else sources["item_url"]
+
+
+def scan_url(sources: dict, g: dict) -> str:
+    """The archive.org viewer at one scan; {n} is the 0-based leaf. Items holding several books
+    (the first six glossaries) need the book's file name in the path."""
+    if "item" in g:
+        return f"https://archive.org/details/{g['item']}/page/n{{n}}/mode/1up"
+    return f"https://archive.org/details/{sources['item']}/{quote(g['base'])}/page/n{{n}}/mode/1up"
 
 
 def load_corrections() -> dict:
@@ -107,7 +143,9 @@ def main() -> None:
             for hi in r["hi"]:
                 hi = fix_hi_words(unicodedata.normalize("NFC", hi), hi_words)
                 if hi not in seen:
-                    t["tr"].append({"lang": "hi", "text": hi, "source": g["id"], "page": r["page"] or None})
+                    t["tr"].append(
+                        {"lang": "hi", "text": hi, "source": g["id"], "page": r["page"] or None, "leaf": r.get("leaf")}
+                    )
                     seen.add(hi)
 
     ordered = sorted(terms.values(), key=lambda t: (t["en_norm"], t["domain"]))
@@ -134,9 +172,18 @@ def main() -> None:
     )
     stmts += inserts(
         "sources",
-        ["id", "slug", "title", "url", "publisher", "lang_pair"],
+        ["id", "slug", "title", "url", "publisher", "lang_pair", "scan_url", "noisy"],
         [
-            (source_ids[g["id"]], g["id"], g["title"], item_url(sources, g), sources["publisher"], g["lang_pair"])
+            (
+                source_ids[g["id"]],
+                g["id"],
+                g["title"],
+                item_url(sources, g),
+                sources["publisher"],
+                g["lang_pair"],
+                scan_url(sources, g),
+                1 if g.get("strict") else 0,
+            )
             for g in live
         ],
     )
@@ -144,9 +191,10 @@ def main() -> None:
     for i, t in enumerate(ordered, start=1):
         term_rows.append((i, t["en"], t["en_norm"], prefix2(t["en_norm"]), domain_ids[t["domain"]]))
         for x in t["tr"]:
-            tr_rows.append((i, x["lang"], x["text"], source_ids[x["source"]], x["page"]))
+            hkey = hi_key(norm_hi(x["text"])) if x["lang"] == "hi" else ""
+            tr_rows.append((i, x["lang"], x["text"], source_ids[x["source"]], x["page"], x["leaf"], hkey or None))
     stmts += inserts("terms", ["id", "en", "en_norm", "prefix2", "domain_id"], term_rows)
-    stmts += inserts("translations", ["term_id", "lang_code", "text", "source_id", "page"], tr_rows)
+    stmts += inserts("translations", ["term_id", "lang_code", "text", "source_id", "page", "leaf", "hkey"], tr_rows)
     stmts.append(f"INSERT OR REPLACE INTO meta (key, value) VALUES ('dataVersion', {q(digest)});")
 
     DATA.mkdir(exist_ok=True)

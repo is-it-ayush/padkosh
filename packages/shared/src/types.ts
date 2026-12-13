@@ -36,6 +36,10 @@ export interface Translation {
   text: string;
   source: { slug: string; title: string; url: string };
   page: string | null;
+  /** The archive.org viewer open at the scanned page this came from. */
+  scan: string | null;
+  /** From a volume whose OCR is noticeably rough, so worth checking against the scan. */
+  noisy: boolean;
 }
 
 export interface TermDetail {
@@ -50,11 +54,41 @@ export interface Neighbour {
   en: string;
   text: string | null;
   domainId: number;
-  /** Shared normalised tokens with the centre term. */
+  /** Shared normalised English tokens with the centre term. */
   shared: string[];
+  /** Shared Hindi words with the centre term's translations. */
+  sharedHi: string[];
+}
+
+/** The same English headword in another subject. */
+export interface Sense {
+  id: number;
+  domain: { slug: string; nameEn: string; nameHi: string };
+  texts: string[];
 }
 
 export interface TermResponse {
   term: TermDetail;
+  /** Same headword in other subjects, often with a different Hindi term. */
+  senses: Sense[];
   neighbours: Neighbour[];
+}
+
+/** One page of a subject's terms starting with a letter. Rows are [termId, english, firstTranslation]. */
+export interface Browse {
+  domain: Domain;
+  letter: string;
+  page: number;
+  pages: number;
+  /** Terms per first letter in this subject; "#" covers digits. */
+  letters: [string, number][];
+  rows: [number, string, string | null][];
+}
+
+/** A term picked for the home page. */
+export interface PickedTerm {
+  id: number;
+  en: string;
+  text: string;
+  domain: { slug: string; nameEn: string };
 }
