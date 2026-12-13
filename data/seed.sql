@@ -1629,7 +1629,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (1740,'acephaly','acephaly','ac',43),
 (1741,'Acer','acer','ac',7),
 (1742,'Aceraceae','aceraceae','ac',7),
-(1743,'aceredited library school','aceredited library school','ac',21),
 (1744,'Acerentomidae','acerentomidae','ac',43),
 (1745,'acerose','acerose','ac',7),
 (1746,'acerose','acerose','ac',43),
@@ -1923,7 +1922,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (2035,'Acknowledgement frame','acknowledgement frame','ac',22),
 (2036,'Acknowledgement policy','acknowledgement policy','ac',22),
 (2037,'ACL access control list','acl access control list','ac',22),
-(2038,'aclditive finish','aclditive finish','ac',8),
 (2039,'aclophilous','aclophilous','ac',7),
 (2040,'aclotropic body','aclotropic body','ac',28),
 (2041,'aclotropy','aclotropy','ac',8),
@@ -2096,9 +2094,7 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (2207,'acoustical resistance','acoustical resistance','ac',33),
 (2208,'Acoustical sound enclosure','acoustical sound enclosure','ac',22),
 (2209,'acoustical stiffness','acoustical stiffness','ac',40),
-(2210,'acoustical stiffuess unit','acoustical stiffuess unit','ac',33),
 (2211,'acousticist','acousticist','ac',25),
-(2212,'acoustico-laterai line','acoustico laterai line','ac',33),
 (2213,'acoustico-lateral system','acoustico lateral system','ac',43),
 (2214,'acoustics','acoustics','ac',25),
 (2215,'acoustics','acoustics','ac',40),
@@ -2148,7 +2144,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (2259,'acquittance roll','acquittance roll','ac',17),
 (2260,'Acquorea','acquorea','ac',43),
 (2261,'acrage','acrage','ac',18),
-(2262,'acralor','acralor','ac',8),
 (2263,'acraspedote','acraspedote','ac',43),
 (2264,'acre','acre','ac',28),
 (2265,'acre foot','acre foot','ac',37),
@@ -2270,9 +2265,7 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (2382,'acropulse','acropulse','ac',33),
 (2383,'acrorhynchous','acrorhynchous','ac',43),
 (2384,'Acrosalenia spiz:0sa','acrosalenia spiz 0sa','ac',18),
-(2385,'acrosol particles','acrosol particles','ac',18),
 (2386,'acrosome','acrosome','ac',37),
-(2387,'acrospace vehicle','acrospace vehicle','ac',40),
 (2388,'Acrospermaceae','acrospermaceae','ac',37),
 (2389,'acrospire','acrospire','ac',7),
 (2390,'acrospore','acrospore','ac',7),
@@ -2429,7 +2422,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (2540,'action potential','action potential','ac',36),
 (2541,'action potential','action potential','ac',37),
 (2542,'action principle','action principle','ac',8),
-(2543,'action probabiiity','action probabiiity','ac',8),
 (2544,'action programme','action programme','ac',13),
 (2545,'action research','action research','ac',21),
 (2546,'action residence resistance','action residence resistance','ac',3),
@@ -2447,7 +2439,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (2557,'action word','action word','ac',25),
 (2558,'actiphenol','actiphenol','ac',8),
 (2559,'actiromorphy Bat (radial symmetry)','actiromorphy bat radial symmetry','ac',37),
-(2560,'activaled cathode','activaled cathode','ac',8),
 (2561,'activate','activate','ac',37),
 (2562,'activated adsorption','activated adsorption','ac',8),
 (2563,'activated alumina','activated alumina','ac',8),
@@ -3355,7 +3346,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (3461,'Adjust','adjust','ad',22),
 (3462,'adjust text mode','adjust text mode','ad',11),
 (3463,'Adjust text mode','adjust text mode','ad',22),
-(3464,'adjustablc lens holder','adjustablc lens holder','ad',33),
 (3465,'adjustable','adjustable','ad',8),
 (3466,'adjustable','adjustable','ad',20),
 (3467,'adjustable arca nozzle','adjustable arca nozzle','ad',40),
@@ -4477,7 +4467,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (4581,'aggrandizer','aggrandizer','ag',21),
 (4582,'aggravated assault','aggravated assault','ag',39),
 (4583,'aggravation','aggravation','ag',2),
-(4584,'aggrcgate recoil','aggrcgate recoil','ag',8),
 (4585,'aggrcgative index Mlh','aggrcgative index mlh','ag',37),
 (4586,'aggregant','aggregant','ag',32),
 (4587,'Aggregate','aggregate','ag',22),
@@ -4607,7 +4596,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (4710,'agrarian reform','agrarian reform','ag',21),
 (4711,'agrarian revolution','agrarian revolution','ag',21),
 (4712,'agrarian socialism','agrarian socialism','ag',21),
-(4713,'agrarian socicly','agrarian socicly','ag',17),
 (4714,'agrarians','agrarians','ag',21),
 (4715,'agravic','agravic','ag',33),
 (4716,'agravic','agravic','ag',40),
@@ -4785,7 +4773,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (4887,'aiming symbol','aiming symbol','ai',11),
 (4888,'Aiming symbol','aiming symbol','ai',22),
 (4889,'aiming test','aiming test','ai',36),
-(4890,'aimost compicx','aimost compicx','ai',28),
 (4891,'aimucantar circle','aimucantar circle','ai',33),
 (4892,'Ainitoch ondria','ainitoch ondria','ai',7),
 (4893,'Ainitoch ondria','ainitoch ondria','ai',43),
@@ -6014,7 +6001,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (6110,'almoraite','almoraite','al',37),
 (6111,'almost circular orbit','almost circular orbit','al',28),
 (6112,'almost complex structure','almost complex structure','al',28),
-(6113,'almost cornplex manifold','almost cornplex manifold','al',28),
 (6114,'almost periodic function','almost periodic function','al',28),
 (6115,'almost semi-Kahler space','almost semi kahler space','al',28),
 (6116,'almost uniform convergence','almost uniform convergence','al',28),
@@ -6076,7 +6062,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (6171,'Alpha test','alpha test','al',22),
 (6172,'alpha tocopherol','alpha tocopherol','al',8),
 (6173,'alpha tocopherol','alpha tocopherol','al',20),
-(6174,'alpha unstabie','alpha unstabie','al',33),
 (6175,'alphabet','alphabet','al',8),
 (6176,'alphabet','alphabet','al',13),
 (6177,'Alphabet','alphabet','al',22),
@@ -7728,7 +7713,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (7819,'anecdotalism','anecdotalism','an',36),
 (7820,'anecdote','anecdote','an',26),
 (7821,'anechoic chamber','anechoic chamber','an',36),
-(7822,'anehorage','anehorage','an',17),
 (7823,'anelastic after effect','anelastic after effect','an',40),
 (7824,'anelasticity','anelasticity','an',40),
 (7825,'anemo-cinemograph','anemo cinemograph','an',37),
@@ -8063,7 +8047,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (8156,'anilate','anilate','an',8),
 (8157,'anilic acid','anilic acid','an',8),
 (8158,'Anilide blue','anilide blue','an',8),
-(8159,'anilinc test','anilinc test','an',8),
 (8160,'aniline','aniline','an',8),
 (8161,'aniline','aniline','an',40),
 (8162,'aniline blue','aniline blue','an',8),
@@ -8335,7 +8318,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (8429,'annual equation','annual equation','an',28),
 (8430,'annual establishment','annual establishment','an',2),
 (8431,'annual fair','annual fair','an',17),
-(8432,'annual fcstoon','annual fcstoon','an',17),
 (8433,'annual heat wave','annual heat wave','an',33),
 (8434,'annual improvement factor','annual improvement factor','an',12),
 (8435,'annual increment','annual increment','an',2),
@@ -8672,7 +8654,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (8764,'antarctic region','antarctic region','an',37),
 (8765,'antarctic Zone','antarctic zone','an',37),
 (8766,'Antarctica antarctic circle','antarctica antarctic circle','an',37),
-(8767,'antaretic convergence','antaretic convergence','an',37),
 (8768,'antarthritic','antarthritic','an',37),
 (8769,'antazoline','antazoline','an',37),
 (8770,'antclopz','antclopz','an',43),
@@ -9030,7 +9011,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (9129,'anti-ceremonialism','anti ceremonialism','an',32),
 (9130,'anti coincidence','anti coincidence','an',40),
 (9131,'anti-colonialism','anti colonialism','an',19),
-(9132,'anti-condcnsation paint','anti condcnsation paint','an',8),
 (9133,'anti-conformation','anti conformation','an',8),
 (9134,'anti-corrosion','anti corrosion','an',8),
 (9135,'Anti-corruption Officer','anti corruption officer','an',2),
@@ -10078,7 +10058,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (10178,'Applicative language','applicative language','ap',22),
 (10179,'Applicative order','applicative order','ap',22),
 (10180,'applicator','applicator','ap',8),
-(10181,'applicd geometry','applicd geometry','ap',28),
 (10182,'applied','applied','ap',17),
 (10183,'applied','applied','ap',18),
 (10184,'applied chemistry','applied chemistry','ap',8),
@@ -10852,7 +10831,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (10951,'areal acceleration','areal acceleration','ar',33),
 (10952,'areal activities','areal activities','ar',17),
 (10953,'areal change Aith','areal change aith','ar',17),
-(10954,'areal cocrdinates','areal cocrdinates','ar',28),
 (10955,'areal differentiation','areal differentiation','ar',17),
 (10956,'areal differentiation','areal differentiation','ar',18),
 (10957,'areal eruption','areal eruption','ar',17),
@@ -11499,7 +11477,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (11594,'articulate','articulate','ar',25),
 (11595,'articulate group','articulate group','ar',34),
 (11596,'articulate industrial ark','articulate industrial ark','ar',12),
-(11597,'articulate langnage','articulate langnage','ar',25),
 (11598,'articulate reader','articulate reader','ar',23),
 (11599,'articulate sentence','articulate sentence','ar',25),
 (11600,'articulate type','articulate type','ar',43),
@@ -12159,7 +12136,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (12253,'Assize of Mort','assize of mort','as',21),
 (12254,'Assize of novel','assize of novel','as',21),
 (12255,'Assmann’s method','assmann s method','as',8),
-(12256,'associatcd sets MIN','associatcd sets min','as',37),
 (12257,'associate','associate','as',21),
 (12258,'associate','associate','as',37),
 (12259,'associate advertising','associate advertising','as',23),
@@ -12263,7 +12239,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (12356,'associative operation','associative operation','as',28),
 (12357,'associative play','associative play','as',13),
 (12358,'Associative property','associative property','as',22),
-(12359,'associative rclation','associative rclation','as',28),
 (12360,'associative relation','associative relation','as',25),
 (12361,'associative socialism','associative socialism','as',12),
 (12362,'associative storage','associative storage','as',11),
@@ -12484,7 +12459,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (12576,'astronomical unit','astronomical unit','as',28),
 (12577,'astronomical unit','astronomical unit','as',40),
 (12578,'astronomical zenith','astronomical zenith','as',33),
-(12579,'astronomiccal tide gencrating force','astronomiccal tide gencrating force','as',28),
 (12580,'astronomy','astronomy','as',40),
 (12581,'astronomy C','astronomy c','as',37),
 (12582,'Astrononion','astrononion','as',37),
@@ -12795,7 +12769,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (12885,'atmospheric braking','atmospheric braking','at',40),
 (12886,'atmospheric circulation','atmospheric circulation','at',18),
 (12887,'atmospheric circulation','atmospheric circulation','at',33),
-(12888,'atmospheric clectricity','atmospheric clectricity','at',40),
 (12889,'atmospheric colour','atmospheric colour','at',15),
 (12890,'atmospheric constituent','atmospheric constituent','at',40),
 (12891,'atmospheric delay','atmospheric delay','at',40),
@@ -13304,7 +13277,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (13391,'audio enquiry','audio enquiry','au',11),
 (13392,'Audio enquiry','audio enquiry','au',22),
 (13393,'audio-equillibruim P/y','audio equillibruim p y','au',37),
-(13394,'audio frequcncy amplificr','audio frequcncy amplificr','au',37),
 (13395,'audio-frequency','audio frequency','au',10),
 (13396,'audio frequency','audio frequency','au',37),
 (13397,'audio frequency','audio frequency','au',40),
@@ -13749,7 +13721,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (13834,'auto-intoxication','auto intoxication','au',36),
 (13835,'auto-intoxication','auto intoxication','au',39),
 (13836,'Auto logon','auto logon','au',22),
-(13837,'auto-lonization','auto lonization','au',33),
 (13838,'auto-manual ommun. board','auto manual ommun board','au',21),
 (13839,'auto-manual switch board','auto manual switch board','au',21),
 (13840,'auto-motor set','auto motor set','au',10),
@@ -13956,7 +13927,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (14042,'automatic belligerency','automatic belligerency','au',19),
 (14043,'automatic bias','automatic bias','au',33),
 (14044,'automatic bias compensation','automatic bias compensation','au',33),
-(14045,'automatic burctte','automatic burctte','au',8),
 (14046,'automatic call distributor','automatic call distributor','au',11),
 (14047,'Automatic call distributor','automatic call distributor','au',22),
 (14048,'automatic calling','automatic calling','au',11),
@@ -15898,7 +15868,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (15982,'band limited signal','band limited signal','ba',40),
 (15983,'band-limited signal space','band limited signal space','ba',33),
 (15984,'band matrix','band matrix','ba',40),
-(15985,'band motding press','band motding press','ba',8),
 (15986,'band moulding','band moulding','ba',19),
 (15987,'band of cloud','band of cloud','ba',17),
 (15988,'band of people','band of people','ba',17),
@@ -16577,7 +16546,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (16656,'base rule','base rule','ba',25),
 (16657,'base salinity','base salinity','ba',37),
 (16658,'base saturation','base saturation','ba',37),
-(16659,'base scction','base scction','ba',37),
 (16660,'base sheet','base sheet','ba',37),
 (16661,'base shifting','base shifting','ba',37),
 (16662,'base size','base size','ba',18),
@@ -17018,7 +16986,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (17095,'Batesian mimicry','batesian mimicry','ba',43),
 (17096,'bath','bath','ba',37),
 (17097,'bath brick','bath brick','ba',37),
-(17098,'bath clectroplating','bath clectroplating','ba',40),
 (17099,'bath coating','bath coating','ba',37),
 (17100,'bath dipping','bath dipping','ba',40);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
@@ -17292,7 +17259,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (17367,'beam plasma amplifier','beam plasma amplifier','be',33),
 (17368,'beam power tube','beam power tube','be',33),
 (17369,'beam power valve (tube)','beam power valve tube','be',40),
-(17370,'beam projcctile','beam projcctile','be',33),
 (17371,'beam rider guidance','beam rider guidance','be',33),
 (17372,'beam riding','beam riding','be',33),
 (17373,'beam rotation','beam rotation','be',40),
@@ -17951,7 +17917,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (18024,'Berlin green','berlin green','be',8),
 (18025,'Berlin iron','berlin iron','be',8),
 (18026,'berm bank','berm bank','be',17),
-(18027,'Berman densiiy balance','berman densiiy balance','be',33),
 (18028,'Bermuda','bermuda','be',17),
 (18029,'Bermuda grass','bermuda grass','be',17),
 (18030,'bermudite','bermudite','be',18),
@@ -18010,7 +17975,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (18083,'besom','besom','be',7),
 (18084,'bespea movement','bespea movement','be',7),
 (18085,'bespeak performance','bespeak performance','be',41),
-(18086,'Besscl''s incquality MIh','besscl s incquality mih','be',37),
 (18087,'Besseiner process','besseiner process','be',8),
 (18088,'Besseiner process','besseiner process','be',18),
 (18089,'Bessel filter','bessel filter','be',40),
@@ -18180,7 +18144,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (18252,'bias impedance','bias impedance','bi',33),
 (18253,'bias in selection','bias in selection','bi',28),
 (18254,'bias light','bias light','bi',33),
-(18255,'bias modiilation','bias modiilation','bi',33),
 (18256,'bias oscillator','bias oscillator','bi',33),
 (18257,'bias seitinig','bias seitinig','bi',33),
 (18258,'bias stabilization','bias stabilization','bi',33),
@@ -18307,7 +18270,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (18378,'Bidery metal','bidery metal','bi',8),
 (18379,'bidet','bidet','bi',20),
 (18380,'bidialectal','bidialectal','bi',25),
-(18381,'bidirectionai microphone','bidirectionai microphone','bi',33),
 (18382,'bidirectional arrow','bidirectional arrow','bi',25),
 (18383,'Bidirectional communication','bidirectional communication','bi',22),
 (18384,'bidirectional iriode thyristor','bidirectional iriode thyristor','bi',37),
@@ -18322,7 +18284,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (18393,'bieacher','bieacher','bi',8),
 (18394,'bieb','bieb','bi',7),
 (18395,'bieb','bieb','bi',43),
-(18396,'bieeder','bieeder','bi',20),
 (18397,'Bielby layer','bielby layer','bi',8),
 (18398,'bielzite','bielzite','bi',18),
 (18399,'biemarginate','biemarginate','bi',43),
@@ -18784,7 +18745,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (18857,'binucleate form','binucleate form','bi',7),
 (18858,'binucleate schizont','binucleate schizont','bi',43),
 (18859,'binuelcar complex','binuelcar complex','bi',8),
-(18860,'bio-acration','bio acration','bi',37),
 (18861,'bio-astronautics','bio astronautics','bi',33),
 (18862,'bio-chemical','bio chemical','bi',37),
 (18863,'bio-chemist','bio chemist','bi',8),
@@ -18853,7 +18813,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (18925,'biological concentration factor','biological concentration factor','bi',7),
 (18926,'biological conditioning','biological conditioning','bi',7),
 (18927,'biological control','biological control','bi',7),
-(18928,'biological efficicncy','biological efficicncy','bi',7),
 (18929,'biological evolution','biological evolution','bi',3),
 (18930,'biological factor','biological factor','bi',18),
 (18931,'Biological family','biological family','bi',21),
@@ -19010,7 +18969,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (19081,'bipolarity','bipolarity','bi',34),
 (19082,'bipole machine','bipole machine','bi',33),
 (19083,'bipositive','bipositive','bi',8),
-(19084,'bipotar nerve cell','bipotar nerve cell','bi',43),
 (19085,'bipotenbial cathode','bipotenbial cathode','bi',33),
 (19086,'biprism','biprism','bi',33),
 (19087,'bipropeNant','bipropenant','bi',33),
@@ -19286,7 +19244,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (19356,'bivalyvular','bivalyvular','bi',37),
 (19357,'bivariant','bivariant','bi',28),
 (19358,'bivariant system','bivariant system','bi',28),
-(19359,'bivariatc array distribution','bivariatc array distribution','bi',28),
 (19360,'bivariate','bivariate','bi',28),
 (19361,'bivariate binomial disitribution','bivariate binomial disitribution','bi',28),
 (19362,'bivariate correlation coefficient','bivariate correlation coefficient','bi',28),
@@ -19682,7 +19639,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (19750,'blending','blending','bl',25),
 (19751,'blending','blending','bl',40),
 (19752,'blending batch','blending batch','bl',8),
-(19753,'blending characier','blending characier','bl',8),
 (19754,'blending error','blending error','bl',25),
 (19755,'blending inheritance','blending inheritance','bl',3),
 (19756,'blending inheritance','blending inheritance','bl',43),
@@ -19913,7 +19869,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (19980,'blocking layer cell','blocking layer cell','bl',33),
 (19981,'Blocking network','blocking network','bl',22),
 (19982,'blocking of records grouping of records)','blocking of records grouping of records','bl',11),
-(19983,'blocking osciliator','blocking osciliator','bl',33),
 (19984,'Blocking oscillator','blocking oscillator','bl',22),
 (19985,'blocking oscillator','blocking oscillator','bl',40),
 (19986,'blocking period','blocking period','bl',33),
@@ -20358,7 +20313,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (20424,'boiling rod','boiling rod','bo',8),
 (20425,'boiling spring','boiling spring','bo',18),
 (20426,'boiling water reactor','boiling water reactor','bo',33),
-(20427,'boiling water starcli','boiling water starcli','bo',20),
 (20428,'Boison mesa bolson plain','boison mesa bolson plain','bo',17),
 (20429,'boisterous gale','boisterous gale','bo',17),
 (20430,'Boizano Cauchy, property','boizano cauchy property','bo',28),
@@ -20463,7 +20417,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (20530,'bond character','bond character','bo',8),
 (20531,'bond cleavage','bond cleavage','bo',8),
 (20532,'bond cleavage','bond cleavage','bo',18),
-(20533,'bond clectrons','bond clectrons','bo',40),
 (20534,'bond covalent','bond covalent','bo',40),
 (20535,'bond creditor','bond creditor','bo',21),
 (20536,'bond debtor','bond debtor','bo',21),
@@ -20957,7 +20910,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (21023,'boron','boron','bo',8),
 (21024,'boron chamber','boron chamber','bo',33),
 (21025,'boron chamber tube','boron chamber tube','bo',8),
-(21026,'boron deficiency discase','boron deficiency discase','bo',7),
 (21027,'boron injury','boron injury','bo',7),
 (21028,'boron ultramarine','boron ultramarine','bo',8),
 (21029,'boronatrocalcite','boronatrocalcite','bo',8),
@@ -21337,7 +21289,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (21403,'brachial disc','brachial disc','br',43),
 (21404,'brachial ganglion','brachial ganglion','br',37),
 (21405,'brachial plexus','brachial plexus','br',37),
-(21406,'brachial skeicton','brachial skeicton','br',18),
 (21407,'brachial vein','brachial vein','br',37),
 (21408,'brachialis brevis','brachialis brevis','br',37),
 (21409,'brachiate','brachiate','br',37),
@@ -21924,7 +21875,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (21987,'brevium','brevium','br',8),
 (21988,'brew','brew','br',8),
 (21989,'brew','brew','br',20),
-(21990,'brew selecior','brew selecior','br',8),
 (21991,'Brewer’s pitch','brewer s pitch','br',8),
 (21992,'brewery','brewery','br',2),
 (21993,'brewery','brewery','br',8),
@@ -22810,7 +22760,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (22870,'buhi','buhi','bu',19),
 (22871,'buhrstone mill','buhrstone mill','bu',18),
 (22872,'buhut','buhut','bu',5),
-(22873,'buibous arteriosus','buibous arteriosus','bu',37),
 (22874,'buiky commodity','buiky commodity','bu',17),
 (22875,'build','build','bu',36),
 (22876,'build up','build up','bu',8),
@@ -22846,7 +22795,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (22906,'built-up block','built up block','bu',17),
 (22907,'built-up cone buili-up land','built up cone buili up land','bu',17),
 (22908,'built up roofing','built up roofing','bu',5),
-(22909,'buiterfly','buiterfly','bu',43),
 (22910,'buiton test','buiton test','bu',8),
 (22911,'Bukk culture','bukk culture','bu',19),
 (22912,'bukranium','bukranium','bu',19),
@@ -24058,7 +24006,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (24111,'calderite','calderite','ca',37),
 (24112,'Caldesiella','caldesiella','ca',37),
 (24113,'caldron bottom','caldron bottom','ca',37),
-(24114,'caldwell erucible','caldwell erucible','ca',37),
 (24115,'cale-tlinta','cale tlinta','ca',18),
 (24116,'calebasse','calebasse','ca',37),
 (24117,'Caledobian system','caledobian system','ca',17),
@@ -26269,7 +26216,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (26318,'casing-shoe','casing shoe','ca',20),
 (26319,'casing slab','casing slab','ca',6),
 (26320,'casing ssegrainine telescope sete','casing ssegrainine telescope sete','ca',40),
-(26321,'casinghead gasoline natural gasolinc)','casinghead gasoline natural gasolinc','ca',37),
 (26322,'casket cloth','casket cloth','ca',20),
 (26323,'casko chalk','casko chalk','ca',8),
 (26324,'caslen','caslen','ca',20),
@@ -29417,7 +29363,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (29458,'Chip set','chip set','ch',22),
 (29459,'chipboard','chipboard','ch',37),
 (29460,'chipmunk','chipmunk','ch',37),
-(29461,'chipmunk erusher','chipmunk erusher','ch',37),
 (29462,'chipped glass','chipped glass','ch',37),
 (29463,'chipped-stone knife','chipped stone knife','ch',37),
 (29464,'chipping','chipping','ch',40),
@@ -29515,7 +29460,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (29558,'chlorinate','chlorinate','ch',37),
 (29559,'chlorinated hydrocarbon','chlorinated hydrocarbon','ch',8),
 (29560,'chlorinated hydrocarbon','chlorinated hydrocarbon','ch',18),
-(29561,'chlorinated naphthalenc','chlorinated naphthalenc','ch',8),
 (29562,'chlorinated rubber','chlorinated rubber','ch',8),
 (29563,'chlorinated wool','chlorinated wool','ch',8),
 (29564,'chlorination','chlorination','ch',8),
@@ -29786,7 +29730,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (29829,'chorisopleth','chorisopleth','ch',17),
 (29830,'Choristida','choristida','ch',37),
 (29831,'choro-schematic mal','choro schematic mal','ch',17),
-(29832,'choro-sehematic method','choro sehematic method','ch',17),
 (29833,'chorodotonal sensillum','chorodotonal sensillum','ch',43),
 (29834,'chorogram','chorogram','ch',17),
 (29835,'choroid (eye)','choroid eye','ch',43),
@@ -30221,7 +30164,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (30268,'cidos','cidos','ci',32),
 (30269,'ciectirolytic gas','ciectirolytic gas','ci',8),
 (30270,'ciectrometric titration','ciectrometric titration','ci',8),
-(30271,'ciementary ith, structure','ciementary ith structure','ci',37),
 (30272,'cienaga','cienaga','ci',37),
 (30273,'cifax','cifax','ci',37),
 (30274,'Cig','cig','ci',8),
@@ -30237,7 +30179,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (30284,'ciliary','ciliary','ci',37),
 (30285,'ciliary beat','ciliary beat','ci',37),
 (30286,'ciliary body','ciliary body','ci',37),
-(30287,'ciliary cirelet','ciliary cirelet','ci',37),
 (30288,'ciliary comb','ciliary comb','ci',37),
 (30289,'ciliary corpuscle','ciliary corpuscle','ci',43),
 (30290,'ciliary ganglion','ciliary ganglion','ci',18),
@@ -30357,7 +30298,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (30403,'cinquefoil','cinquefoil','ci',15),
 (30404,'cion','cion','ci',7),
 (30405,'Ciona','ciona','ci',43),
-(30406,'ciongated depression','ciongated depression','ci',17),
 (30407,'Cionidae','cionidae','ci',7),
 (30408,'Cionidae','cionidae','ci',43),
 (30409,'cipher','cipher','ci',2),
@@ -30520,7 +30460,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (30565,'Circular list','circular list','ci',22),
 (30566,'circular load','circular load','ci',33),
 (30567,'circular loop','circular loop','ci',40),
-(30568,'circular magnelisation','circular magnelisation','ci',33),
 (30570,'circular measure','circular measure','ci',28),
 (30571,'circular motion','circular motion','ci',17),
 (30572,'circular motion','circular motion','ci',28),
@@ -30613,7 +30552,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (30658,'circulus cephalicus','circulus cephalicus','ci',43),
 (30659,'circum meridian','circum meridian','ci',37),
 (30660,'circumanthrucene','circumanthrucene','ci',8),
-(30661,'circumapical circlel','circumapical circlel','ci',43),
 (30662,'circumaxial','circumaxial','ci',7),
 (30663,'circumboreal','circumboreal','ci',7),
 (30664,'circumcentre ith','circumcentre ith','ci',37),
@@ -31243,7 +31181,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (31288,'classifier','classifier','cl',25),
 (31289,'classifier Hi','classifier hi','cl',25),
 (31290,'classifying cone','classifying cone','cl',37),
-(31291,'classilicalory variablcs','classilicalory variablcs','cl',28),
 (31292,'classilicr','classilicr','cl',8),
 (31293,'classless society','classless society','cl',14),
 (31294,'classmaintaining derivation','classmaintaining derivation','cl',25),
@@ -31482,7 +31419,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (31526,'clectron tube','clectron tube','cl',40),
 (31527,'clectron volt','clectron volt','cl',40),
 (31528,'clectropositive: Pliv, character','clectropositive pliv character','cl',37),
-(31529,'cleetricity','cleetricity','cl',40),
 (31530,'cleetrode spacing','cleetrode spacing','cl',18),
 (31531,'cleetrode spacing','cleetrode spacing','cl',33),
 (31532,'cleft construction','cleft construction','cl',25),
@@ -31536,7 +31472,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (31580,'clevation assembly','clevation assembly','cl',40),
 (31581,'clevation gear boxes','clevation gear boxes','cl',40),
 (31582,'clevation motor','clevation motor','cl',40),
-(31583,'clevator flutter','clevator flutter','cl',40),
 (31584,'Cleve’s acid','cleve s acid','cl',37),
 (31585,'clevea','clevea','cl',37),
 (31586,'cleveite','cleveite','cl',37),
@@ -31632,7 +31567,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (31675,'climatic weathering','climatic weathering','cl',17),
 (31676,'climatic zonation','climatic zonation','cl',17),
 (31677,'climatic zone','climatic zone','cl',17),
-(31678,'climatie background','climatie background','cl',17),
 (31679,'climato-isophyte','climato isophyte','cl',17),
 (31680,'climatological','climatological','cl',17),
 (31681,'climatological atlas','climatological atlas','cl',17),
@@ -32297,7 +32231,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (32339,'Clytra','clytra','cl',37),
 (32340,'cmnamon oil','cmnamon oil','cm',7),
 (32341,'cmnamon oil','cmnamon oil','cm',8),
-(32342,'cnclosure','cnclosure','cn',37),
 (32343,'cndoascus','cndoascus','cn',7),
 (32344,'cnemial process','cnemial process','cn',43),
 (32345,'cnenwire line','cnenwire line','cn',8),
@@ -32363,7 +32296,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (32404,'co-extensive','co extensive','co',25),
 (32405,'co-extensive','co extensive','co',27),
 (32406,'co-externals','co externals','co',27),
-(32407,'co-gradicnt','co gradicnt','co',28),
 (32408,'co-habitation','co habitation','co',3),
 (32409,'co-hade','co hade','co',18),
 (32410,'co-heir','co heir','co',34),
@@ -32448,7 +32380,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (32490,'co-partner','co partner','co',12),
 (32491,'co-partnership','co partnership','co',21),
 (32492,'co-passenger','co passenger','co',42),
-(32493,'co-periodie','co periodie','co',17),
 (32494,'Co-pilot','co pilot','co',2),
 (32495,'co-pilot','co pilot','co',42),
 (32496,'co-plaintiff','co plaintiff','co',3),
@@ -32603,7 +32534,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (32644,'coast and geodetic survey','coast and geodetic survey','co',17),
 (32645,'coast delence radar','coast delence radar','co',33),
 (32646,'coast fishing','coast fishing','co',17),
-(32647,'coast Icrrace','coast icrrace','co',18),
 (32648,'Coast line','coast line','co',17),
 (32649,'Coast line','coast line','co',18),
 (32650,'coast of submergence','coast of submergence','co',37),
@@ -32640,7 +32570,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (32681,'coastal plain swamp','coastal plain swamp','co',18),
 (32682,'coastal range','coastal range','co',40),
 (32683,'coastal region','coastal region','co',37),
-(32684,'coastal relraction','coastal relraction','co',37),
 (32685,'coastal sand','coastal sand','co',37),
 (32686,'Coastal sea','coastal sea','co',34),
 (32687,'Coastal shipping','coastal shipping','co',42),
@@ -32804,14 +32733,11 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (32846,'cocliac artery','cocliac artery','co',43),
 (32847,'cocloconic sensillum','cocloconic sensillum','co',37),
 (32848,'coclom sae','coclom sae','co',43),
-(32849,'coclomic sac','coclomic sac','co',43),
 (32850,'coclomopore','coclomopore','co',43);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (32851,'coclomyarian Bui','coclomyarian bui','co',37),
 (32852,'Cocloplana','cocloplana','co',43),
-(32853,'coclornic parasite','coclornic parasite','co',43),
 (32854,'coclostal','coclostal','co',28),
-(32855,'cocnadt IEXturC','cocnadt iexturc','co',18),
 (32856,'cocnOcarpoUs','cocnocarpous','co',37),
 (32857,'cocnogamy','cocnogamy','co',7),
 (32858,'cocnogenesis','cocnogenesis','co',7),
@@ -33096,7 +33022,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (33136,'coellicient of linear expansion','coellicient of linear expansion','co',28),
 (33137,'coellicient of linear expansion','coellicient of linear expansion','co',33),
 (33138,'coellicient of mutual inducuon','coellicient of mutual inducuon','co',33),
-(33139,'coellicient of seleetive absorption','coellicient of seleetive absorption','co',33),
 (33140,'coellicient utilization','coellicient utilization','co',28),
 (33141,'coellicientol racial likencss','coellicientol racial likencss','co',17),
 (33142,'coellieicntol resilience','coellieicntol resilience','co',28),
@@ -33304,7 +33229,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (33344,'cohesive force','cohesive force','co',40),
 (33345,'cohesive property','cohesive property','co',33),
 (33346,'cohesiveness','cohesiveness','co',20),
-(33347,'Cohn’s Iraction','cohn s iraction','co',8),
 (33348,'coho channel','coho channel','co',33),
 (33349,'coho oscillator','coho oscillator','co',33),
 (33350,'cohomology group','cohomology group','co',28),
@@ -33318,7 +33242,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (33358,'coiffure','coiffure','co',3),
 (33359,'coil','coil','co',23),
 (33360,'coil','coil','co',40),
-(33361,'coil hasketry','coil hasketry','co',18),
 (33362,'coil-loaded cable','coil loaded cable','co',10),
 (33363,'coil loaded cable','coil loaded cable','co',33),
 (33364,'coil loss','coil loss','co',33),
@@ -33366,7 +33289,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (33406,'coincidence of occurrences','coincidence of occurrences','co',27),
 (33407,'coincidence rate','coincidence rate','co',33),
 (33408,'coincidence unter','coincidence unter','co',33),
-(33409,'coincidenee coeflicicnt','coincidenee coeflicicnt','co',33),
 (33410,'coincident','coincident','co',20),
 (33411,'coincident','coincident','co',21),
 (33412,'coincident circuit','coincident circuit','co',33),
@@ -33743,7 +33665,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (33782,'collimator','collimator','co',33),
 (33783,'collimator','collimator','co',40),
 (33784,'collin axle process','collin axle process','co',8),
-(33785,'collincar solution','collincar solution','co',28),
 (33786,'collincarity PIs','collincarity pis','co',28),
 (33787,'collincation line preserving transformation)','collincation line preserving transformation','co',28),
 (33788,'collinear','collinear','co',28),
@@ -33971,7 +33892,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (34010,'colossus','colossus','co',19),
 (34011,'colostrum','colostrum','co',20),
 (34012,'colostrum','colostrum','co',43),
-(34013,'colouial empire','colouial empire','co',17),
 (34014,'colour','colour','co',8),
 (34015,'colour','colour','co',15),
 (34016,'Colour','colour','co',22),
@@ -34300,7 +34220,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (34342,'columnar joinbng','columnar joinbng','co',18),
 (34343,'columnar order','columnar order','co',5),
 (34344,'columnar section','columnar section','co',18),
-(34345,'columnar tornado At prominenee','columnar tornado at prominenee','co',37),
 (34346,'Columnaria','columnaria','co',7),
 (34347,'Columnaria alveolatas','columnaria alveolatas','co',7),
 (34348,'columnat carneae','columnat carneae','co',43),
@@ -34329,7 +34248,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (34371,'comb filter','comb filter','co',33),
 (34372,'comb levelling Lest','comb levelling lest','co',37),
 (34373,'comb plate','comb plate','co',37),
-(34374,'comb sirueture','comb sirueture','co',37),
 (34375,'comba','comba','co',17),
 (34376,'combat fatigue','combat fatigue','co',36),
 (34377,'combat logistic nctwork','combat logistic nctwork','co',33),
@@ -34911,7 +34829,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (34951,'common mode rejection ratio','common mode rejection ratio','co',40),
 (34952,'common mode signal','common mode signal','co',33),
-(34953,'common mulliple propertly','common mulliple propertly','co',28),
 (34954,'common multiple','common multiple','co',8),
 (34955,'common multiple','common multiple','co',28),
 (34956,'common name','common name','co',17),
@@ -35391,7 +35308,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (35427,'Comparison operator','comparison operator','co',22),
 (35428,'comparison operator','comparison operator','co',40),
 (35429,'comparison shopper','comparison shopper','co',9),
-(35430,'comparison spectroseope','comparison spectroseope','co',33),
 (35431,'comparison spectrum','comparison spectrum','co',33),
 (35432,'comparison stars','comparison stars','co',28),
 (35433,'comparison test','comparison test','co',11),
@@ -35621,7 +35537,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (35658,'complaint section','complaint section','co',21),
 (35659,'Complaints Officer','complaints officer','co',2),
 (35660,'complanate','complanate','co',7),
-(35661,'complcte measure','complcte measure','co',28),
 (35662,'complement','complement','co',2),
 (35663,'complement','complement','co',11),
 (35664,'Complement','complement','co',22),
@@ -36252,7 +36167,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (36287,'compounding','compounding','co',25),
 (36288,'compounding agent','compounding agent','co',8),
 (36289,'compounding crime','compounding crime','co',21),
-(36290,'compounding of velocitics','compounding of velocitics','co',28),
 (36291,'comprehension','comprehension','co',25),
 (36292,'comprehension of speech','comprehension of speech','co',25),
 (36293,'compresence','compresence','co',32),
@@ -37095,7 +37009,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (37128,'conducted tour','conducted tour','co',42),
 (37129,'conductimetrically','conductimetrically','co',8),
 (37130,'conducting chamber','conducting chamber','co',33),
-(37131,'conducting cllipsoid','conducting cllipsoid','co',33),
 (37132,'conducting fluid','conducting fluid','co',33),
 (37133,'conducting leads','conducting leads','co',37),
 (37134,'conducting medium','conducting medium','co',8),
@@ -37114,7 +37027,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (37147,'conduction current Pls','conduction current pls','co',37),
 (37148,'conduction deafness','conduction deafness','co',25),
 (37149,'conduction deafness','conduction deafness','co',36),
-(37150,'conduction eleetron valence electron)','conduction eleetron valence electron','co',37),
 (37151,'conduction of heat','conduction of heat','co',40),
 (37152,'conduction path','conduction path','co',43),
 (37153,'conduction pump','conduction pump','co',33),
@@ -37190,7 +37102,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (37222,'cone shaped tube','cone shaped tube','co',8),
 (37223,'cone sheet','cone sheet','co',33),
 (37224,'cone type crusher','cone type crusher','co',18),
-(37225,'conerete labour','conerete labour','co',12),
 (37226,'coneurrent','coneurrent','co',8),
 (37227,'coneurrent','coneurrent','co',28),
 (37228,'confabulation','confabulation','co',36),
@@ -37656,7 +37567,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (37688,'connation','connation','co',7),
 (37689,'Connaught yarn','connaught yarn','co',20),
 (37690,'conncected graph','conncected graph','co',28),
-(37691,'conncetivity','conncetivity','co',28),
 (37692,'connect','connect','co',37),
 (37693,'connect function','connect function','co',11),
 (37694,'Connect function','connect function','co',22),
@@ -37763,7 +37673,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (37795,'conpernik','conpernik','co',8),
 (37796,'conquest','conquest','co',21),
 (37797,'conquest of nature','conquest of nature','co',17),
-(37798,'conquillag iillage','conquillag iillage','co',19),
 (37799,'conquista F','conquista f','co',16),
 (37800,'conquistadore','conquistadore','co',19);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
@@ -38403,7 +38312,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (38431,'contact angle','contact angle','co',33),
 (38432,'contact angle','contact angle','co',40),
 (38433,'contact area','contact area','co',40),
-(38434,'contact aurcole','contact aurcole','co',17),
 (38435,'contact breaker','contact breaker','co',33),
 (38436,'contact carricr','contact carricr','co',20),
 (38437,'contact catalysis','contact catalysis','co',8),
@@ -38518,7 +38426,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (38546,'contem poraneous erosion','contem poraneous erosion','co',18),
 (38547,'contemplation','contemplation','co',14),
 (38548,'contemplator','contemplator','co',21),
-(38549,'contemporancous vein','contemporancous vein','co',18),
 (38550,'contemporaneous','contemporaneous','co',19);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (38551,'contemporaneous deformation','contemporaneous deformation','co',17),
@@ -38659,7 +38566,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (38689,'continental divide','continental divide','co',37),
 (38690,'continental drilt','continental drilt','co',37),
 (38691,'continental dunc','continental dunc','co',37),
-(38692,'continental eleetricity grid','continental eleetricity grid','co',37),
 (38693,'continental formation','continental formation','co',37),
 (38694,'continental glaciation','continental glaciation','co',37),
 (38695,'continental glacier','continental glacier','co',37),
@@ -38918,7 +38824,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (38946,'contour','contour','co',28),
 (38947,'contour','contour','co',33),
 (38948,'contour','contour','co',40),
-(38949,'contour accentualion','contour accentualion','co',33),
 (38950,'contour adaptation','contour adaptation','co',43),
 (38951,'contour curtain','contour curtain','co',41),
 (38952,'contour density indicator','contour density indicator','co',17),
@@ -39162,7 +39067,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (39189,'contrition','contrition','co',14),
 (39190,'contrivance','contrivance','co',8),
 (39191,'contrived situation','contrived situation','co',28),
-(39192,'controiled valency','controiled valency','co',33),
 (39193,'control','control','co',11),
 (39194,'Control','control','co',22),
 (39195,'control','control','co',33),
@@ -39207,7 +39111,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (39234,'control circuit','control circuit','co',11),
 (39235,'Control circuit','control circuit','co',22),
 (39236,'control circuit','control circuit','co',33),
-(39237,'control clectronics','control clectronics','co',40),
 (39238,'control clerk','control clerk','co',11),
 (39239,'Control clerk','control clerk','co',22),
 (39240,'Control code','control code','co',22),
@@ -39311,7 +39214,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (39338,'control routine','control routine','co',11),
 (39339,'control section','control section','co',11),
 (39340,'control section','control section','co',40),
-(39341,'control seetion','control seetion','co',33),
 (39342,'control sequence','control sequence','co',11),
 (39343,'Control signal','control signal','co',22),
 (39344,'control signal','control signal','co',40),
@@ -39830,7 +39732,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (39854,'Cooperation','cooperation','co',21),
 (39855,'cooperation','cooperation','co',24),
 (39856,'cooperation phenomenon','cooperation phenomenon','co',8),
-(39857,'cooperative assemhly','cooperative assemhly','co',37),
 (39858,'cooperative game tive marketing','cooperative game tive marketing','co',17),
 (39859,'cooperative game tive marketing','cooperative game tive marketing','co',28),
 (39860,'cooperative Muh objective','cooperative muh objective','co',37),
@@ -39889,7 +39790,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (39912,'Coordinating Officer','coordinating officer','co',2),
 (39913,'coordination','coordination','co',17),
 (39914,'coordination','coordination','co',28),
-(39915,'coordination isomcrism','coordination isomcrism','co',8),
 (39916,'coordination number','coordination number','co',28),
 (39917,'coordination ordination maximum','coordination ordination maximum','co',28),
 (39918,'coordination polyhedra','coordination polyhedra','co',28),
@@ -40314,7 +40214,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (40337,'Coriolis interaction','coriolis interaction','co',17),
 (40338,'Coriolis parameter','coriolis parameter','co',17),
 (40339,'Coriolis parameter','coriolis parameter','co',18),
-(40340,'Coriotis component','coriotis component','co',40),
 (40341,'corita','corita','co',3),
 (40342,'corium','corium','co',8),
 (40343,'corium','corium','co',36),
@@ -41045,7 +40944,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41063,'cot (cotangent)','cot cotangent','co',28),
 (41064,'cotar','cotar','co',33),
 (41065,'cotarnic acid','cotarnic acid','co',8),
-(41066,'Cotckerolt Walton aceelerator','cotckerolt walton aceelerator','co',8),
 (41067,'cotectic crystallization','cotectic crystallization','co',18),
 (41068,'coteline','coteline','co',20),
 (41069,'Coteosphacra','coteosphacra','co',37),
@@ -41296,7 +41194,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41313,'counter efficiency','counter efficiency','co',33),
 (41314,'counter electrojet','counter electrojet','co',40),
 (41315,'counter electromotive force','counter electromotive force','co',33),
-(41316,'counter-eurrent exchange','counter eurrent exchange','co',37),
 (41317,'Counter example','counter example','co',22),
 (41318,'counter example','counter example','co',25),
 (41319,'counter example','counter example','co',28),
@@ -41431,7 +41328,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41452,'county borough','county borough','co',17),
 (41453,'county town','county town','co',17),
 (41454,'coup','coup','co',17),
-(41455,'coupiing exit','coupiing exit','co',33),
 (41456,'couple','couple','co',8),
 (41457,'couple','couple','co',33),
 (41458,'couple','couple','co',42),
@@ -41492,7 +41388,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41513,'courier','courier','co',40),
 (41514,'courier service','courier service','co',21),
 (41515,'courier system','courier system','co',21),
-(41516,'courlship display','courlship display','co',43),
 (41517,'course','course','co',8),
 (41518,'course','course','co',21),
 (41519,'course','course','co',25),
@@ -41512,7 +41407,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41533,'court circular','court circular','co',19),
 (41534,'court decree','court decree','co',2),
 (41535,'court etiquette','court etiquette','co',19),
-(41536,'court fceding','court fceding','co',17),
 (41537,'court hand','court hand','co',24),
 (41538,'court leet','court leet','co',17),
 (41539,'Court of','court of','co',19),
@@ -41549,7 +41443,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41569,'courtyard','courtyard','co',20),
 (41570,'courtzilite','courtzilite','co',17),
 (41571,'coussinet','coussinet','co',5),
-(41572,'cousultative committee','cousultative committee','co',21),
 (41573,'Coutte flow','coutte flow','co',37),
 (41574,'couvade','couvade','co',3),
 (41575,'couverture','couverture','co',8),
@@ -41713,7 +41606,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41732,'cquation of neutral equilibrium','cquation of neutral equilibrium','cq',37),
 (41733,'cquisignal radio range.beacon','cquisignal radio range beacon','cq',33),
 (41734,'cquisignal Zone','cquisignal zone','cq',33),
-(41735,'cquivalent sand roughness','cquivalent sand roughness','cq',17),
 (41736,'Cr','cr','cr',21),
 (41737,'crab','crab','cr',43),
 (41738,'crab hole','crab hole','cr',17),
@@ -41933,7 +41825,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (41951,'credence','credence','cr',4),
 (41952,'credentials','credentials','cr',21),
 (41953,'credentials ceremony','credentials ceremony','cr',21),
-(41954,'credentials commitiee','credentials commitiee','cr',21),
 (41955,'Credentials Committee','credentials committee','cr',2),
 (41956,'credibility','credibility','cr',2),
 (41957,'credit','credit','cr',9),
@@ -42156,7 +42047,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (42174,'cricoid cartilage','cricoid cartilage','cr',25),
 (42175,'cricumambages','cricumambages','cr',26),
 (42176,'Criegee mechanism','criegee mechanism','cr',8),
-(42177,'criental carpet','criental carpet','cr',20),
 (42178,'Cril','cril','cr',26),
 (42179,'crilic teacher','crilic teacher','cr',13),
 (42180,'crime','crime','cr',14),
@@ -42288,7 +42178,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (42305,'crisping','crisping','cr',7),
 (42306,'criss-cross line','criss cross line','cr',17),
 (42307,'criss-cross painting','criss cross painting','cr',21),
-(42308,'criss-cross pallern','criss cross pallern','cr',17),
 (42309,'criss-cross pattern','criss cross pattern','cr',5),
 (42310,'crisscrossing currents','crisscrossing currents','cr',18),
 (42311,'crista stalica','crista stalica','cr',43),
@@ -42415,7 +42304,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (42437,'critical throat diameter','critical throat diameter','cr',40),
 (42438,'critical torque','critical torque','cr',37),
 (42439,'critical value','critical value','cr',28),
-(42440,'critical-velocily','critical velocily','cr',8),
 (42441,'critical velocity','critical velocity','cr',40),
 (42442,'critical voltage','critical voltage','cr',37),
 (42443,'critical voltage parabole','critical voltage parabole','cr',33),
@@ -42514,7 +42402,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (42535,'cropping system','cropping system','cr',19),
 (42536,'crops and weather correlation','crops and weather correlation','cr',37),
 (42537,'croquete','croquete','cr',20),
-(42538,'crosive burning effect','crosive burning effect','cr',40),
 (42539,'cross','cross','cr',2),
 (42540,'cross','cross','cr',4),
 (42541,'Cross','cross','cr',19),
@@ -42574,7 +42461,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (42600,'cross dyeing','cross dyeing','cr',21);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (42601,'cross education','cross education','cr',21),
-(42602,'cross elasticily','cross elasticily','cr',28),
 (42603,'cross elasticity','cross elasticity','cr',21),
 (42604,'cross elasticity of demand','cross elasticity of demand','cr',21),
 (42605,'cross elasticity of supply','cross elasticity of supply','cr',21),
@@ -42860,7 +42746,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (42886,'crozle','crozle','cr',18),
 (42887,'crozoophobous','crozoophobous','cr',7),
 (42888,'crozoophobous','crozoophobous','cr',43),
-(42889,'crroncous gain','crroncous gain','cr',40),
 (42890,'CRT','crt','cr',22),
 (42891,'CRT (cathode-ray Tube)','crt cathode ray tube','cr',22),
 (42892,'cru','cru','cr',8),
@@ -43402,7 +43287,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (43426,'cuff','cuff','cu',7),
 (43427,'cuff','cuff','cu',20),
 (43428,'cufrency block','cufrency block','cu',21),
-(43429,'cugenics of language','cugenics of language','cu',25),
 (43430,'cui','cui','cu',33),
 (43431,'cuicuilco','cuicuilco','cu',4),
 (43432,'cuirass','cuirass','cu',7),
@@ -43415,7 +43299,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (43439,'cul-de-sac','cul de sac','cu',37),
 (43440,'cul-de-sac road','cul de sac road','cu',37),
 (43441,'culancous artery','culancous artery','cu',43),
-(43442,'culancous respiralion','culancous respiralion','cu',37),
 (43443,'Culeolus','culeolus','cu',37),
 (43444,'Culex','culex','cu',37),
 (43445,'Culex pipiens','culex pipiens','cu',37),
@@ -43838,7 +43721,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (43859,'cuprous','cuprous','cu',8),
 (43860,'cuprous','cuprous','cu',18),
 (43861,'cuprous chloride','cuprous chloride','cu',8),
-(43862,'cuprous-cupri cqullibrium','cuprous cupri cqullibrium','cu',8),
 (43863,'cuprum','cuprum','cu',8),
 (43864,'cupule','cupule','cu',7),
 (43865,'cupulilorm','cupulilorm','cu',7),
@@ -44078,7 +43960,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (44099,'curvicostale','curvicostale','cu',7),
 (44100,'curvidentale','curvidentale','cu',7);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
-(44101,'curvilincar AIM, coordinates','curvilincar aim coordinates','cu',37),
 (44102,'curvilineal fault','curvilineal fault','cu',18),
 (44103,'curvilinear','curvilinear','cu',5),
 (44104,'curvilinear','curvilinear','cu',28),
@@ -44357,8 +44238,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (44376,'cWwow woxen number wrack','cwwow woxen number wrack','cw',17),
 (44377,'cWwow woxen number wrack','cwwow woxen number wrack','cw',20),
 (44378,'cWwow woxen number wrack','cwwow woxen number wrack','cw',33),
-(44379,'cxplanatory memorandum','cxplanatory memorandum','cx',34),
-(44380,'cxtension fracture','cxtension fracture','cx',8),
 (44381,'cyamelide','cyamelide','cy',8),
 (44382,'Cyamodus','cyamodus','cy',43),
 (44383,'Cyamus','cyamus','cy',43),
@@ -44592,7 +44471,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (44610,'cyclone','cyclone','cy',17),
 (44611,'cyclone','cyclone','cy',40),
 (44612,'cyclone cellar','cyclone cellar','cy',4),
-(44613,'cyclone colleetor','cyclone colleetor','cy',18),
 (44614,'cyclone cye','cyclone cye','cy',40),
 (44615,'cyclone dust collector','cyclone dust collector','cy',8),
 (44616,'cyclone separator','cyclone separator','cy',17),
@@ -47227,7 +47105,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (47231,'degassing tremor','degassing tremor','de',18),
 (47232,'degausser','degausser','de',33),
 (47233,'degaussing coil','degaussing coil','de',33),
-(47234,'degencrate','degencrate','de',40),
 (47235,'Degener’s indicator','degener s indicator','de',8),
 (47236,'degeneracy','degeneracy','de',8),
 (47237,'degeneracy','degeneracy','de',11),
@@ -47716,7 +47593,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (47719,'delta lake','delta lake','de',18),
 (47720,'delta-log','delta log','de',18),
 (47721,'delta-matched impedance antenna','delta matched impedance antenna','de',33),
-(47722,'delta-matehing','delta matehing','de',33),
 (47723,'delta metal','delta metal','de',8),
 (47724,'delta modulation','delta modulation','de',11),
 (47725,'Delta modulation','delta modulation','de',22),
@@ -47955,7 +47831,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (47958,'demonomist','demonomist','de',3),
 (47959,'demonomy','demonomy','de',21),
 (47960,'demonophobia','demonophobia','de',36),
-(47961,'demonsirative phrase','demonsirative phrase','de',21),
 (47962,'demonstrate','demonstrate','de',17),
 (47963,'demonstrate','demonstrate','de',28),
 (47964,'demonstrated need','demonstrated need','de',39),
@@ -48923,7 +48798,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (48923,'desiccation','desiccation','de',17),
 (48924,'desiccation brectia','desiccation brectia','de',18),
 (48925,'desiccator','desiccator','de',20),
-(48926,'desiceation fissure','desiceation fissure','de',18),
 (48927,'desiceator dish desiderata desideratum','desiceator dish desiderata desideratum','de',8),
 (48928,'desiceator dish desiderata desideratum','desiceator dish desiderata desideratum','de',18),
 (48929,'desiderata iderata','desiderata iderata','de',24),
@@ -49910,7 +49784,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (49905,'diamagnetic','diamagnetic','di',40),
 (49906,'diamagnetic correction constant','diamagnetic correction constant','di',33),
 (49907,'diamagnetic moment','diamagnetic moment','di',33),
-(49908,'diamagnetic shiclding','diamagnetic shiclding','di',40),
 (49909,'diamagnetic shielding','diamagnetic shielding','di',33),
 (49910,'diamagnetic substance','diamagnetic substance','di',40),
 (49911,'diamagnetic susceptibility','diamagnetic susceptibility','di',33),
@@ -51873,7 +51746,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (51859,'direction finding','direction finding','di',33),
 (51861,'direction numbers','direction numbers','di',28),
 (51862,'direction numbers','direction numbers','di',33),
-(51863,'direction of easy magnctisation','direction of easy magnctisation','di',33),
 (51864,'direction of net slip','direction of net slip','di',18),
 (51865,'direction of projection','direction of projection','di',18),
 (51866,'direction of projection','direction of projection','di',33),
@@ -51951,7 +51823,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (51937,'directivity index directional gain)','directivity index directional gain','di',33),
 (51938,'directly heated valve','directly heated valve','di',33),
 (51939,'directly indeeomposablt','directly indeeomposablt','di',8),
-(51940,'directly projcetive','directly projcetive','di',28),
 (51941,'directly proportional','directly proportional','di',33),
 (51942,'directly vary','directly vary','di',8),
 (51943,'Directoire','directoire','di',19),
@@ -52002,8 +51873,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (51988,'direet recording','direet recording','di',33),
 (51989,'direet sound wave','direet sound wave','di',33),
 (51990,'direetaddress level address)','direetaddress level address','di',33),
-(51991,'direetion of M11, maxima','direetion of m11 maxima','di',37),
-(51992,'direetly decomposable','direetly decomposable','di',8),
 (51993,'dirge dirham','dirge dirham','di',19),
 (51994,'dirge dirham','dirge dirham','di',26),
 (51995,'dirhinic stimulation','dirhinic stimulation','di',36),
@@ -52348,8 +52217,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (52332,'disengaged line','disengaged line','di',33),
 (52333,'disengaging','disengaging','di',8),
 (52334,'disepalous','disepalous','di',7),
-(52335,'diseriminant function','diseriminant function','di',28),
-(52336,'diseriminating','diseriminating','di',28),
 (52337,'disgregation','disgregation','di',33),
 (52338,'disgregation energy','disgregation energy','di',33),
 (52339,'disguise speech','disguise speech','di',25),
@@ -54154,12 +54021,10 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (54134,'dot pattern','dot pattern','do',33),
 (54135,'dot pattern','dot pattern','do',40),
 (54136,'dot printer','dot printer','do',11),
-(54137,'dot produet','dot produet','do',28),
 (54138,'dot screen','dot screen','do',17),
 (54139,'dot sequential colour television','dot sequential colour television','do',33),
 (54140,'dot sequential colour television','dot sequential colour television','do',40),
 (54141,'dot sequential system','dot sequential system','do',33),
-(54142,'dot stipplc','dot stipplc','do',17),
 (54143,'dot wel','dot wel','do',8),
 (54144,'DOTG (diorthotwl-Ch ylguanidine)','dotg diorthotwl ch ylguanidine','do',37),
 (54145,'Dothidiales','dothidiales','do',37),
@@ -56544,7 +56409,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (56514,'ear-voice-span','ear voice span','ea',25),
 (56515,'ear wig','ear wig','ea',16),
 (56516,'earchlighting','earchlighting','ea',33),
-(56517,'eardinal stimuli','eardinal stimuli','ea',37),
 (56518,'eargoworthiness','eargoworthiness','ea',21),
 (56519,'earl','earl','ea',19),
 (56520,'earldom','earldom','ea',21),
@@ -56603,7 +56467,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (56572,'earpiece','earpiece','ea',10),
 (56573,'earplug','earplug','ea',3),
 (56574,'earposporangium','earposporangium','ea',7),
-(56575,'earried score','earried score','ea',28),
 (56576,'ears (make up)','ears make up','ea',23),
 (56577,'earth','earth','ea',3),
 (56578,'earth aerial','earth aerial','ea',33),
@@ -56655,7 +56518,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (56624,'earth’s curvature','earth s curvature','ea',33),
 (56625,'earth’s equatorial plane','earth s equatorial plane','ea',40),
 (56626,'earth’s feature','earth s feature','ea',17),
-(56627,'earth''s nucieus','earth s nucieus','ea',37),
 (56628,'earth’s rate','earth s rate','ea',33),
 (56629,'earth''s surface','earth s surface','ea',37),
 (56630,'earth''s way','earth s way','ea',17),
@@ -58084,7 +57946,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (58046,'einem, act of hostility','einem act of hostility','ei',34),
 (58047,'eines','eines','ei',17),
 (58048,'einfach mykorrhiza','einfach mykorrhiza','ei',7),
-(58049,'Einstcin’s law','einstcin s law','ei',40),
 (58050,'Einstein','einstein','ei',37);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (58051,'Einstein coefficient','einstein coefficient','ei',33),
@@ -58654,7 +58515,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (58616,'electrolytic refining','electrolytic refining','el',37),
 (58617,'electrolytic tank','electrolytic tank','el',33),
 (58618,'electrolytic yercapian process','electrolytic yercapian process','el',8),
-(58619,'electromaggetic potentiat','electromaggetic potentiat','el',37),
 (58620,'electromagnet','electromagnet','el',40),
 (58621,'electromagnetic','electromagnetic','el',8),
 (58622,'electromagnetic','electromagnetic','el',17),
@@ -58941,7 +58801,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (58902,'electronically current','electronically current','el',37),
 (58903,'Electronics','electronics','el',22),
 (58904,'electronics','electronics','el',33),
-(58905,'electronie polarizability','electronie polarizability','el',33),
 (58906,'electrophile','electrophile','el',37),
 (58907,'electrophilic','electrophilic','el',37),
 (58908,'electrophilic attack','electrophilic attack','el',37),
@@ -59047,12 +58906,9 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (59008,'eleemosynary corporation','eleemosynary corporation','el',9),
 (59009,'eleemosynary corporation','eleemosynary corporation','el',12),
 (59010,'eleetrified ash cloud','eleetrified ash cloud','el',18),
-(59011,'eleetro culture','eleetro culture','el',33),
-(59012,'eleetrochemical recording','eleetrochemical recording','el',8),
 (59013,'eleetrochemist','eleetrochemist','el',8),
 (59014,'eleetrocolouring','eleetrocolouring','el',8),
 (59015,'eleetrodeposition process','eleetrodeposition process','el',8),
-(59016,'eleetrolytic solution pressure','eleetrolytic solution pressure','el',8),
 (59017,'elegance','elegance','el',21),
 (59018,'elegancy','elegancy','el',20),
 (59019,'elegant','elegant','el',26),
@@ -60596,7 +60452,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (60554,'engagement','engagement','en',2),
 (60555,'engagement diary','engagement diary','en',2),
 (60556,'Engels’ law of consumption','engels law of consumption','en',12),
-(60558,'Engincering of','engincering of','en',21),
 (60559,'engine','engine','en',8),
 (60560,'engine','engine','en',33),
 (60561,'engine','engine','en',42),
@@ -61124,7 +60979,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (61084,'Eolis','eolis','eo',17),
 (61085,'eolith E','eolith e','eo',3),
 (61086,'Eolithic pee Peri','eolithic pee peri','eo',21),
-(61087,'eollation of','eollation of','eo',6),
 (61088,'eolomotion','eolomotion','eo',17),
 (61089,'eonchoid','eonchoid','eo',28),
 (61090,'eonism','eonism','eo',3),
@@ -61147,7 +61001,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (61107,'eotechnic','eotechnic','eo',17),
 (61108,'eothola','eothola','eo',5),
 (61109,'Eotitanops','eotitanops','eo',43),
-(61111,'eounter identification','eounter identification','eo',36),
 (61112,'eoxopleura','eoxopleura','eo',43),
 (61113,'Eozoic','eozoic','eo',18),
 (61114,'Eozoic Period nalepsis','eozoic period nalepsis','eo',3),
@@ -61676,7 +61529,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (61634,'equidistant curve','equidistant curve','eq',28),
 (61635,'equidistant cylindrical projection','equidistant cylindrical projection','eq',17),
 (61636,'equidistant cylindrical projection','equidistant cylindrical projection','eq',28),
-(61637,'equidistant projeciion','equidistant projeciion','eq',17),
 (61638,'equifinality','equifinality','eq',32),
 (61639,'equiform','equiform','eq',18),
 (61640,'equiform (expression)','equiform expression','eq',27),
@@ -61929,7 +61781,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (61885,'erect posture','erect posture','er',37),
 (61886,'erecting','erecting','er',33),
 (61887,'erection','erection','er',40),
-(61888,'eredilor nation','eredilor nation','er',37),
 (61889,'eree simmer)','eree simmer','er',20),
 (61890,'ereek','ereek','er',17),
 (61891,'ereek','ereek','er',18),
@@ -61954,7 +61805,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (61910,'erest voltmeter','erest voltmeter','er',33),
 (61911,'erestemoreite','erestemoreite','er',8),
 (61912,'erestmoreite','erestmoreite','er',18),
-(61913,'eretaccous','eretaccous','er',7),
 (61914,'eretonne','eretonne','er',20),
 (61915,'ereumnuclear electron','ereumnuclear electron','er',33),
 (61916,'Ergasilus','ergasilus','er',43),
@@ -62038,7 +61888,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (61993,'eristic','eristic','er',21),
 (61994,'eristobalite','eristobalite','er',18),
 (61995,'erithmene','erithmene','er',37),
-(61996,'eritical function Att','eritical function att','er',37),
 (61997,'Erlang','erlang','er',11),
 (61998,'Erlang’s formula','erlang s formula','er',28),
 (61999,'erlebnis','erlebnis','er',32),
@@ -62058,7 +61907,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (62013,'erodible land','erodible land','er',37),
 (62014,'erogenous zone','erogenous zone','er',39),
 (62015,'eromfordite','eromfordite','er',37),
-(62016,'erop-eutting experiment','erop eutting experiment','er',28),
 (62017,'eros','eros','er',17),
 (62018,'eros','eros','er',36),
 (62019,'Eros','eros','er',37),
@@ -62219,13 +62067,11 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (62173,'errors and their rectification','errors and their rectification','er',1),
 (62174,'errs','errs','er',37),
 (62175,'ERT','ert','er',21),
-(62176,'Ertebolle cuiture','ertebolle cuiture','er',3),
 (62177,'ertho-phosphoric acid','ertho phosphoric acid','er',8),
 (62178,'erthogonal curvilinesr coordinates','erthogonal curvilinesr coordinates','er',28),
 (62179,'erubescent','erubescent','er',7),
 (62180,'erubescite','erubescite','er',18),
 (62181,'erucic acid','erucic acid','er',37),
-(62182,'eruciform larva','eruciform larva','er',43),
 (62183,'eructation','eructation','er',18),
 (62184,'erumpent','erumpent','er',7),
 (62185,'erumple','erumple','er',20),
@@ -62250,7 +62096,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (62204,'erymnion','erymnion','er',7),
 (62205,'eryoconite ablation','eryoconite ablation','er',17),
 (62206,'eryoconite strip','eryoconite strip','er',17),
-(62207,'eryogenics','eryogenics','er',40),
 (62208,'eryoglobulin','eryoglobulin','er',8),
 (62209,'eryohydrate','eryohydrate','er',8),
 (62210,'eryohydric point','eryohydric point','er',8),
@@ -62264,7 +62109,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (62218,'eryoscopic method','eryoscopic method','er',33),
 (62219,'eryoscopy','eryoscopy','er',33),
 (62220,'eryotron','eryotron','er',33),
-(62221,'eryplic specics','eryplic specics','er',7),
 (62222,'eryplocarp','eryplocarp','er',7),
 (62223,'eryplospecies','eryplospecies','er',7),
 (62224,'eryplotheciaceae','eryplotheciaceae','er',7),
@@ -63066,9 +62910,7 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (63017,'eutrophic water','eutrophic water','eu',17),
 (63018,'eutrophication','eutrophication','eu',43),
 (63019,'eutropic series','eutropic series','eu',8),
-(63020,'eutropy','eutropy','eu',37),
 (63021,'eutype (life cycle)','eutype life cycle','eu',37),
-(63022,'euvironmental manipulation','euvironmental manipulation','eu',38),
 (63023,'euvitrain','euvitrain','eu',37),
 (63024,'euxenite','euxenite','eu',37),
 (63025,'evacuaied space','evacuaied space','ev',33),
@@ -63804,7 +63646,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (63753,'exhortative subjunctive','exhortative subjunctive','ex',25),
 (63754,'exhortive mood','exhortive mood','ex',25),
 (63755,'exhumed monadnock','exhumed monadnock','ex',17),
-(63756,'exiension loudspeaker','exiension loudspeaker','ex',33),
 (63757,'exigency','exigency','ex',20),
 (63758,'exil arca','exil arca','ex',40),
 (63759,'exile','exile','ex',19),
@@ -64890,7 +64731,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (64835,'extralerrestrial origin','extralerrestrial origin','ex',18),
 (64836,'extralerrestrial origin','extralerrestrial origin','ex',33),
 (64837,'extrametricality','extrametricality','ex',25),
-(64838,'extrancous motivation','extrancous motivation','ex',13),
 (64839,'extraneous factors','extraneous factors','ex',39),
 (64840,'extraneous fluctuating inductions','extraneous fluctuating inductions','ex',43),
 (64841,'extraneous individual','extraneous individual','ex',37),
@@ -65085,7 +64925,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (65029,'eyelet paper fastener','eyelet paper fastener','ey',9),
 (65030,'eyelet pin','eyelet pin','ey',6),
 (65031,'eyeleting','eyeleting','ey',23),
-(65032,'eyelic algehra','eyelic algehra','ey',28),
 (65033,'eyelic arrangement','eyelic arrangement','ey',8),
 (65034,'eyelic bromonium ion','eyelic bromonium ion','ey',33),
 (65035,'eyelic sequence','eyelic sequence','ey',37),
@@ -65125,7 +64964,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (65070,'F-distribution','f distribution','fd',37),
 (65071,'F frustum of a sphere frutescent','f frustum of a sphere frutescent','ff',7),
 (65072,'F frustum of a sphere frutescent','f frustum of a sphere frutescent','ff',28),
-(65073,'F-invariani','f invariani','fi',28),
 (65074,'F-layer','f layer','fl',7),
 (65075,'F-layer','f layer','fl',33),
 (65076,'F-layer','f layer','fl',40),
@@ -66521,7 +66359,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (66458,'Fenestella','fenestella','fe',43),
 (66459,'fenestra','fenestra','fe',18),
 (66460,'fenestra','fenestra','fe',43),
-(66461,'fenestra cochlca','fenestra cochlca','fe',43),
 (66462,'fenestra ovalis','fenestra ovalis','fe',43),
 (66463,'fenestra rotunda','fenestra rotunda','fe',43),
 (66464,'fenestra vestibuli','fenestra vestibuli','fe',43),
@@ -66668,7 +66505,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (66605,'ferro-aluminium','ferro aluminium','fe',8),
 (66606,'ferro-carbon','ferro carbon','fe',8),
 (66607,'ferro-chrome','ferro chrome','fe',8),
-(66608,'ferro-concrele','ferro concrele','fe',8),
 (66609,'ferro-cyanic','ferro cyanic','fe',8),
 (66610,'ferro-cyanide','ferro cyanide','fe',8),
 (66611,'ferro-cyanogen','ferro cyanogen','fe',8),
@@ -67552,7 +67388,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (67485,'film forming compound','film forming compound','fi',40),
 (67486,'film frame','film frame','fi',11),
 (67487,'Film frame','film frame','fi',22),
-(67488,'film iaminated paper','film iaminated paper','fi',8),
 (67489,'film impresario','film impresario','fi',23),
 (67490,'film issue','film issue','fi',24),
 (67491,'film laboratory','film laboratory','fi',15),
@@ -67785,8 +67620,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (67716,'finc scanning','finc scanning','fi',8),
 (67717,'finc slip','finc slip','fi',8),
 (67718,'finch','finch','fi',43),
-(67719,'Finch wet strengih attachment','finch wet strengih attachment','fi',8),
-(67720,'fincness ratio','fincness ratio','fi',8),
 (67721,'fincs burner','fincs burner','fi',8),
 (67722,'find','find','fi',4),
 (67723,'Find','find','fi',22),
@@ -69356,7 +69189,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (69277,'florule','florule','fl',18),
 (69278,'florulent','florulent','fl',7),
 (69279,'Flory distribution','flory distribution','fl',40),
-(69280,'Flory''s cxpression','flory s cxpression','fl',8),
 (69281,'flos fer','flos fer','fl',18),
 (69282,'floscelle','floscelle','fl',7),
 (69283,'floscule','floscule','fl',7),
@@ -69660,8 +69492,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (69579,'fluted','fluted','fl',21),
 (69580,'fluted core','fluted core','fl',3),
 (69581,'fluted spectrum','fluted spectrum','fl',33),
-(69582,'fluticr frequency','fluticr frequency','fl',40),
-(69583,'flutier stability determinant','flutier stability determinant','fl',40),
 (69584,'fluting','fluting','fl',21),
 (69585,'fluting Bat','fluting bat','fl',37),
 (69586,'flutter','flutter','fl',33),
@@ -71146,7 +70976,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (71056,'Fourdrinier machine','fourdrinier machine','fo',31),
 (71057,'Fourdrinier wire','fourdrinier wire','fo',37),
 (71058,'fourfold table','fourfold table','fo',39),
-(71059,'Fouricr’s analysis M1/','fouricr s analysis m1','fo',37),
 (71060,'Fourier analysis','fourier analysis','fo',22),
 (71061,'Fourier cosine formula','fourier cosine formula','fo',28),
 (71062,'Fourier cosine transform','fourier cosine transform','fo',28),
@@ -71214,7 +71043,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (71123,'fraction','fraction','fr',28),
 (71124,'fraction defective','fraction defective','fr',8),
 (71125,'fraction of defectives of sample','fraction of defectives of sample','fr',8),
-(71126,'fractionai precipitation','fractionai precipitation','fr',8),
 (71127,'fractional','fractional','fr',8),
 (71128,'fractional','fractional','fr',25),
 (71129,'fractional','fractional','fr',28),
@@ -73717,7 +73545,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (73613,'gauge-field','gauge field','ga',33),
 (73614,'gauge-invariance','gauge invariance','ga',28),
 (73615,'gauge-invariant equation','gauge invariant equation','ga',28),
-(73616,'gauge lengtlt','gauge lengtlt','ga',40),
 (73617,'gauge of wire','gauge of wire','ga',21),
 (73618,'gauged arch','gauged arch','ga',5),
 (73619,'gaugerglass tubing','gaugerglass tubing','ga',8),
@@ -73871,7 +73698,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (73766,'gelfischerite','gelfischerite','ge',37),
 (73767,'Gelidium','gelidium','ge',37),
 (73768,'gelignite','gelignite','ge',37),
-(73769,'geliing index','geliing index','ge',37),
 (73770,'gelisol','gelisol','ge',37),
 (73771,'gelivity','gelivity','ge',37),
 (73772,'Gellert green','gellert green','ge',37),
@@ -73922,7 +73748,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (73816,'genal ctenidium','genal ctenidium','ge',43),
 (73817,'genal spine','genal spine','ge',37),
 (73818,'genappe','genappe','ge',37),
-(73819,'genctic messenger','genctic messenger','ge',7),
 (73820,'gendarme gene','gendarme gene','ge',17),
 (73821,'gendarmerie','gendarmerie','ge',34),
 (73822,'gender','gender','ge',25),
@@ -74332,7 +74157,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (74226,'genioglossus','genioglossus','ge',25),
 (74227,'geniohyoid','geniohyoid','ge',43),
 (74228,'genistein','genistein','ge',8),
-(74229,'genitai fold','genitai fold','ge',43),
 (74230,'genital','genital','ge',36),
 (74231,'genital anlage','genital anlage','ge',43),
 (74232,'genital antrum','genital antrum','ge',43),
@@ -76882,7 +76706,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (76762,'Grid chart','grid chart','gr',22),
 (76763,'grid clamp','grid clamp','gr',37),
 (76764,'grid coordinate','grid coordinate','gr',33),
-(76765,'grid.counecting ting','grid counecting ting','gr',33),
 (76766,'grid data','grid data','gr',33),
 (76767,'grid dip meter','grid dip meter','gr',33),
 (76768,'grid distance','grid distance','gr',33),
@@ -77341,7 +77164,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (77219,'growth factor','growth factor','gr',37),
 (77220,'growth form','growth form','gr',37),
 (77221,'growth formula','growth formula','gr',28),
-(77222,'growth hormonc','growth hormonc','gr',37),
 (77223,'growth in-place theory','growth in place theory','gr',18),
 (77224,'growth inhibiting','growth inhibiting','gr',7),
 (77225,'growth layer','growth layer','gr',33),
@@ -77846,7 +77668,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (77723,'habitable hinterland','habitable hinterland','ha',7),
 (77724,'habitable hinterland','habitable hinterland','ha',17),
 (77725,'habitable world','habitable world','ha',17),
-(77726,'habital form','habital form','ha',7),
 (77727,'habitat','habitat','ha',7),
 (77728,'habitat','habitat','ha',17),
 (77729,'habitat','habitat','ha',19),
@@ -77999,7 +77820,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (77876,'hail','hail','ha',17),
 (77877,'hail impression','hail impression','ha',18),
 (77878,'hail print','hail print','ha',18),
-(77879,'hailistic test iMic trajectory','hailistic test imic trajectory','ha',40),
 (77880,'hair','hair','ha',7),
 (77881,'hair','hair','ha',43),
 (77882,'hair bulb','hair bulb','ha',7),
@@ -78775,7 +78595,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (78647,'harmonicity constant','harmonicity constant','ha',8),
 (78648,'harmonics','harmonics','ha',25),
 (78649,'harmonics','harmonics','ha',40),
-(78650,'harmonie envelope','harmonie envelope','ha',28),
 (78651,'harmonious','harmonious','ha',19),
 (78652,'harmonious adjustment','harmonious adjustment','ha',39),
 (78653,'harmonious function','harmonious function','ha',39),
@@ -80895,7 +80714,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (80766,'highway engineer','highway engineer','hi',17),
 (80767,'Hignoceric acid','hignoceric acid','hi',37),
 (80768,'higuic','higuic','hi',7),
-(80769,'Hiibert Schmidt Afih theory','hiibert schmidt afih theory','hi',37),
 (80770,'hiking','hiking','hi',13),
 (80771,'hil','hil','hi',32),
 (80772,'hil land','hil land','hi',17),
@@ -80967,7 +80785,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (80838,'Hindi instructor','hindi instructor','hi',2),
 (80839,'Hindi teacher','hindi teacher','hi',21),
 (80840,'Hindi version','hindi version','hi',21),
-(80841,'hinding of edge','hinding of edge','hi',17),
 (80842,'hindrance factor hinge','hindrance factor hinge','hi',8),
 (80843,'Hindu Religious and Charitable','hindu religious and charitable','hi',2),
 (80844,'Hindu Religious and Charitable Endowments Department','hindu religious and charitable endowments department','hi',2),
@@ -81910,7 +81727,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (81778,'homozygosity','homozygosity','ho',43),
 (81779,'homozygote','homozygote','ho',36),
 (81780,'homozygote','homozygote','ho',43),
-(81781,'HOn-compelitive sorplica','hon compelitive sorplica','ho',37),
 (81782,'honan','honan','ho',37),
 (81783,'honcy-eater','honcy eater','ho',43),
 (81784,'hone','hone','ho',37),
@@ -81934,7 +81750,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (81802,'honeycomb structure','honeycomb structure','ho',40),
 (81803,'honeycomb wall','honeycomb wall','ho',5),
 (81804,'honeycombed','honeycombed','ho',7),
-(81805,'honeycomh orientation','honeycomh orientation','ho',18),
 (81806,'Honghow silk','honghow silk','ho',20),
 (81807,'Hongkong','hongkong','ho',20),
 (81808,'honing','honing','ho',8),
@@ -85362,7 +85177,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (85229,'inbalent siphon','inbalent siphon','in',18),
 (85230,'inbalent siphon','inbalent siphon','in',43),
 (85231,'inband signalling','inband signalling','in',11),
-(85232,'inberited immunity','inberited immunity','in',7),
 (85233,'inbricate','inbricate','in',7),
 (85234,'incapacitated','incapacitated','in',21),
 (85235,'incapacitation','incapacitation','in',39),
@@ -86484,7 +86298,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (86347,'inelastic supply','inelastic supply','in',21),
 (86348,'inelasticity ale','inelasticity ale','in',21),
 (86349,'inelasticity of supply','inelasticity of supply','in',21),
-(86350,'inelstic tht, (nonelastic) scetion','inelstic tht nonelastic scetion','in',37),
 (86351,'inembryonate','inembryonate','in',7),
 (86352,'ineptitude','ineptitude','in',26),
 (86353,'inequale','inequale','in',7),
@@ -86498,7 +86311,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (86361,'inequigranular','inequigranular','in',8),
 (86362,'inequity','inequity','in',19),
 (86363,'inequity sign','inequity sign','in',25),
-(86364,'inereased demand','inereased demand','in',28),
 (86365,'inereasing','inereasing','in',8),
 (86366,'inereasing','inereasing','in',28),
 (86367,'inermis','inermis','in',7),
@@ -87178,7 +86990,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (87036,'inhibitory feedback','inhibitory feedback','in',25),
 (87037,'inhibitory interaction','inhibitory interaction','in',7),
 (87038,'inhibitory interaction','inhibitory interaction','in',43),
-(87039,'inhomogencous transformer','inhomogencous transformer','in',40),
 (87040,'inhomogeneous','inhomogeneous','in',8),
 (87041,'inhomogeneous','inhomogeneous','in',28),
 (87042,'inhomogeneous','inhomogeneous','in',37),
@@ -89621,7 +89432,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (89473,'interspacing','interspacing','in',24),
 (89474,'interspecies','interspecies','in',43),
 (89475,'interspecific','interspecific','in',7),
-(89476,'interspecific associalion','interspecific associalion','in',37),
 (89477,'interspecific competition','interspecific competition','in',7),
 (89478,'interspecific struggle','interspecific struggle','in',7),
 (89479,'interspecilic relation','interspecilic relation','in',37),
@@ -90242,7 +90052,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (90090,'inverse ratio','inverse ratio','in',25),
 (90091,'inverse ratio','inverse ratio','in',28),
 (90092,'inverse ratio','inverse ratio','in',33),
-(90093,'inverse relation telemeler','inverse relation telemeler','in',33),
 (90094,'inverse rotation NIth, Pltw','inverse rotation nith pltw','in',37),
 (90095,'Inverse scanning','inverse scanning','in',22),
 (90096,'inverse sixth power Jaw','inverse sixth power jaw','in',28),
@@ -90303,7 +90112,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (90151,'inverted antenna','inverted antenna','in',33),
 (90152,'inverted arch','inverted arch','in',5),
-(90153,'inverted bilster','inverted bilster','in',7),
 (90154,'inverted canoe fold','inverted canoe fold','in',18),
 (90155,'inverted commas','inverted commas','in',25),
 (90156,'inverted commas','inverted commas','in',27),
@@ -90719,9 +90527,7 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (90564,'ipso facto naturalisation jure','ipso facto naturalisation jure','ip',34),
 (90565,'irabeate','irabeate','ir',5),
 (90566,'iraki','iraki','ir',20),
-(90567,'Iransducer','iransducer','ir',37),
 (90568,'iransformator','iransformator','ir',32),
-(90569,'iransformed score','iransformed score','ir',13),
 (90570,'iransformer house','iransformer house','ir',21),
 (90571,'iransformer Toom','iransformer toom','ir',21),
 (90572,'iransmission of','iransmission of','ir',21),
@@ -90736,7 +90542,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (90581,'irayelling cash safe','irayelling cash safe','ir',42),
 (90582,'Irazil ice','irazil ice','ir',17),
 (90583,'IRC internet relay chat)','irc internet relay chat','ir',22),
-(90584,'Ircatment','ircatment','ir',40),
 (90585,'ircozing','ircozing','ir',8),
 (90586,'irdome','irdome','ir',33),
 (90587,'IRE scale','ire scale','ir',40),
@@ -91592,7 +91397,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (91431,'isotropic hydrostatic pressure','isotropic hydrostatic pressure','is',33),
 (91432,'isotropic line','isotropic line','is',28),
 (91433,'isotropic Math developable','isotropic math developable','is',37),
-(91434,'isotropic NIth turhulenee','isotropic nith turhulenee','is',37),
 (91435,'isotropic oscillator','isotropic oscillator','is',28),
 (91436,'isotropic oscillator','isotropic oscillator','is',33),
 (91437,'isotropic plasma','isotropic plasma','is',37),
@@ -92703,7 +92507,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (92536,'Jupiter','jupiter','ju',22),
 (92537,'Jupiter','jupiter','ju',28),
 (92538,'jural ethics','jural ethics','ju',14),
-(92539,'jural pluratism I','jural pluratism i','ju',3),
 (92540,'jural postulate','jural postulate','ju',21),
 (92541,'jural state','jural state','ju',34),
 (92542,'Jurassic','jurassic','ju',18),
@@ -93447,7 +93250,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (93276,'kinelogenesis','kinelogenesis','ki',7),
 (93277,'kinelogenesis','kinelogenesis','ki',43),
 (93278,'kinely','kinely','ki',43),
-(93279,'kinemalie compatibility condition','kinemalie compatibility condition','ki',37),
 (93280,'kinematic boundary condition','kinematic boundary condition','ki',28),
 (93281,'Kinematic K-uffect','kinematic k uffect','ki',28),
 (93282,'kinematic nematic parameter','kinematic nematic parameter','ki',28),
@@ -93934,7 +93736,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (93761,'kudzu fibre','kudzu fibre','ku',20),
 (93762,'Kuhlman absorption tower','kuhlman absorption tower','ku',8),
 (93763,'Kuhn-Roth determination','kuhn roth determination','ku',8),
-(93764,'Kuhn''s caiculation','kuhn s caiculation','ku',8),
 (93765,'Kuhn''s theory','kuhn s theory','ku',37),
 (93766,'Kuhn Tucker theory','kuhn tucker theory','ku',28),
 (93767,'Kuiper scale','kuiper scale','ku',28),
@@ -96811,7 +96612,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (96624,'lexing rule','lexing rule','le',25),
 (96625,'lexis','lexis','le',25),
 (96626,'lexivographical order','lexivographical order','le',28),
-(96627,'Lexture','lexture','le',8),
 (96628,'ley-farming','ley farming','le',17),
 (96629,'Leyden jar','leyden jar','le',33),
 (96630,'Leydig’s cell','leydig s cell','le',43),
@@ -97252,7 +97052,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (97063,'like faces','like faces','li',17),
 (97064,'like faces','like faces','li',18),
 (97065,'like interest crowd','like interest crowd','li',39),
-(97066,'likeiihood funcaon','likeiihood funcaon','li',28),
 (97067,'likelihood','likelihood','li',28),
 (97068,'likelihood ratio calculation','likelihood ratio calculation','li',40),
 (97069,'Likert technique','likert technique','li',39),
@@ -99699,7 +99498,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (99495,'longulite','longulite','lo',18),
 (99496,'longwall method','longwall method','lo',18),
 (99497,'Loninite','loninite','lo',18),
-(99498,'lonosphere','lonosphere','lo',22),
 (99499,'loofa (luffa)','loofa luffa','lo',7),
 (99500,'look ahead','look ahead','lo',25),
 (99501,'Look ahead carry','look ahead carry','lo',22),
@@ -100291,7 +100089,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (100086,'lozenge-shaped coupling','lozenge shaped coupling','lo',37),
 (100087,'LSB','lsb','ls',22),
 (100088,'LSI','lsi','ls',22),
-(100089,'lsomorphism','lsomorphism','ls',22),
 (100090,'lt normal form','lt normal form','lt',25),
 (100091,'lubber line','lubber line','lu',33),
 (100092,'Lubbers process','lubbers process','lu',8),
@@ -101302,7 +101099,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (101102,'Magna Carta','magna carta','ma',19),
 (101103,'magne gauge','magne gauge','ma',8),
 (101104,'magnecrystallic action','magnecrystallic action','ma',8),
-(101105,'magnelising Ch,.Phy winding','magnelising ch phy winding','ma',37),
 (101106,'magnes','magnes','ma',8),
 (101107,'magnesia','magnesia','ma',40),
 (101108,'magnesia alba','magnesia alba','ma',8),
@@ -103845,7 +103641,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (103644,'mating','mating','ma',43),
 (103645,'mating flight','mating flight','ma',43),
 (103646,'mating gland','mating gland','ma',43),
-(103647,'mating instinet','mating instinet','ma',43),
 (103648,'mating relationship','mating relationship','ma',21),
 (103649,'mating season','mating season','ma',17),
 (103650,'mating type','mating type','ma',43);
@@ -106501,7 +106296,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (106294,'metcolizing metel AS','metcolizing metel as','me',8),
 (106295,'metcor stream','metcor stream','me',17),
 (106296,'metcor stream','metcor stream','me',33),
-(106297,'metcoroid shield','metcoroid shield','me',40),
 (106299,'metcorological support','metcorological support','me',40),
 (106300,'metcorology','metcorology','me',17),
 (106301,'metcorology','metcorology','me',33),
@@ -109460,7 +109254,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (109254,'Moneyorder Clerk','moneyorder clerk','mo',2),
 (109255,'mongograph','mongograph','mo',25),
 (109256,'mongol-orange pencil','mongol orange pencil','mo',37),
-(109257,'Mongolcid stack','mongolcid stack','mo',17),
 (109258,'Mongolian idiocy','mongolian idiocy','mo',36),
 (109259,'Mongoloid race','mongoloid race','mo',17),
 (109260,'Mongoloid strain','mongoloid strain','mo',17),
@@ -110986,7 +110779,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (110781,'Muler cirele','muler cirele','mu',33),
 (110782,'mulga scurb','mulga scurb','mu',17),
 (110783,'mulgatOr','mulgator','mu',34),
-(110784,'muliivariate analysis','muliivariate analysis','mu',28),
 (110785,'mull','mull','mu',17),
 (110786,'mull','mull','mu',20),
 (110787,'mull','mull','mu',23),
@@ -111262,7 +111054,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (111055,'multipartite treaty','multipartite treaty','mu',34),
 (111056,'multipass sort','multipass sort','mu',11),
 (111057,'Multipass sort','multipass sort','mu',22),
-(111058,'multipath canceliation','multipath canceliation','mu',33),
 (111059,'multipedal body','multipedal body','mu',43),
 (111060,'multiperforate','multiperforate','mu',43),
 (111061,'multiphase current','multiphase current','mu',8),
@@ -112119,7 +111910,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (111907,'Myriothela','myriothela','my',43),
 (111908,'myristate','myristate','my',8),
 (111909,'myristic acid','myristic acid','my',8),
-(111910,'myristic alcchol','myristic alcchol','my',8),
 (111911,'Myristica type','myristica type','my',7),
 (111912,'Myristicaceae','myristicaceae','my',7),
 (111913,'myristoleic acid','myristoleic acid','my',8),
@@ -113066,7 +112856,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (112854,'Neber reaction','neber reaction','ne',8),
 (112855,'nebula','nebula','ne',17),
 (112856,'nebula','nebula','ne',28),
-(112857,'nebulac','nebulac','ne',40),
 (112858,'nebular distribution','nebular distribution','ne',28),
 (112859,'nebular distribution','nebular distribution','ne',33),
 (112860,'nebular hypothesis','nebular hypothesis','ne',17),
@@ -115021,12 +114810,10 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (114799,'non-bleed pneumatic controller','non bleed pneumatic controller','no',40),
 (114800,'Non blocking communication','non blocking communication','no',22),
 (114801,'Non broadcast frame','non broadcast frame','no',22),
-(114802,'non-caialytic coking','non caialytic coking','no',8),
 (114803,'non-cale procedure','non cale procedure','no',28),
 (114804,'non-canillary I Lr pore','non canillary i lr pore','no',37),
 (114805,'non-capture disintegration','non capture disintegration','no',33),
 (114806,'non-central force','non central force','no',33),
-(114807,'non-centrat collision','non centrat collision','no',33),
 (114808,'non-chromatic radiation','non chromatic radiation','no',40),
 (114809,'non-circular definition','non circular definition','no',28),
 (114810,'non-circulating field','non circulating field','no',33),
@@ -115079,7 +114866,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (114857,'non-configurational language','non configurational language','no',25),
 (114858,'non-conformist','non conformist','no',19),
 (114859,'non-conjunction','non conjunction','no',11),
-(114860,'non-conliguous urbanised','non conliguous urbanised','no',17),
 (114861,'non-connected storage','non connected storage','no',11),
 (114862,'non-conneutability','non conneutability','no',33),
 (114863,'NON-cONsainte','non consainte','no',8),
@@ -115102,7 +114888,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (114880,'non-cooperative response','non cooperative response','no',36),
 (114881,'non-cooperative system','non cooperative system','no',40),
 (114882,'non-coronal','non coronal','no',25),
-(114883,'non-coupled osctilator','non coupled osctilator','no',8),
 (114884,'non-coutractic vessel','non coutractic vessel','no',7),
 (114885,'non-covetousness','non covetousness','no',14),
 (114886,'non-credit','non credit','no',10),
@@ -115281,8 +115066,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (115059,'non-impact printer','non impact printer','no',11),
 (115060,'Non-impact printer','non impact printer','no',22),
 (115061,'non-impinging injector','non impinging injector','no',40),
-(115062,'non-individnal','non individnal','no',28),
-(115063,'non-induclive resistance','non induclive resistance','no',33),
 (115064,'non inductive winding','non inductive winding','no',33),
 (115065,'non-industrial injury','non industrial injury','no',21),
 (115066,'non-infeclious','non infeclious','no',7),
@@ -115304,7 +115087,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (115082,'non-intersecting','non intersecting','no',28),
 (115083,'non-intersection','non intersection','no',25),
 (115084,'non-irritant','non irritant','no',8),
-(115085,'non-isolropic turbulence','non isolropic turbulence','no',28),
 (115086,'non-isothermal','non isothermal','no',8),
 (115087,'non-isothermal capacitance and resistance','non isothermal capacitance and resistance','no',40),
 (115088,'non-isotropic system','non isotropic system','no',28),
@@ -115566,7 +115348,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (115344,'non-reversible','non reversible','no',8),
 (115345,'non-reversible','non reversible','no',28),
 (115346,'non-Riemannman geometry','non riemannman geometry','no',28),
-(115347,'non-rolaling, coordmaty system','non rolaling coordmaty system','no',28),
 (115348,'non-root','non root','no',25),
 (115349,'non-rotauional strain','non rotauional strain','no',18),
 (115350,'non-sampling error','non sampling error','no',28);
@@ -115679,7 +115460,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (115458,'Non uniform memory access machine','non uniform memory access machine','no',22),
 (115459,'non-uniform region','non uniform region','no',40),
 (115460,'non-uniform rotation','non uniform rotation','no',33),
-(115461,'non-uniform sensiliveness','non uniform sensiliveness','no',33),
 (115462,'non-uniform sensitiveness','non uniform sensitiveness','no',40),
 (115463,'non-union labour','non union labour','no',21),
 (115464,'non-union shop W','non union shop w','no',12),
@@ -115929,7 +115709,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (115706,'nontechnical non-tectonite nontemporal','nontechnical non tectonite nontemporal','no',18),
 (115707,'nontechnical non-tectonite nontemporal','nontechnical non tectonite nontemporal','no',43),
 (115708,'nonterminating fraction','nonterminating fraction','no',28),
-(115709,'nontincar vibration','nontincar vibration','no',40),
 (115710,'nontransit theodolite','nontransit theodolite','no',17),
 (115711,'nontrivial space','nontrivial space','no',28),
 (115712,'nontrivial translation','nontrivial translation','no',28),
@@ -115950,7 +115729,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (115727,'nonylic acid','nonylic acid','no',8),
 (115728,'nonzero ideal','nonzero ideal','no',28),
 (115729,'noo infective','noo infective','no',20),
-(115730,'noo-iniegral Shy','noo iniegral shy','no',28),
 (115731,'noob -observation L','noob observation l','no',21),
 (115732,'noodle story','noodle story','no',26),
 (115733,'nook','nook','no',17),
@@ -116124,7 +115902,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (115901,'normal mode','normal mode','no',40),
 (115902,'normal mode analysis','normal mode analysis','no',40),
 (115903,'normal-mode method','normal mode method','no',33),
-(115904,'normal moiecule','normal moiecule','no',8),
 (115905,'normal multivariate distribution','normal multivariate distribution','no',28),
 (115906,'normal number','normal number','no',8),
 (115907,'normal number','normal number','no',28),
@@ -118015,7 +117792,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (117782,'oil cataract','oil cataract','oi',8),
 (117783,'oil cavity','oil cavity','oi',8),
 (117784,'oil cooling','oil cooling','oi',8),
-(117785,'oil-debydrating plant','oil debydrating plant','oi',8),
 (117786,'oil emulsion','oil emulsion','oi',8),
 (117787,'oil emulsion','oil emulsion','oi',20),
 (117788,'oil expeller','oil expeller','oi',8),
@@ -118470,7 +118246,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (118234,'ONS flavin','ons flavin','on',20),
 (118235,'Onsager conductivity equation','onsager conductivity equation','on',8),
 (118236,'Onsager conductivity equation','onsager conductivity equation','on',33),
-(118237,'Onsager’s principle of reciprocily','onsager s principle of reciprocily','on',8),
 (118238,'Onsager theory','onsager theory','on',37),
 (118239,'onset','onset','on',25),
 (118240,'onset of monsoon','onset of monsoon','on',17),
@@ -119298,7 +119073,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (119058,'optimum probability','optimum probability','op',17),
 (119059,'optimum probability','optimum probability','op',28),
 (119060,'optimum programming','optimum programming','op',11),
-(119061,'optimum sirategy','optimum sirategy','op',28),
 (119062,'optimum step size','optimum step size','op',28),
 (119063,'optimurs performance','optimurs performance','op',8),
 (119064,'optimurs performance','optimurs performance','op',17),
@@ -119476,7 +119250,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (119235,'order of. convergence','order of convergence','or',28),
 (119236,'order of crystallization','order of crystallization','or',8),
 (119237,'order of crystallization','order of crystallization','or',18),
-(119238,'order of differential equalion','order of differential equalion','or',28),
 (119239,'order of enumeration','order of enumeration','or',37),
 (119240,'order of forbiddenness','order of forbiddenness','or',8),
 (119241,'order of frequency','order of frequency','or',8),
@@ -119516,7 +119289,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (119274,'order preserving','order preserving','or',28),
 (119275,'order received book','order received book','or',9),
 (119276,'order sent book','order sent book','or',21),
-(119277,'order siatistic','order siatistic','or',28),
 (119278,'order slip','order slip','or',24),
 (119279,'order statistics','order statistics','or',11),
 (119280,'order summable','order summable','or',28),
@@ -119934,7 +119706,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (119691,'Orphism','orphism','or',15),
 (119692,'orpiment','orpiment','or',18),
 (119693,'ORRIN summation constant','orrin summation constant','or',28),
-(119694,'Orsat’s apparattis','orsat s apparattis','or',8),
 (119695,'orterde','orterde','or',17),
 (119696,'orthanilic acid','orthanilic acid','or',8),
 (119697,'orthenchyma','orthenchyma','or',7),
@@ -120102,7 +119873,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (119859,'Osc bem pattern Archir','osc bem pattern archir','os',21),
 (119860,'Oscaria','oscaria','os',43),
 (119861,'oscentalion','oscentalion','os',37),
-(119862,'osciilation volume Afth','osciilation volume afth','os',37),
 (119863,'oscillate','oscillate','os',8),
 (119864,'oscillate','oscillate','os',18),
 (119865,'oscillating body','oscillating body','os',20),
@@ -120231,7 +120001,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (119990,'Osmotic gradient','osmotic gradient','os',8),
 (119991,'Osmotic inflow','osmotic inflow','os',8),
 (119992,'osmotic pressure','osmotic pressure','os',40),
-(119993,'Osmotic reguiation','osmotic reguiation','os',7),
 (119994,'osmotic value','osmotic value','os',7),
 (119995,'osmotic value','osmotic value','os',8),
 (119996,'osmundaceous','osmundaceous','os',7),
@@ -121609,7 +121378,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (121362,'pairing segment','pairing segment','pa',28),
 (121363,'pairwise compatidig congruence','pairwise compatidig congruence','pa',28),
 (121364,'paisbergite','paisbergite','pa',18),
-(121365,'Paiterson-Harker method','paiterson harker method','pa',8),
 (121366,'Paitinson’s white lead','paitinson s white lead','pa',8),
 (121367,'Paiute','paiute','pa',17),
 (121368,'Paiute society','paiute society','pa',17),
@@ -122752,7 +122520,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (122516,'parietal vessel','parietal vessel','pa',43),
 (122517,'parietalsegment','parietalsegment','pa',7),
 (122518,'Parietaria','parietaria','pa',7),
-(122519,'pariial-pagemap paralysis p75','pariial pagemap paralysis p75','pa',17),
 (122520,'parinaric acid','parinaric acid','pa',8),
 (122521,'paring and burning method','paring and burning method','pa',17),
 (122522,'paring knife','paring knife','pa',20),
@@ -123388,7 +123155,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (123149,'path factor','path factor','pa',11),
 (123150,'path line','path line','pa',17);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
-(123151,'path parallei distribution','path parallei distribution','pa',28),
 (123152,'pathegenous','pathegenous','pa',20),
 (123153,'pathfinder','pathfinder','pa',17),
 (123154,'pathogenesis pathogenetic','pathogenesis pathogenetic','pa',7),
@@ -124357,7 +124123,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (124111,'perfect aspect','perfect aspect','pe',25),
 (124112,'perfect black body','perfect black body','pe',8),
 (124113,'perfect black body','perfect black body','pe',33),
-(124114,'perfect cicavage','perfect cicavage','pe',33),
 (124115,'perfect code','perfect code','pe',11),
 (124116,'perfect conductor','perfect conductor','pe',8),
 (124117,'perfect conductor','perfect conductor','pe',33),
@@ -124681,7 +124446,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (124433,'Peripatidae','peripatidae','pe',43),
 (124434,'Peripatoides','peripatoides','pe',43),
 (124435,'Peripatopsis','peripatopsis','pe',37),
-(124436,'peripberal power','peripberal power','pe',33),
 (124437,'peripetalous','peripetalous','pe',7),
 (124438,'peripharyngeal commissure','peripharyngeal commissure','pe',43),
 (124439,'peripharyngeal groove','peripharyngeal groove','pe',37),
@@ -125866,7 +125630,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (125616,'phonatory','phonatory','ph',21),
 (125617,'phonatory','phonatory','ph',25),
 (125618,'phonautograph','phonautograph','ph',33),
-(125619,'phoncgraph amplifier','phoncgraph amplifier','ph',33),
 (125620,'phone','phone','ph',25),
 (125621,'phone','phone','ph',33),
 (125622,'phoneidoscope','phoneidoscope','ph',36),
@@ -126151,7 +125914,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (125908,'photo-gelatine process','photo gelatine process','ph',24),
 (125909,'photo grill','photo grill','ph',17),
 (125910,'photo index','photo index','ph',18),
-(125911,'photo induced reaclion','photo induced reaclion','ph',33),
 (125912,'photo-initiator','photo initiator','ph',8),
 (125913,'photo interpretation','photo interpretation','ph',17),
 (125914,'photo interpreter','photo interpreter','ph',17),
@@ -126216,7 +125978,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (125974,'photo tube shutter','photo tube shutter','ph',8),
 (125975,'photo type setter','photo type setter','ph',11),
 (125976,'photo-verification','photo verification','ph',17),
-(125977,'photo visco clasticily','photo visco clasticily','ph',40),
 (125978,'photo-zincograph','photo zincograph','ph',21),
 (125979,'photo-zylography','photo zylography','ph',21),
 (125980,'photoamplifier photomultiplier)','photoamplifier photomultiplier','ph',8),
@@ -126738,7 +126499,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (126499,'phyllum','phyllum','ph',18),
 (126500,'phyllus','phyllus','ph',43),
 (126501,'phyloanalysis phylobiology','phyloanalysis phylobiology','ph',36),
-(126502,'phylogenctic','phylogenctic','ph',7),
 (126503,'phylogenectic change','phylogenectic change','ph',25),
 (126504,'phylogenesis','phylogenesis','ph',25),
 (126505,'phylogenesis','phylogenesis','ph',43),
@@ -128385,14 +128145,12 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (128140,'plate revision','plate revision','pl',35),
 (128141,'plate roller','plate roller','pl',21),
 (128142,'plate service','plate service','pl',35),
-(128143,'plate supply voliage','plate supply voliage','pl',33),
 (128144,'plate tracery','plate tracery','pl',5),
 (128145,'plateau','plateau','pl',17),
 (128146,'plateau','plateau','pl',18),
 (128147,'plateau','plateau','pl',21),
 (128148,'plateau basalt','plateau basalt','pl',17),
 (128149,'plateau burning solid propellant','plateau burning solid propellant','pl',40),
-(128150,'plateau cruption','plateau cruption','pl',17),
 (128151,'plateau fvature','plateau fvature','pl',17),
 (128152,'plateau glacier','plateau glacier','pl',17),
 (128153,'plateau glacier','plateau glacier','pl',18),
@@ -129152,7 +128910,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (128905,'poikilothermous','poikilothermous','po',43),
 (128906,'poikilothermy','poikilothermy','po',43),
 (128907,'poil','poil','po',20),
-(128908,'poiltical privilege','poiltical privilege','po',21),
 (128909,'poin-de-appui','poin de appui','po',21),
 (128910,'poinae','poinae','po',21),
 (128911,'Poincare group','poincare group','po',28),
@@ -130430,7 +130187,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (130186,'population regression constant','population regression constant','po',28),
 (130187,'population replacement','population replacement','po',21),
 (130188,'population restraint','population restraint','po',12),
-(130189,'population sarnpling','population sarnpling','po',28),
 (130190,'population structure','population structure','po',21),
 (130191,'population structure','population structure','po',28),
 (130192,'population value','population value','po',28),
@@ -131742,7 +131498,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (131495,'pre-episternuin','pre episternuin','pr',43),
 (131496,'pre-eruption period','pre eruption period','pr',18),
 (131497,'pre-erythrocytic schizont','pre erythrocytic schizont','pr',43),
-(131498,'pre-erythroeytic phase','pre erythroeytic phase','pr',43),
 (131499,'pre-existing','pre existing','pr',17),
 (131500,'pre-existing','pre existing','pr',18),
 (131501,'pre-existing centre','pre existing centre','pr',17),
@@ -135035,7 +134790,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (134777,'Protector of Emigrants','protector of emigrants','pr',2),
 (134778,'protector of emigrants','protector of emigrants','pr',34),
 (134779,'protector of immigrants','protector of immigrants','pr',21),
-(134780,'proteetive','proteetive','pr',21),
 (134781,'protege','protege','pr',34),
 (134782,'proteid vacuole','proteid vacuole','pr',20),
 (134783,'protein','protein','pr',7),
@@ -135214,7 +134968,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (134957,'protolac process','protolac process','pr',8),
 (134959,'protolichesteric acid','protolichesteric acid','pr',8),
 (134960,'protoloph','protoloph','pr',37),
-(134961,'protolype metre','protolype metre','pr',37),
 (134962,'protolysis','protolysis','pr',37),
 (134963,'protolytic','protolytic','pr',8),
 (134964,'protolytic reaction','protolytic reaction','pr',8),
@@ -135441,7 +135194,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (135184,'proximate relation','proximate relation','pr',17),
 (135185,'proximity','proximity','pr',36),
 (135186,'Proximity axiom','proximity axiom','pr',28),
-(135187,'proximity deteclor','proximity deteclor','pr',33),
 (135188,'proximity of pleasure','proximity of pleasure','pr',14),
 (135189,'proximity pollution','proximity pollution','pr',3),
 (135190,'proyerb','proyerb','pr',26),
@@ -135865,7 +135617,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (135620,'Pte','pte','pt',37),
 (135621,'pte print','pte print','pt',21),
 (135622,'ptedaceous','ptedaceous','pt',17),
-(135623,'ptedmont bulb glacier','ptedmont bulb glacier','pt',37),
 (135624,'pteralia','pteralia','pt',43),
 (135625,'Pteranodon','pteranodon','pt',43),
 (135626,'Pteraspidae','pteraspidae','pt',43),
@@ -138470,7 +138221,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (138217,'radiopaque','radiopaque','ra',8),
 (138218,'radiophoto','radiophoto','ra',17),
 (138219,'radiophoto','radiophoto','ra',33),
-(138220,'radiophoto tuminescence','radiophoto tuminescence','ra',33),
 (138221,'radiophyllite','radiophyllite','ra',18),
 (138222,'radioresistance','radioresistance','ra',33),
 (138223,'radiosa','radiosa','ra',43),
@@ -138973,7 +138723,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (138717,'range of relation','range of relation','ra',28),
 (138718,'range of second order','range of second order','ra',28),
 (138719,'range of species','range of species','ra',37),
-(138720,'range of temperalure','range of temperalure','ra',17),
 (138721,'range of town','range of town','ra',17),
 (138722,'range of variation','range of variation','ra',17),
 (138723,'range ofanimal adaptation','range ofanimal adaptation','ra',17),
@@ -139320,7 +139069,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (139061,'raud deposit','raud deposit','ra',8),
 (139062,'raud deposit','raud deposit','ra',17),
 (139063,'raud flat','raud flat','ra',17),
-(139064,'Rauging equation','rauging equation','ra',8),
 (139065,'rauk','rauk','ra',17),
 (139066,'raule spinning AS frame uleteer','raule spinning as frame uleteer','ra',17),
 (139067,'Raulin-Thom solution','raulin thom solution','ra',7),
@@ -144656,7 +144404,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (144367,'RNA replicase','rna replicase','rn',43),
 (144368,'RNA virus','rna virus','rn',7),
 (144369,'RNA virus','rna virus','rn',43),
-(144370,'rnineral chemistry classification','rnineral chemistry classification','rn',8),
 (144371,'rnorea','rnorea','rn',20),
 (144372,'RnR expiration','rnr expiration','rn',21),
 (144373,'road','road','ro',17),
@@ -145412,7 +145159,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (145118,'rotation constant','rotation constant','ro',28),
 (145119,'rotation constant','rotation constant','ro',33),
 (145120,'rotation decreasing effect','rotation decreasing effect','ro',33),
-(145121,'rotation deercasing effect','rotation deercasing effect','ro',40),
 (145122,'rotation grass','rotation grass','ro',17),
 (145123,'rotation grassland','rotation grassland','ro',17),
 (145124,'rotation group','rotation group','ro',8),
@@ -146068,7 +145814,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (145771,'rush-hour traffic','rush hour traffic','ru',37),
 (145772,'rush matting','rush matting','ru',37),
 (145773,'rush of expenditure','rush of expenditure','ru',1),
-(145774,'Russcll’s viper','russcll s viper','ru',43),
 (145775,'Russel-Adams phenomenon','russel adams phenomenon','ru',28),
 (145776,'Russel’s paradox','russel s paradox','ru',28),
 (145777,'Russell mixture','russell mixture','ru',28),
@@ -146766,7 +146511,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (146465,'sampling pulse generator','sampling pulse generator','sa',33),
 (146466,'sampling rate','sampling rate','sa',40),
 (146467,'sampling ratio','sampling ratio','sa',28),
-(146468,'sampling routinc','sampling routinc','sa',28),
 (146469,'sampling spectra','sampling spectra','sa',40),
 (146470,'sampling survey','sampling survey','sa',17),
 (146471,'sampling survey','sampling survey','sa',28),
@@ -147489,7 +147233,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (147186,'scale of smallness','scale of smallness','sc',28),
 (147187,'scale of survey','scale of survey','sc',17),
 (147188,'scale of two','scale of two','sc',28),
-(147189,'scale paramcler','scale paramcler','sc',17),
 (147190,'scale parameter','scale parameter','sc',40),
 (147191,'scale phenomenon','scale phenomenon','sc',17),
 (147192,'scale size','scale size','sc',17),
@@ -147757,7 +147500,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (147452,'scepticism','scepticism','sc',19),
 (147453,'Scepticism Anthr0p','scepticism anthr0p','sc',21),
 (147454,'sceptre','sceptre','sc',19),
-(147455,'sceret socicty','sceret socicty','sc',17),
 (147456,'Schaal test','schaal test','sc',8),
 (147457,'Schaeffer''s acid','schaeffer s acid','sc',8),
 (147458,'Schaffer hydrator','schaffer hydrator','sc',8),
@@ -148026,7 +147768,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (147721,'Sciadophyte','sciadophyte','sc',7),
 (147722,'sciagraphy','sciagraphy','sc',21),
 (147723,'scial feedback','scial feedback','sc',36),
-(147724,'Scialic vein','scialic vein','sc',43),
 (147725,'sciatic','sciatic','sc',43),
 (147726,'sciatic artery','sciatic artery','sc',43),
 (147727,'sciatic plexus','sciatic plexus','sc',43),
@@ -148117,7 +147858,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (147811,'sclareol','sclareol','sc',8),
 (147812,'scleniferous','scleniferous','sc',7),
 (147813,'sclenography','sclenography','sc',18),
-(147814,'sclenoid satellite','sclenoid satellite','sc',40),
 (147815,'sclenophen','sclenophen','sc',8),
 (147816,'sclenotropism','sclenotropism','sc',37),
 (147817,'sclenous acid','sclenous acid','sc',8),
@@ -148782,7 +148522,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (148474,'second front Journ.’','second front journ','se',21),
 (148475,'second funeral','second funeral','se',39),
 (148476,'second future (tense)','second future tense','se',25),
-(148477,'second gencration neutron','second gencration neutron','se',33),
 (148478,'second generation computer','second generation computer','se',11),
 (148479,'Second generation computer','second generation computer','se',22),
 (148480,'second hand copy','second hand copy','se',24),
@@ -149590,7 +149329,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (149279,'self-embedding grammar','self embedding grammar','se',25),
 (149280,'self-employed','self employed','se',21),
 (149281,'self-employment','self employment','se',21),
-(149282,'self-enbancement','self enbancement','se',21),
 (149283,'self-energy','self energy','se',33),
 (149284,'self-esteem','self esteem','se',21),
 (149285,'self-evaluation','self evaluation','se',21),
@@ -149664,7 +149402,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (149353,'self orthogonal','self orthogonal','se',28),
 (149354,'self-pampering tendencies','self pampering tendencies','se',21),
 (149355,'self-perpetuation','self perpetuation','se',39),
-(149356,'self-poteney','self poteney','se',21),
 (149357,'self preserving solution','self preserving solution','se',18),
 (149358,'self preserving solution','self preserving solution','se',33),
 (149359,'self-pressure broadening','self pressure broadening','se',33),
@@ -152203,7 +151940,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (151876,'sicula','sicula','si',43),
 (151877,'Sida','sida','si',37),
 (151878,'sida vess','sida vess','si',37),
-(151879,'sidcreal table','sidcreal table','si',40),
 (151880,'sidcrophilous','sidcrophilous','si',37),
 (151881,'sidcroscope','sidcroscope','si',37),
 (151882,'side','side','si',7),
@@ -152251,7 +151987,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (151924,'side looking airborne radar','side looking airborne radar','si',40),
 (151925,'side looking radar','side looking radar','si',40),
 (151926,'side-section','side section','si',19),
-(151927,'side-seraper','side seraper','si',3),
 (151928,'side sewing','side sewing','si',23),
 (151929,'side-shots','side shots','si',18),
 (151930,'side-slope ratio','side slope ratio','si',33),
@@ -152273,7 +152008,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (151946,'sidearm cloth','sidearm cloth','si',41),
 (151947,'sideband frequency','sideband frequency','si',8),
 (151948,'sideband frequency','sideband frequency','si',33),
-(151949,'sidercal coordinate system','sidercal coordinate system','si',28),
 (151950,'sidereal diurnal variation','sidereal diurnal variation','si',28);
 INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (151951,'sidereal hour','sidereal hour','si',33),
@@ -152873,7 +152607,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (152542,'simple buffering','simple buffering','si',11),
 (152543,'Simple buffering','simple buffering','si',22),
 (152544,'simple cascade','simple cascade','si',33),
-(152545,'simple clongation','simple clongation','si',33),
 (152546,'simple closed','simple closed','si',28),
 (152547,'simple closed curve','simple closed curve','si',28),
 (152548,'simple compression wave','simple compression wave','si',28),
@@ -153153,7 +152886,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (152821,'single bond','single bond','si',33),
 (152822,'single buffering','single buffering','si',11),
 (152823,'Single buffering','single buffering','si',22),
-(152824,'single cell isotation','single cell isotation','si',7),
 (152825,'single celled algae','single celled algae','si',7),
 (152826,'single channel monopulse','single channel monopulse','si',40),
 (152827,'single circuit','single circuit','si',11),
@@ -153535,7 +153267,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (153200,'sirons Li ings','sirons li ings','si',21),
 (153201,'sirophee','sirophee','si',21),
 (153202,'siruck','siruck','si',12),
-(153203,'siructural analysis','siructural analysis','si',12),
 (153204,'siruok joint','siruok joint','si',5),
 (153205,'sirup','sirup','si',20),
 (153206,'sirup-pan system','sirup pan system','si',17),
@@ -153650,7 +153381,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (153314,'skatoxyl','skatoxyl','sk',8),
 (153315,'skauk','skauk','sk',17),
 (153316,'skavler','skavler','sk',17),
-(153317,'skcletal axes','skcletal axes','sk',18),
 (153318,'sked','sked','sk',23),
 (153319,'skedophyre','skedophyre','sk',18),
 (153320,'skedophyric','skedophyric','sk',18),
@@ -153952,7 +153682,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (153614,'Slakedlime','slakedlime','sl',8),
 (153615,'slaker','slaker','sl',8),
 (153616,'slaking','slaking','sl',8),
-(153617,'slandard weight','slandard weight','sl',24),
 (153618,'slander','slander','sl',3),
 (153619,'slanetz','slanetz','sl',20),
 (153620,'slang','slang','sl',25),
@@ -155251,7 +154980,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (154906,'sodium vapour lamp','sodium vapour lamp','so',33),
 (154907,'sodolin','sodolin','so',20),
 (154908,'sodp nut','sodp nut','so',20),
-(154909,'Soeietal phenomena','soeietal phenomena','so',21),
 (154910,'SOF','sof','so',24),
 (154911,'soffioni','soffioni','so',18),
 (154912,'soffit','soffit','so',21),
@@ -155406,7 +155134,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (155060,'sohal','sohal','so',17),
 (155061,'soho latent compound','soho latent compound','so',25),
 (155062,'SOI','soi','so',21),
-(155063,'soidering paste','soidering paste','so',21),
 (155064,'soil','soil','so',17),
 (155065,'soil','soil','so',20),
 (155066,'soil acidity','soil acidity','so',8),
@@ -155543,7 +155270,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (155196,'solar atmospheric tide','solar atmospheric tide','so',33),
 (155197,'solar attachment','solar attachment','so',33),
 (155198,'solar cell mounting board','solar cell mounting board','so',40),
-(155199,'solar chrcnology','solar chrcnology','so',4),
 (155200,'solar chromosphere','solar chromosphere','so',28),
 (155201,'solar chromosphere','solar chromosphere','so',33),
 (155202,'solar constant','solar constant','so',3),
@@ -157784,7 +157510,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (157436,'spin rocket','spin rocket','sp',40),
 (157437,'spin scan cloud camera','spin scan cloud camera','sp',40),
 (157438,'spin scanning','spin scanning','sp',40),
-(157439,'spin sensilive','spin sensilive','sp',33),
 (157440,'spin space','spin space','sp',28),
 (157441,'spin-spin coupling','spin spin coupling','sp',8),
 (157442,'spin-spin coupling','spin spin coupling','sp',33),
@@ -158586,7 +158311,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (158235,'squamodisk','squamodisk','sq',43),
 (158236,'squamosal','squamosal','sq',43),
 (158237,'squamose','squamose','sq',7),
-(158238,'squamous cpithclium','squamous cpithclium','sq',43),
 (158239,'squamule','squamule','sq',7),
 (158240,'squamulose','squamulose','sq',7),
 (158241,'square anliprism','square anliprism','sq',17),
@@ -159011,8 +158735,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (158658,'stalagmitic marble','stalagmitic marble','st',17),
 (158659,'stalagmitic marble','stalagmitic marble','st',18),
 (158660,'stalagmometer','stalagmometer','st',8),
-(158661,'stalement of dividend in bankruptcy','stalement of dividend in bankruptcy','st',21),
-(158662,'stalistical cost function','stalistical cost function','st',28),
 (158663,'stalk cell','stalk cell','st',7),
 (158664,'Stalk Maker','stalk maker','st',2),
 (158665,'stalked barnacle body','stalked barnacle body','st',43),
@@ -159858,7 +159580,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (159501,'statistical distribution','statistical distribution','st',28),
 (159502,'statistical economic information','statistical economic information','st',28),
 (159503,'statistical economics','statistical economics','st',28),
-(159504,'statistical enginccring','statistical enginccring','st',33),
 (159505,'statistical enquiry','statistical enquiry','st',28),
 (159506,'statistical equilibrium','statistical equilibrium','st',33),
 (159507,'statistical error','statistical error','st',28),
@@ -160415,7 +160136,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (160056,'stercorite','stercorite','st',18),
 (160057,'stercoscope','stercoscope','st',17),
 (160058,'stercoscope','stercoscope','st',33),
-(160059,'stercotype metal','stercotype metal','st',37),
 (160060,'Sterculiaceae','sterculiaceae','st',7),
 (160061,'stereid','stereid','st',7),
 (160062,'stereid bundle','stereid bundle','st',7),
@@ -160831,7 +160551,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (160473,'stochastic matrix','stochastic matrix','st',28),
 (160474,'stochastic method','stochastic method','st',28),
 (160475,'stochastic model','stochastic model','st',28),
-(160476,'stochastic paramcter','stochastic paramcter','st',28),
 (160477,'stochastic process','stochastic process','st',11),
 (160478,'stochastic process','stochastic process','st',28),
 (160479,'stochastic programming','stochastic programming','st',28),
@@ -161119,7 +160838,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (160759,'storage','storage','st',40),
 (160760,'storage allocation','storage allocation','st',11),
 (160761,'Storage allocation','storage allocation','st',22),
-(160762,'Storage and Inspection Direetorate','storage and inspection direetorate','st',2),
 (160763,'storage area','storage area','st',11),
 (160764,'storage battery','storage battery','st',8),
 (160765,'storage battery','storage battery','st',33),
@@ -162491,7 +162209,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (162123,'sub boric acid','sub boric acid','su',8),
 (162124,'sub-branch','sub branch','su',24),
 (162125,'sub-branch','sub branch','su',25),
-(162126,'sub-branchiai','sub branchiai','su',43),
 (162127,'sub carrier bursts','sub carrier bursts','su',33),
 (162128,'sub carrier discriminator','sub carrier discriminator','su',33),
 (162129,'sub carrier signal','sub carrier signal','su',18),
@@ -162587,7 +162304,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (162218,'sub-regional culture','sub regional culture','su',19),
 (162219,'sub register','sub register','su',33),
 (162220,'sub resolution','sub resolution','su',40),
-(162221,'sub rnicroscopic crystal','sub rnicroscopic crystal','su',33),
 (162222,'sub rule','sub rule','su',2),
 (162223,'sub Rydberg transition','sub rydberg transition','su',33),
 (162224,'sub-sale','sub sale','su',21),
@@ -162677,7 +162393,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (162307,'subbase element','subbase element','su',28),
 (162308,'subbing','subbing','su',23),
 (162309,'subboundary','subboundary','su',33),
-(162310,'subcapillary inlerstice','subcapillary inlerstice','su',18),
 (162311,'subcapillary space','subcapillary space','su',18),
 (162312,'subcapital','subcapital','su',17),
 (162313,'subcardinal vein','subcardinal vein','su',43),
@@ -164989,7 +164704,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (164606,'swatch','swatch','sw',20),
 (164607,'swath','swath','sw',40),
 (164608,'swath width','swath width','sw',40),
-(164609,'swealing a','swealing a','sw',37),
 (164610,'sweat box cooled','sweat box cooled','sw',8),
 (164611,'sweat cooling','sweat cooling','sw',33),
 (164612,'sweat cooling cooling','sweat cooling cooling','sw',40),
@@ -165392,7 +165106,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (165007,'symbols in art','symbols in art','sy',25),
 (165008,'Symbranchii','symbranchii','sy',43),
 (165009,'symmedian line','symmedian line','sy',28),
-(165010,'SymmeLric expression','symmelric expression','sy',37),
 (165011,'symmetallism','symmetallism','sy',9),
 (165012,'symmetallism','symmetallism','sy',12),
 (165013,'symmetranthus','symmetranthus','sy',7),
@@ -166250,14 +165963,12 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (165861,'systematic random sampling systematics','systematic random sampling systematics','sy',28),
 (165862,'systematic reflection','systematic reflection','sy',34),
 (165863,'systematic rich digit','systematic rich digit','sy',24),
-(165864,'systematic sampiing','systematic sampiing','sy',21),
 (165865,'systematic sample','systematic sample','sy',12),
 (165866,'systematic schedule','systematic schedule','sy',24),
 (165867,'systematic sign','systematic sign','sy',25),
 (165868,'systematic sociology','systematic sociology','sy',21),
 (165869,'systematically','systematically','sy',8),
 (165870,'systematicity','systematicity','sy',25),
-(165871,'systematie','systematie','sy',28),
 (165872,'systematisation Ca','systematisation ca','sy',37),
 (165873,'systematist','systematist','sy',7),
 (165874,'systematist','systematist','sy',43),
@@ -171800,7 +171511,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (171403,'toponym','toponym','to',43),
 (171404,'toponymics','toponymics','to',17),
 (171405,'toponymy','toponymy','to',17),
-(171406,'topotogy','topotogy','to',37),
 (171407,'topotype','topotype','to',7),
 (171408,'topotype','topotype','to',43),
 (171409,'topped crude petroleum','topped crude petroleum','to',8),
@@ -173641,7 +173351,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (173237,'trend','trend','tr',19),
 (173238,'trend','trend','tr',28),
 (173239,'Trend analysis','trend analysis','tr',22),
-(173240,'trend climination','trend climination','tr',28),
 (173241,'trend estimate','trend estimate','tr',28),
 (173242,'trend graph','trend graph','tr',17),
 (173243,'trend graph','trend graph','tr',28),
@@ -174824,7 +174533,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (174418,'trust territory','trust territory','tr',17),
 (174419,'trust territory','trust territory','tr',19),
 (174420,'trust territory','trust territory','tr',34),
-(174421,'trustecship territory','trustecship territory','tr',17),
 (174422,'trustee','trustee','tr',2),
 (174423,'trustee','trustee','tr',17),
 (174424,'trustee family','trustee family','tr',39),
@@ -179487,7 +179195,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (179064,'veering','veering','ve',33),
 (179065,'veering wind','veering wind','ve',17),
 (179066,'Vegard’s law','vegard s law','ve',28),
-(179067,'vegeiable alkali','vegeiable alkali','ve',8),
 (179068,'vegetable','vegetable','ve',7),
 (179069,'vegetable','vegetable','ve',20),
 (179070,'vegetable acid','vegetable acid','ve',8),
@@ -182345,7 +182052,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (181904,'warehouser wafehouseman)','warehouser wafehouseman','wa',21),
 (181905,'warehousing charges','warehousing charges','wa',21),
 (181906,'warehousing loan','warehousing loan','wa',21),
-(181907,'warehousing port establisbment','warehousing port establisbment','wa',34),
 (181908,'warfare','warfare','wa',21),
 (181909,'warfare war flag','warfare war flag','wa',19),
 (181910,'warfarin','warfarin','wa',43),
@@ -183934,7 +183640,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (183484,'whole-time labour','whole time labour','wh',21),
 (183485,'whole word reading','whole word reading','wh',25),
 (183486,'wholeness','wholeness','wh',25),
-(183487,'wholesaie','wholesaie','wh',9),
 (183488,'wholesale book trade','wholesale book trade','wh',24),
 (183489,'wholesale distributing agent','wholesale distributing agent','wh',21),
 (183490,'wholesale distribution area','wholesale distribution area','wh',17),
@@ -186245,7 +185950,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (185789,'zone axis','zone axis','zo',18),
 (185790,'zone bit','zone bit','zo',11),
 (185791,'zone bit','zone bit','zo',17),
-(185792,'Zone contaet metamorphism','zone contaet metamorphism','zo',37),
 (185793,'zone-fossils','zone fossils','zo',17),
 (185794,'zone freight rate','zone freight rate','zo',12),
 (185795,'zone freight rate of agreement','zone freight rate of agreement','zo',12),
@@ -186784,8 +186488,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (186327,'compartmentalization','compartmentalization','co',36),
 (186328,'compartmentalization','compartmentalization','co',43),
 (186329,'complexometrically','complexometrically','co',8),
-(186330,'compound-connccted transistor','compound connccted transistor','co',33),
-(186331,'compressibility-prcssure hypothesis','compressibility prcssure hypothesis','co',18),
 (186332,'compression-subsidence','compression subsidence','co',18),
 (186333,'concentration-dependent rate law','concentration dependent rate law','co',8),
 (186334,'configuration-interaction','configuration interaction','co',33),
@@ -186960,7 +186662,6 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (186504,'magnetohydrostatic stability','magnetohydrostatic stability','ma',28),
 (186505,'magnetohydrostatics','magnetohydrostatics','ma',28),
 (186506,'manganhedenbergite','manganhedenbergite','ma',18),
-(186507,'master coincldence-counter','master coincldence counter','ma',33),
 (186508,'Maxwell-Boltzmann distribution law','maxwell boltzmann distribution law','ma',28),
 (186509,'Maxwell-Boltzmann distribution law','maxwell boltzmann distribution law','ma',33),
 (186510,'Maxwell-Boltzmann statistics','maxwell boltzmann statistics','ma',28),
@@ -187302,7 +187003,306 @@ INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
 (186926,'weighted crosssection method','weighted crosssection method','we',13),
 (186927,'wind-slab-avalanche windsor','wind slab avalanche windsor','wi',18),
 (186928,'wind-slab-avalanche windsor','wind slab avalanche windsor','wi',20),
-(186929,'within-aggregation-variance','within aggregation variance','wi',28);
+(186929,'within-aggregation-variance','within aggregation variance','wi',28),
+(186930,'accredited library school','accredited library school','ac',21),
+(186931,'acoustical stiffness unit','acoustical stiffness unit','ac',33),
+(186932,'acoustico-lateral line','acoustico lateral line','ac',33),
+(186933,'action probability','action probability','ac',8),
+(186934,'activated cathode','activated cathode','ac',8),
+(186935,'additive finish','additive finish','ad',8),
+(186936,'adjustable lens holder','adjustable lens holder','ad',33),
+(186937,'aerator','aerator','ae',8),
+(186938,'aerosol particles','aerosol particles','ae',18),
+(186939,'aerospace vehicle','aerospace vehicle','ae',40),
+(186940,'aggregate recoil','aggregate recoil','ag',8),
+(186941,'agrarian society','agrarian society','ag',17),
+(186942,'aimost complex','aimost complex','ai',28),
+(186943,'almost complex manifold','almost complex manifold','al',28),
+(186944,'alpha unstable','alpha unstable','al',33),
+(186945,'anchorage','anchorage','an',17),
+(186946,'aniline test','aniline test','an',8),
+(186947,'annual festoon','annual festoon','an',17),
+(186948,'antarctic convergence','antarctic convergence','an',37),
+(186949,'anti-condensation paint','anti condensation paint','an',8),
+(186950,'applied geometry','applied geometry','ap',28),
+(186951,'areal coordinates','areal coordinates','ar',28),
+(186952,'articulate language','articulate language','ar',25),
+(186953,'associated sets MIN','associated sets min','as',37),
+(186954,'associative relation','associative relation','as',28),
+(186955,'astronomiccal tide generating force','astronomiccal tide generating force','as',28),
+(186956,'atmospheric electricity','atmospheric electricity','at',40),
+(186957,'audio frequency amplificr','audio frequency amplificr','au',37),
+(186958,'auto-ionization','auto ionization','au',33),
+(186959,'automatic burette','automatic burette','au',8),
+(186960,'ballistic test iMic trajectory','ballistic test imic trajectory','ba',40),
+(186961,'band molding press','band molding press','ba',8),
+(186962,'base section','base section','ba',37),
+(186963,'bath electroplating','bath electroplating','ba',40),
+(186964,'beam projectile','beam projectile','be',33),
+(186965,'Berman density balance','berman density balance','be',33),
+(186966,'Besscl''s inequality MIh','besscl s inequality mih','be',37),
+(186967,'bias modulation','bias modulation','bi',33),
+(186968,'bidirectional microphone','bidirectional microphone','bi',33),
+(186969,'binding of edge','binding of edge','bi',17),
+(186970,'bio-aeration','bio aeration','bi',37),
+(186971,'biological efficiency','biological efficiency','bi',7),
+(186972,'bipolar nerve cell','bipolar nerve cell','bi',43),
+(186973,'bivariate array distribution','bivariate array distribution','bi',28),
+(186974,'bleeder','bleeder','bl',20),
+(186975,'blending character','blending character','bl',8),
+(186976,'blocking oscillator','blocking oscillator','bl',33),
+(186977,'boiling water starch','boiling water starch','bo',20),
+(186978,'bond electrons','bond electrons','bo',40),
+(186979,'boron deficiency disease','boron deficiency disease','bo',7),
+(186980,'brachial skeleton','brachial skeleton','br',18),
+(186981,'brew selector','brew selector','br',8),
+(186982,'bulbous arteriosus','bulbous arteriosus','bu',37),
+(186983,'butterfly','butterfly','bu',43),
+(186984,'caldwell crucible','caldwell crucible','ca',37),
+(186985,'cardinal stimuli','cardinal stimuli','ca',37),
+(186986,'carried score','carried score','ca',28),
+(186987,'casinghead gasoline natural gasoline)','casinghead gasoline natural gasoline','ca',37),
+(186988,'chipmunk crusher','chipmunk crusher','ch',37),
+(186989,'chlorinated naphthalene','chlorinated naphthalene','ch',8),
+(186990,'choro-schematic method','choro schematic method','ch',17),
+(186991,'ciliary circlet','ciliary circlet','ci',37),
+(186992,'circular magnetisation','circular magnetisation','ci',33),
+(186993,'circumapical circlet','circumapical circlet','ci',43),
+(186994,'classilicalory variables','classilicalory variables','cl',28),
+(186995,'climatic background','climatic background','cl',17),
+(186996,'co-gradient','co gradient','co',28),
+(186997,'co-periodic','co periodic','co',17),
+(186998,'coast terrace','coast terrace','co',18),
+(186999,'coastal retraction','coastal retraction','co',37),
+(187000,'cocnadt texture','cocnadt texture','co',18),
+(187001,'coellicient of selective absorption','coellicient of selective absorption','co',33),
+(187002,'coelomic parasite','coelomic parasite','co',43),
+(187003,'coelomic sac','coelomic sac','co',43),
+(187004,'Cohn’s traction','cohn s traction','co',8),
+(187005,'coil basketry','coil basketry','co',18),
+(187006,'coincidence coeflicicnt','coincidence coeflicicnt','co',33),
+(187007,'collation of','collation of','co',6),
+(187008,'collinear solution','collinear solution','co',28),
+(187009,'colonial empire','colonial empire','co',17),
+(187010,'columnar tornado At prominence','columnar tornado at prominence','co',37),
+(187011,'comb structure','comb structure','co',37),
+(187012,'common multiple propertly','common multiple propertly','co',28),
+(187013,'comparison spectroscope','comparison spectroscope','co',33),
+(187014,'complete measure','complete measure','co',28),
+(187015,'compound-connected transistor','compound connected transistor','co',33),
+(187016,'compounding of velocities','compounding of velocities','co',28),
+(187017,'compressibility-pressure hypothesis','compressibility pressure hypothesis','co',18),
+(187018,'concrete labour','concrete labour','co',12),
+(187019,'conducting ellipsoid','conducting ellipsoid','co',33),
+(187020,'conduction electron valence electron)','conduction electron valence electron','co',37),
+(187021,'connectivity','connectivity','co',28),
+(187022,'conquillag tillage','conquillag tillage','co',19),
+(187023,'consultative committee','consultative committee','co',21),
+(187024,'contact aureole','contact aureole','co',17),
+(187025,'contemporaneous vein','contemporaneous vein','co',18),
+(187026,'continental electricity grid','continental electricity grid','co',37),
+(187027,'contour accentuation','contour accentuation','co',33),
+(187028,'control electronics','control electronics','co',40),
+(187029,'control section','control section','co',33),
+(187030,'controlled valency','controlled valency','co',33),
+(187031,'cooperative assembly','cooperative assembly','co',37),
+(187032,'coordination isomerism','coordination isomerism','co',8),
+(187033,'coriolis component','coriolis component','co',40),
+(187034,'Cotckerolt Walton accelerator','cotckerolt walton accelerator','co',8),
+(187035,'counter-current exchange','counter current exchange','co',37),
+(187036,'counter identification','counter identification','co',36),
+(187037,'coupling exit','coupling exit','co',33),
+(187038,'court feeding','court feeding','co',17),
+(187039,'courtship display','courtship display','co',43),
+(187040,'credentials committee','credentials committee','cr',21),
+(187041,'creditor nation','creditor nation','cr',37),
+(187042,'cretaceous','cretaceous','cr',7),
+(187043,'criss-cross pattern','criss cross pattern','cr',17),
+(187044,'critical function Att','critical function att','cr',37),
+(187045,'critical-velocity','critical velocity','cr',8),
+(187046,'cross elasticity','cross elasticity','cr',28),
+(187047,'cruciform larva','cruciform larva','cr',43),
+(187048,'cryogenics','cryogenics','cr',40),
+(187049,'cryptic specics','cryptic specics','cr',7),
+(187050,'culancous respiration','culancous respiration','cu',37);
+INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
+(187051,'cuprous-cupri equilibrium','cuprous cupri equilibrium','cu',8),
+(187052,'curvilinear AIM, coordinates','curvilinear aim coordinates','cu',37),
+(187053,'cyclone collector','cyclone collector','cy',18),
+(187054,'degenerate','degenerate','de',40),
+(187055,'delta-matching','delta matching','de',33),
+(187056,'demonstrative phrase','demonstrative phrase','de',21),
+(187057,'desiccation fissure','desiccation fissure','de',18),
+(187058,'diamagnetic shielding','diamagnetic shielding','di',40),
+(187059,'direction of easy magnetisation','direction of easy magnetisation','di',33),
+(187060,'direction of M11, maxima','direction of m11 maxima','di',37),
+(187061,'directly decomposable','directly decomposable','di',8),
+(187062,'directly projective','directly projective','di',28),
+(187063,'discriminant function','discriminant function','di',28),
+(187064,'discriminating','discriminating','di',28),
+(187065,'dot product','dot product','do',28),
+(187066,'dot stipple','dot stipple','do',17),
+(187067,'earth''s nucleus','earth s nucleus','ea',37),
+(187068,'einstein’s law','einstein s law','ei',40),
+(187069,'electricity','electricity','el',40),
+(187070,'electro culture','electro culture','el',33),
+(187071,'electrochemical recording','electrochemical recording','el',8),
+(187072,'electrolytic solution pressure','electrolytic solution pressure','el',8),
+(187073,'electromaggetic potential','electromaggetic potential','el',37),
+(187074,'electronic polarizability','electronic polarizability','el',33),
+(187075,'elementary ith, structure','elementary ith structure','el',37),
+(187076,'elevator flutter','elevator flutter','el',40),
+(187077,'elongated depression','elongated depression','el',17),
+(187078,'enclosure','enclosure','en',37),
+(187079,'engineering of','engineering of','en',21),
+(187080,'entropy','entropy','en',37),
+(187081,'environmental manipulation','environmental manipulation','en',38),
+(187082,'equidistant projection','equidistant projection','eq',17),
+(187083,'equivalent sand roughness','equivalent sand roughness','eq',17),
+(187084,'erop-cutting experiment','erop cutting experiment','er',28),
+(187085,'erosive burning effect','erosive burning effect','er',40),
+(187086,'erroneous gain','erroneous gain','er',40),
+(187087,'Ertebolle culture','ertebolle culture','er',3),
+(187088,'explanatory memorandum','explanatory memorandum','ex',34),
+(187089,'extension fracture','extension fracture','ex',8),
+(187090,'extension loudspeaker','extension loudspeaker','ex',33),
+(187091,'extraneous motivation','extraneous motivation','ex',13),
+(187092,'eyelic algebra','eyelic algebra','ey',28),
+(187093,'F-invariant','f invariant','fi',28),
+(187094,'fenestra cochlea','fenestra cochlea','fe',43),
+(187095,'ferro-concrete','ferro concrete','fe',8),
+(187096,'film laminated paper','film laminated paper','fi',8),
+(187097,'Finch wet strength attachment','finch wet strength attachment','fi',8),
+(187098,'fineness ratio','fineness ratio','fi',8),
+(187099,'Flory''s expression','flory s expression','fl',8),
+(187100,'flutter frequency','flutter frequency','fl',40),
+(187101,'flutter stability determinant','flutter stability determinant','fl',40),
+(187102,'fourier’s analysis M1/','fourier s analysis m1','fo',37),
+(187103,'fractional precipitation','fractional precipitation','fr',8),
+(187104,'gauge length','gauge length','ga',40),
+(187105,'gelling index','gelling index','ge',37),
+(187106,'genetic messenger','genetic messenger','ge',7),
+(187107,'genital fold','genital fold','ge',43),
+(187108,'grid.connecting ting','grid connecting ting','gr',33),
+(187109,'growth hormone','growth hormone','gr',37),
+(187110,'habitat form','habitat form','ha',7),
+(187111,'harmonic envelope','harmonic envelope','ha',28),
+(187112,'hilbert Schmidt Afih theory','hilbert schmidt afih theory','hi',37),
+(187113,'HOn-competitive sorplica','hon competitive sorplica','ho',37),
+(187114,'honeycomb orientation','honeycomb orientation','ho',18),
+(187115,'increased demand','increased demand','in',28),
+(187116,'inelstic tht, (nonelastic) section','inelstic tht nonelastic section','in',37),
+(187117,'inherited immunity','inherited immunity','in',7),
+(187118,'inhomogeneous transformer','inhomogeneous transformer','in',40),
+(187119,'interspecific association','interspecific association','in',37),
+(187120,'inverse relation telemeter','inverse relation telemeter','in',33),
+(187121,'inverted blister','inverted blister','in',7),
+(187122,'ionosphere','ionosphere','io',22),
+(187123,'isomorphism','isomorphism','is',22),
+(187124,'isotropic NIth turbulence','isotropic nith turbulence','is',37),
+(187125,'jural pluralism I','jural pluralism i','ju',3),
+(187126,'kinematic compatibility condition','kinematic compatibility condition','ki',37),
+(187127,'Kuhn''s calculation','kuhn s calculation','ku',8),
+(187128,'likelihood funcaon','likelihood funcaon','li',28),
+(187129,'magnetising Ch,.Phy winding','magnetising ch phy winding','ma',37),
+(187130,'master coincidence-counter','master coincidence counter','ma',33),
+(187131,'mating instinct','mating instinct','ma',43),
+(187132,'meteoroid shield','meteoroid shield','me',40),
+(187133,'mineral chemistry classification','mineral chemistry classification','mi',8),
+(187134,'mongoloid stack','mongoloid stack','mo',17),
+(187135,'multipath cancellation','multipath cancellation','mu',33),
+(187136,'multivariate analysis','multivariate analysis','mu',28),
+(187137,'myristic alcohol','myristic alcohol','my',8),
+(187138,'nebulae','nebulae','ne',40),
+(187139,'non-catalytic coking','non catalytic coking','no',8),
+(187140,'non-central collision','non central collision','no',33),
+(187141,'non-contiguous urbanised','non contiguous urbanised','no',17),
+(187142,'non-coupled oscillator','non coupled oscillator','no',8),
+(187143,'non-individual','non individual','no',28),
+(187144,'non-inductive resistance','non inductive resistance','no',33),
+(187145,'non-isotropic turbulence','non isotropic turbulence','no',28),
+(187146,'non-rotating, coordmaty system','non rotating coordmaty system','no',28),
+(187147,'non-uniform sensitiveness','non uniform sensitiveness','no',33),
+(187148,'nonlinear vibration','nonlinear vibration','no',40),
+(187149,'noo-integral Shy','noo integral shy','no',28),
+(187150,'normal molecule','normal molecule','no',8),
+(187151,'oil-dehydrating plant','oil dehydrating plant','oi',8),
+(187152,'Onsager’s principle of reciprocity','onsager s principle of reciprocity','on',8),
+(187153,'optimum strategy','optimum strategy','op',28),
+(187154,'order of differential equation','order of differential equation','or',28),
+(187155,'order statistic','order statistic','or',28),
+(187156,'oriental carpet','oriental carpet','or',20),
+(187157,'Orsat’s apparatus','orsat s apparatus','or',8),
+(187158,'oscillation volume Afth','oscillation volume afth','os',37),
+(187159,'Osmotic regulation','osmotic regulation','os',7),
+(187160,'partial-pagemap paralysis p75','partial pagemap paralysis p75','pa',17),
+(187161,'path parallel distribution','path parallel distribution','pa',28),
+(187162,'patterson-Harker method','patterson harker method','pa',8),
+(187163,'perfect cleavage','perfect cleavage','pe',33),
+(187164,'peripheral power','peripheral power','pe',33),
+(187165,'phonograph amplifier','phonograph amplifier','ph',33),
+(187166,'photo induced reaction','photo induced reaction','ph',33),
+(187167,'photo visco elasticity','photo visco elasticity','ph',40),
+(187168,'phylogenetic','phylogenetic','ph',7),
+(187169,'piedmont bulb glacier','piedmont bulb glacier','pi',37),
+(187170,'plate supply voltage','plate supply voltage','pl',33),
+(187171,'plateau eruption','plateau eruption','pl',17),
+(187172,'political privilege','political privilege','po',21),
+(187173,'population sampling','population sampling','po',28),
+(187174,'pre-erythrocytic phase','pre erythrocytic phase','pr',43),
+(187175,'protective','protective','pr',21),
+(187176,'prototype metre','prototype metre','pr',37),
+(187177,'proximity detector','proximity detector','pr',33),
+(187178,'radiophoto luminescence','radiophoto luminescence','ra',33),
+(187179,'range of temperature','range of temperature','ra',17),
+(187180,'ranging equation','ranging equation','ra',8),
+(187181,'rotation decreasing effect','rotation decreasing effect','ro',40),
+(187182,'russell’s viper','russell s viper','ru',43),
+(187183,'sampling routine','sampling routine','sa',28),
+(187184,'scale parameter','scale parameter','sc',17),
+(187185,'sceret society','sceret society','sc',17),
+(187186,'sciatic vein','sciatic vein','sc',43),
+(187187,'second generation neutron','second generation neutron','se',33),
+(187188,'self-enhancement','self enhancement','se',21),
+(187189,'self-potency','self potency','se',21),
+(187190,'side-scraper','side scraper','si',3),
+(187191,'sidereal coordinate system','sidereal coordinate system','si',28),
+(187192,'sidereal table','sidereal table','si',40),
+(187193,'simple elongation','simple elongation','si',33),
+(187194,'single cell isolation','single cell isolation','si',7),
+(187195,'skeletal axes','skeletal axes','sk',18),
+(187196,'societal phenomena','societal phenomena','so',21),
+(187197,'solar chronology','solar chronology','so',4),
+(187198,'soldering paste','soldering paste','so',21),
+(187199,'solenoid satellite','solenoid satellite','so',40),
+(187200,'spin sensitive','spin sensitive','sp',33);
+INSERT INTO terms (id,en,en_norm,prefix2,domain_id) VALUES
+(187201,'squamous epithelium','squamous epithelium','sq',43),
+(187202,'standard weight','standard weight','st',24),
+(187203,'statement of dividend in bankruptcy','statement of dividend in bankruptcy','st',21),
+(187204,'statistical cost function','statistical cost function','st',28),
+(187205,'statistical engineering','statistical engineering','st',33),
+(187206,'stereotype metal','stereotype metal','st',37),
+(187207,'stochastic parameter','stochastic parameter','st',28),
+(187208,'Storage and Inspection directorate','storage and inspection directorate','st',2),
+(187209,'structural analysis','structural analysis','st',12),
+(187210,'sub-branchial','sub branchial','su',43),
+(187211,'sub microscopic crystal','sub microscopic crystal','su',33),
+(187212,'subcapillary interstice','subcapillary interstice','su',18),
+(187213,'sweating a','sweating a','sw',37),
+(187214,'symmetric expression','symmetric expression','sy',37),
+(187215,'systematic','systematic','sy',28),
+(187216,'systematic sampling','systematic sampling','sy',21),
+(187217,'texture','texture','te',8),
+(187218,'topology','topology','to',37),
+(187219,'transducer','transducer','tr',37),
+(187220,'transformed score','transformed score','tr',13),
+(187221,'trend elimination','trend elimination','tr',28),
+(187222,'trusteeship territory','trusteeship territory','tr',17),
+(187223,'vegetable alkali','vegetable alkali','ve',8),
+(187224,'warehousing port establishment','warehousing port establishment','wa',34),
+(187225,'wholesale','wholesale','wh',9),
+(187226,'Zone contact metamorphism','zone contact metamorphism','zo',37);
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (1,'hi','''मुरव्वा',7,'390',431,'मर'),
 (4,'hi','ए-वर्ग प्रबर्धक',7,NULL,40,'एव'),
@@ -189143,7 +189143,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (1740,'hi','अशीर्षता*',7,'15',54,'अश'),
 (1741,'hi','एसर',7,'15',54,'एस'),
 (1742,'hi','ऐसरेसी',7,'15',54,'ऐस'),
-(1743,'hi','प्रत्यायित पुस्तकालय',9,'13',87,'प्र'),
 (1744,'hi','ऐसेरेन्टोमिडी',7,'15',54,'ऐस'),
 (1745,'hi','सूच्याकार',7,'15',54,'सच'),
 (1746,'hi','सूच्याकार',7,'15',54,'सच'),
@@ -189468,7 +189467,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (2036,'hi','अभिरवीकृति नीति',2,NULL,30,'अभ'),
 (2037,'hi','एसीएल',2,NULL,30,'एस'),
 (2037,'hi','अभिगम नियंत्रण सूची',2,NULL,30,'अभ'),
-(2038,'hi','योगज परिष्कृति',7,'29',68,'यग'),
 (2039,'hi','वातकीर्ण',7,'36',75,'वत'),
 (2040,'hi','विषमदैशिक पिंड',7,'36',75,'वष'),
 (2041,'hi','विषमदैशिकता',7,'36',75,'वष'),
@@ -189655,9 +189653,7 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (2207,'hi','ध्वानिक प्रतिरोध',7,'20',59,'ध्व'),
 (2208,'hi','ध्वनिक ध्वनि परिकोष्ठक',2,NULL,30,'ध्व'),
 (2209,'hi','ध्वानिक दुर्नम्यता',6,'2',13,'ध्व'),
-(2210,'hi','ध्वानिक दुर्नम्पता ध्वनि-मात्रक',7,'20',59,'ध्व'),
 (2211,'hi','ध्वनिविज्ञानी',3,NULL,21,'ध्व'),
-(2212,'hi','ध्वानिक पार्श्व रेखा',7,'21',60,'ध्व'),
 (2213,'hi','ध्वानिक पार्श्व तंत्र',7,'21',60,'ध्व'),
 (2213,'hi','ध्वानिक पार्श्व तंत्रिका तंत्र',7,'21',60,'ध्व'),
 (2214,'hi','ध्वनिविज्ञान',3,NULL,21,'ध्व'),
@@ -189726,7 +189722,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (2259,'hi','स्कोपिंआई) ऐक्रैल्डिहाइड अग्रपार्श्वकलिक ऐक्रैनिया',7,'22',61,'स्क'),
 (2260,'hi','ऐक्यूओरिया',7,'37',76,'ऐक'),
 (2261,'hi','संवातन',7,'37',76,'सव'),
-(2262,'hi','वातित्र',7,'37',76,'वत'),
 (2263,'hi','अविच्छद',7,'22',61,'अव'),
 (2264,'hi','एकड़',7,'22',61,'एक'),
 (2265,'hi','एकड़ फुट',7,'22',61,'एक'),
@@ -189862,10 +189857,8 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (2382,'hi','वायुस्पंद',7,'40',79,'वय'),
 (2383,'hi','अगतुंडी',7,'23',62,'अग'),
 (2384,'hi','ऐकरोसैलेनिया स्पाइनोज़ा',7,'23',62,'ऐक'),
-(2385,'hi','ऐरोसॉल कण',7,'40',79,'ऐर'),
 (2386,'hi','अग्रर्पिडक',7,'23',62,'अग'),
 (2386,'hi','ऐक्रोसोम',7,'23',62,'ऐक'),
-(2387,'hi','वांतरिक्ष यान',6,'4',15,'वत'),
 (2388,'hi','ऐझ्लोस्पर्मेसी',7,'23',62,'ऐझ'),
 (2389,'hi','प्राकुर',7,'23',62,'प्र'),
 (2390,'hi','अग्रबीजाणु',7,'23',62,'अग'),
@@ -190047,7 +190040,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (2540,'hi','क्रियाविभव',9,'18',92,'क्र'),
 (2541,'hi','क्रिया विभव',7,'25',64,'क्र'),
 (2542,'hi','क्रिया नियम',7,'25',64,'क्र'),
-(2543,'hi','क्रिया प्रायिकता',7,'25',64,'क्र'),
 (2544,'hi','क्रियात्मक कार्यक्रम',9,'18',92,'क्र'),
 (2545,'hi','क्रियानिष्ठ अनुसंधान',9,'18',92,'क्र'),
 (2546,'hi','सववसामान्य निवास सामान्य प्रतिरोध. संयक्त प्रतिरोध',9,'258',334,'सव'),
@@ -190067,7 +190059,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (2557,'hi','क्रियार्थक शब्द',3,NULL,21,'क्र'),
 (2558,'hi','ऐक्टिफीनॉल',7,'25',64,'ऐक'),
 (2559,'hi','त्रिज्या सममिति',7,'24',63,'त्र'),
-(2560,'hi','सक्रियित कैथोड',7,'25',64,'सक'),
 (2561,'hi','सक्रिय करना*',7,'25',64,'सक'),
 (2562,'hi','सक्रिगित अधिशोषण',7,'25',64,'सक'),
 (2563,'hi','सक्रियित ऐलुमिना',7,'25',64,'सक'),
@@ -191101,7 +191092,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (3461,'hi','समायोजन',2,'14',38,'सम'),
 (3462,'hi','समायोज्य पाठ्यांश विधा',1,NULL,15,'सम'),
 (3463,'hi','समायोज्य पाठ्यांश विधा',2,'14',38,'सम'),
-(3464,'hi','समायोज्य लेन्स धारक',7,'33',72,'सम'),
 (3465,'hi','समायोज्य',7,'33',72,'सम'),
 (3466,'hi','समायोज्य',7,'33',72,'सम'),
 (3467,'hi','समायोज्य क्षेत्र नोजल',6,'3',14,'सम'),
@@ -192507,7 +192497,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (4581,'hi','विवर्धक',9,'39',113,'वव'),
 (4582,'hi','उत्तेजित हमला',9,'39',113,'उत'),
 (4583,'hi','अपवृद्धि',9,'39',113,'अप'),
-(4584,'hi','पुंज प्रतिक्षेप',7,'44',83,'पज'),
 (4585,'hi','सामुदायिक सूचकांक',7,'44',83,'सम'),
 (4586,'hi','संघाती',9,'39',113,'सघ'),
 (4587,'hi','समुच्चय',2,'15',39,'सम'),
@@ -192668,8 +192657,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (4710,'hi','कृषिभूमि सुधार',9,'41',115,'कष'),
 (4711,'hi','कृषिक क्रांति',9,'41',115,'कष'),
 (4712,'hi','कृषिक समाजवाद',9,'41',115,'कष'),
-(4713,'hi','त्रिक समाज',7,'44',83,'त्र'),
-(4713,'hi','खेतिहर समाज',7,'44',83,'खत'),
 (4714,'hi','भूमिसुधारवादी',9,'41',115,'भम'),
 (4715,'hi','गुरूत्वहीन',7,'44',83,'गर'),
 (4716,'hi','गुरुत्वहीन',6,'4',15,'गर'),
@@ -192888,7 +192875,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (4887,'hi','संघान प्रतीक',1,NULL,16,'सघ'),
 (4888,'hi','संधान प्रतीक',2,'16',40,'सध'),
 (4889,'hi','लक्ष्य-परीक्षण',9,'43',119,'लक'),
-(4890,'hi','सम्भिश्रप्राय प्रतिचित्रण',7,'61',100,'सम'),
 (4891,'hi','उन्नतांश वृत्त',7,'61',100,'उन'),
 (4892,'hi','सूत्रकणिका',8,NULL,171,'सत'),
 (4892,'hi','माइटोकॉन्डिया',8,NULL,171,'मइ'),
@@ -194344,7 +194330,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (6110,'hi','ऐल्मेराआइट',7,'61',100,'ऐल'),
 (6111,'hi','वृत्तीयप्राय कक्षा',7,'61',100,'वत'),
 (6112,'hi','संम्धिश्रप्राय संरचना',7,'61',100,'सम'),
-(6113,'hi','सम्मिश्रप्राय प्रसमष्टि',7,'61',100,'सम'),
 (6114,'hi','आवर्तप्राय फलन',7,'61',100,'आव'),
 (6115,'hi','सामि-केलरप्राय समष्टि',7,'61',100,'सम'),
 (6116,'hi','एकसमानप्राय अभिसरण',7,'61',100,'एक'),
@@ -194416,7 +194401,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (6171,'hi','अल्फा परीक्षण',2,'18',42,'अल'),
 (6172,'hi','ऐल्फा टोकोफेरॉल',7,'63',102,'ऐल'),
 (6173,'hi','ऐल्फा टोकोफेरॉल',7,'63',102,'ऐल'),
-(6174,'hi','ऐल्फा अस्थायी',7,'63',102,'ऐल'),
 (6175,'hi','सरगम',7,'62',101,'सर'),
 (6176,'hi','वर्णमाला',9,'50',126,'वर'),
 (6177,'hi','वर्णाक्षर',2,'18',42,'वर'),
@@ -196323,8 +196307,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (7819,'hi','उपाख्यानवाद',9,'61',137,'उप'),
 (7820,'hi','नर दतकथा अणुकथा',9,'61',137,'नर'),
 (7821,'hi','अग्राही कक्ष',9,'61',137,'अग'),
-(7822,'hi','स्थिरकस्थान',7,'80',119,'स्थ'),
-(7822,'hi','लंगरंगाह',7,'80',119,'लग'),
 (7823,'hi','विषमप्रत्यास्थ उत्तर प्रभाव',6,'7',18,'वष'),
 (7824,'hi','विषमप्रत्यास्थता',6,'7',18,'वष'),
 (7825,'hi','ऐनिमो-साइनेमोग्राफ',7,'83',122,'ऐन'),
@@ -196688,7 +196670,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (8157,'hi','ऐनिलिक अम्ल',7,'87',126,'ऐन'),
 (8158,'hi','ऐनिलाइड ब्लू',7,'87',126,'ऐन'),
 (8158,'hi','ऐनिलाइड नील',7,'87',126,'ऐन'),
-(8159,'hi','ऐनिलीन परीक्षण',7,'87',126,'ऐन'),
 (8160,'hi','ऐनिलीन',7,'87',126,'ऐन'),
 (8161,'hi','ऐनिलीन',6,'7',18,'ऐन'),
 (8162,'hi','ऐनिलीन ब्लु',7,'87',126,'ऐन'),
@@ -196996,7 +196977,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (8429,'hi','वार्षिक समीकार',7,'90',129,'वर'),
 (8430,'hi','वाषिक स्थापना',9,'64',140,'वष'),
 (8431,'hi','वार्षिक मेला',7,'90',129,'वर'),
-(8432,'hi','वार्षिक तोरण',7,'90',129,'वर'),
 (8433,'hi','वार्षिक ऊष्मा तरंग',7,'90',129,'वर'),
 (8434,'hi','वाषिक वृद्धि कारक',9,'65',141,'वष'),
 (8435,'hi','वाषिक वेतन-वृद्धि',9,'65',141,'वष'),
@@ -197381,7 +197361,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (8764,'hi','दक्षिणधुवीय प्रदेश',7,'93',132,'दक'),
 (8765,'hi','दक्षिण धुवीय क्षेत्र',7,'93',132,'दक'),
 (8766,'hi','ऐन्टार्कटिका दक्षिण-धुव-वृत्त',7,'93',132,'ऐन'),
-(8767,'hi','दक्षिणधुवीय अभिसरण',7,'93',132,'दक'),
 (8768,'hi','संधि-शोधहर',7,'93',132,'सध'),
 (8769,'hi','ऐन्टेजोलीन',7,'93',132,'ऐन'),
 (8770,'hi','ऐन्टीलोप',7,'94',133,'ऐन'),
@@ -197810,7 +197789,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (9129,'hi','कमंकांड-विरोध',9,'68',144,'कम'),
 (9130,'hi','प्रतिसंपात',6,'8',19,'प्र'),
 (9131,'hi','उपनिवेशवाद विरोधी',5,'2',24,'उप'),
-(9132,'hi','प्रतिसंघनन पेन्ट',7,'99',138,'प्र'),
 (9133,'hi','प्रतिसंरुपण',7,'99',138,'प्र'),
 (9134,'hi','प्रति संक्षारण',7,'99',138,'प्र'),
 (9135,'hi','भ्रष्टाचा र-निरोध-अधिकारी',12,NULL,9,'भ्र'),
@@ -199033,7 +199011,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (10178,'hi','अनुप्रयोगी भाषा',2,'27',51,'अन'),
 (10179,'hi','अनुप्रयोगी क्रम',2,'27',51,'अन'),
 (10180,'hi','अनुप्रयोजित्र',7,'111',150,'अन'),
-(10181,'hi','अनुप्रयुक्त ज्यामिति*',7,'111',150,'अन'),
 (10182,'hi','अनुप्रयुक्त',7,'111',150,'अन'),
 (10183,'hi','अनुप्रयुक्त',7,'111',150,'अन'),
 (10184,'hi','अनुप्रयुक्त रसायन',7,'111',150,'अन'),
@@ -199939,7 +199916,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (10951,'hi','क्षेत्रीय त्वाण',7,'119',158,'क्ष'),
 (10952,'hi','श-संबंधी कार्यकलाप',7,'119',158,'शस'),
 (10953,'hi','क्षेत्रीय परिवर्तन',7,'119',158,'क्ष'),
-(10954,'hi','क्षेत्रीय निर्देशांक',7,'119',158,'क्ष'),
 (10955,'hi','क्षेत्रीय विधेदन',7,'119',158,'क्ष'),
 (10956,'hi','क्षेत्रीय विधेदन',7,'119',158,'क्ष'),
 (10957,'hi','क्षेत्रीय उदगार',7,'119',158,'क्ष'),
@@ -200694,7 +200670,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (11595,'hi','मुखर गुट',9,'88',164,'मख'),
 (11596,'hi','सवाक औद्योगिक अशांति',9,'88',164,'सव'),
 (11596,'hi','हा अशांति',9,'88',164,'हअ'),
-(11597,'hi','उच्चारित भाषा',9,'88',164,'उच'),
 (11598,'hi','मुखर पाठक',9,'88',164,'मख'),
 (11599,'hi','सर्वाग वाक्य',3,'8',27,'सर'),
 (11599,'hi','वाक्य',4,'6',41,'वक'),
@@ -201476,7 +201451,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (12253,'hi','मृत पूर्वज',9,'94',170,'मत'),
 (12254,'hi','ग्रभिनव',9,'94',170,'ग्र'),
 (12255,'hi','ऐसमान पद्धति',7,'132',171,'ऐस'),
-(12256,'hi','सहचारी समुच्चय',7,'132',171,'सह'),
 (12257,'hi','सहकारी',9,'94',170,'सह'),
 (12257,'hi','सहयोगी (adj.) सह सम्मिलित करना',9,'94',170,'सह'),
 (12258,'hi','संगुणित होना (सं.)',7,'132',171,'सग'),
@@ -201597,7 +201571,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (12357,'hi','सहक्तीडा',9,'96',172,'सह'),
 (12358,'hi','साहचर्य गुणधर्म',2,'35',59,'सह'),
 (12358,'hi','सहचरी गुणधर्म',2,'35',59,'सह'),
-(12359,'hi','साहचर्य-संबंध',7,'133',172,'सह'),
 (12360,'hi','सहचारी संबंध',3,'8',27,'सह'),
 (12361,'hi','साहचयं समाजवाद',9,'96',172,'सह'),
 (12362,'hi','साहचर्य भंडारण',1,NULL,19,'सह'),
@@ -201846,7 +201819,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (12576,'hi','खगोलीय एकक',7,'136',175,'खग'),
 (12577,'hi','खगोलीय मात्रक',6,'10',21,'खग'),
 (12578,'hi','खगोलीय शिरोबिन्दु',7,'136',175,'खग'),
-(12579,'hi','खगोलीय ज्वारभाटा जनक बल',7,'136',175,'खग'),
 (12580,'hi','खगोल विज्ञान',6,'10',21,'खग'),
 (12580,'hi','खगोलिकी',6,'10',21,'खग'),
 (12581,'hi','खगोलिकी',7,'136',175,'खग'),
@@ -202212,8 +202184,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (12885,'hi','वायुमंडलीय ब्रेक',6,'10',21,'वय'),
 (12886,'hi','वायुमंडल परिसंचरण',7,'139',178,'वय'),
 (12887,'hi','वायुमंडल परिसंचरण',7,'139',178,'वय'),
-(12888,'hi','आयु विद्युत',6,'10',21,'आय'),
-(12888,'hi','वायु मंडलीय विद्युत',6,'10',21,'वय'),
 (12889,'hi','गगनाभ वर्ण',9,'99',175,'गग'),
 (12890,'hi','वायुमंडलीय संरचक',6,'10',21,'वय'),
 (12891,'hi','वायुमंडलीय विलंब',6,'10',21,'वय'),
@@ -202787,7 +202757,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (13391,'hi','श्रव्य जांच',1,NULL,20,'श्र'),
 (13392,'hi','जाँच',2,'38',62,'जच'),
 (13393,'hi','श्रवण-संतुलन',7,'144',183,'श्र'),
-(13394,'hi','श्रव्य आवृत्ति प्रवर्धक',7,'144',183,'श्र'),
 (13395,'hi','श्रत्यता-आवृत्ति',9,'102',178,'श्र'),
 (13396,'hi','अव्य आवृत्ति',7,'144',183,'अव'),
 (13397,'hi','श्रव्य आवृत्ति',6,'11',22,'श्र'),
@@ -203323,7 +203292,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (13835,'hi','आत्मविषाक्तता',9,'108',184,'आत'),
 (13836,'hi','स्वतः लॉगॉन',2,'40',64,'स्व'),
 (13836,'hi','स्वतः सत्रारंभ',2,'40',64,'स्व'),
-(13837,'hi','स्वतः आयनन',7,'149',188,'स्व'),
 (13838,'hi','हस्त-स्वचल बोर्ड',9,'108',184,'हस'),
 (13838,'hi','टो मैनुअल बोर्ड',9,'108',184,'टम'),
 (13839,'hi','हस्त-स्वचल स्विचबोर्ड स्विचबोर्ड',9,'108',184,'हस'),
@@ -203558,7 +203526,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (14042,'hi','स्वत: युद्धस्थिति',9,'108',184,'स्व'),
 (14043,'hi','स्वचालित बायस',7,'149',188,'स्व'),
 (14044,'hi','स्वचालित बायस प्रतिकार',7,'149',188,'स्व'),
-(14045,'hi','स्वचालित ब्यूरेट',7,'149',188,'स्व'),
 (14046,'hi','स्वतः आह्वान वितरक',1,NULL,21,'स्व'),
 (14047,'hi','स्वतः आह्वान वितरक',2,'41',65,'स्व'),
 (14048,'hi','स्वतः आह्वान',1,NULL,21,'स्व'),
@@ -205840,7 +205807,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (15982,'hi','बैंड सीमित सिग्नल',6,'13',24,'बड'),
 (15983,'hi','पट्ट सीमित संकेत समष्टि',7,'170',209,'पट'),
 (15984,'hi','बैंड मैटिक्स',6,'13',24,'बड'),
-(15985,'hi','हस्त संच पीडक',7,'837',878,'हस'),
 (15986,'hi','पट्टी सज्जा',9,'121',197,'पट'),
 (15987,'hi','मेघ-स्तर',7,'170',209,'मघ'),
 (15988,'hi','जन दल',7,'170',209,'जन'),
@@ -206649,7 +206615,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (16656,'hi','आधार नियम',3,'10',29,'आध'),
 (16657,'hi','आधार लवणता',7,NULL,216,'आध'),
 (16658,'hi','क्षारक संतृप्ति',7,NULL,216,'क्ष'),
-(16659,'hi','आधार परिच्छेद',7,NULL,216,'आध'),
 (16660,'hi','आधार पत्रक',7,NULL,216,'आध'),
 (16661,'hi','आधार-परिवर्तन',7,NULL,216,'आध'),
 (16662,'hi','आधार आमाप',7,NULL,216,'आध'),
@@ -207213,7 +207178,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (17095,'hi','बेटसी अनुहरण',7,NULL,221,'बट'),
 (17096,'hi','अवगाह',7,NULL,221,'अव'),
 (17097,'hi','बाथ-इष्टिका',7,NULL,221,'बथ'),
-(17098,'hi','कुंड विद्युत-विलेपन',6,'14',25,'कड'),
 (17099,'hi','स्नान कोटवस्त्र',7,NULL,221,'स्न'),
 (17100,'hi','कुंड निमज्जन',6,'14',25,'कड');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
@@ -207519,7 +207483,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (17367,'hi','किरणपुंज प्लाजमा प्रवर्धक',7,'184',225,'कर'),
 (17368,'hi','किरणपुंज शक्ति नलिका',7,'184',225,'कर'),
 (17369,'hi','किरणपुंज शक्ति वाल्व',6,'15',26,'कर'),
-(17370,'hi','विकिरणपुंज परकषेप्य',7,'184',225,'वक'),
 (17371,'hi','किरणपुंजसवार निर्देशन',7,'184',225,'कर'),
 (17372,'hi','किरणपुंज आरोहण',7,'184',225,'कर'),
 (17373,'hi','किरणपुंज घूर्णन',6,'15',26,'कर'),
@@ -208297,7 +208260,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (18024,'hi','बर्लिन हरित',7,'192',233,'बर'),
 (18025,'hi','बर्लिन लोह',7,'192',233,'बर'),
 (18026,'hi','बर्म तट',7,'192',233,'बर'),
-(18027,'hi','बरमन घनत्व तुला',7,'192',233,'बर'),
 (18028,'hi','बरम्यूदा',7,'192',233,'बर'),
 (18029,'hi','वरम्यूदा घास',7,'192',233,'वर'),
 (18030,'hi','वर्मूडाइट',7,'192',233,'वर'),
@@ -208366,7 +208328,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (18083,'hi','कूर्चक',7,'193',234,'कर'),
 (18084,'hi','तलाभिसारी गति',7,NULL,218,'तल'),
 (18085,'hi','फरमाइशी प्रदर्शन',9,'135',211,'फर'),
-(18086,'hi','बेसल असमिका',7,'193',234,'बस'),
 (18087,'hi','वेसेमर-प्रक्रम',7,'193',234,'वस'),
 (18088,'hi','वेसेमर-प्रक्रम',7,'193',234,'वस'),
 (18089,'hi','बेसल फिल्टर',6,'15',26,'बस'),
@@ -208556,7 +208517,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (18252,'hi','बायस प्रतिबाधा',7,'195',236,'बय'),
 (18253,'hi','वरणाभिनति',7,'195',236,'वर'),
 (18254,'hi','बायस प्रकाश',7,'195',236,'बय'),
-(18255,'hi','बायस माइलन',7,'195',236,'बय'),
 (18256,'hi','बायस दोलक',7,'195',236,'बय'),
 (18257,'hi','बायस प्रतिरोधक बायस समायोजन',7,'195',236,'बय'),
 (18258,'hi','बायस स्थायीकरण',7,'195',236,'बय'),
@@ -208704,7 +208664,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (18378,'hi','बीदरी धातु',7,'196',237,'बद'),
 (18379,'hi','बिडि',7,'196',237,'बड'),
 (18380,'hi','द्विबोली भाषी',3,'11',30,'द्व'),
-(18381,'hi','द्विदिशी माइक्रोफोन',7,'196',237,'द्व'),
 (18382,'hi','द्विदिश योजक',3,'11',30,'द्व'),
 (18383,'hi','द्विदिश संचार',2,'52',76,'द्व'),
 (18384,'hi','द्रिदिशी टायोड थाईरिस्टर',7,'196',237,'द्र'),
@@ -208719,7 +208678,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (18393,'hi','दिरंजिङ्',7,'213',254,'दर'),
 (18394,'hi','फफोला',7,'214',255,'फफ'),
 (18395,'hi','फफोला',7,'214',255,'फफ'),
-(18396,'hi','रकतस्रावशील',7,'214',255,'रक'),
 (18397,'hi','बील्बी परत',7,'196',237,'बल'),
 (18397,'hi','बील्बी स्तर',7,'196',237,'बल'),
 (18398,'hi','बील्जाइट',7,'196',237,'बल'),
@@ -209278,7 +209236,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (18857,'hi','हिकेन्द्री रूप',7,'201',242,'हक'),
 (18858,'hi','द्विकेन्द्रकी शाइजान्ट',7,'201',242,'द्व'),
 (18859,'hi','हिकेन्टरीय संकुल',7,'201',242,'हक'),
-(18860,'hi','जैव समीरण',7,'201',242,'जव'),
 (18861,'hi','“जग अंतरेक्ष गानिकी',7,'201',242,'जग'),
 (18862,'hi','जैव रासायनिक',7,'201',242,'जव'),
 (18863,'hi','जीवरसयानज्ञ',7,'202',243,'जव'),
@@ -209361,7 +209318,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (18925,'hi','जैव सान्द्रण गुणांक',7,'202',243,'जव'),
 (18926,'hi','जैव प्रानुकूलन',7,'202',243,'जव'),
 (18927,'hi','जैव नियंत्रण',7,'202',243,'जव'),
-(18928,'hi','जैव दक्षता',7,'202',243,'जव'),
 (18929,'hi','जब व्यवहार जैविक विकास',9,'142',218,'जब'),
 (18930,'hi','जैव कारक',7,'202',243,'जव'),
 (18931,'hi','जैविक परिवार',9,'142',218,'जव'),
@@ -209547,7 +209503,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (19082,'hi','द्विधुवी यंत्र',7,'205',246,'द्व'),
 (19082,'hi','द्रिधुबी मशीन',7,'205',246,'द्र'),
 (19083,'hi','द्विघन अवस्था',7,'205',246,'द्व'),
-(19084,'hi','द्विधुवी तंत्रिका कोशिका',7,'205',246,'द्व'),
 (19085,'hi','द्विविभवी कैथोड',7,'205',246,'द्व'),
 (19086,'hi','द्विकप्रिज्म',7,'205',246,'द्व'),
 (19086,'hi','बाइपिज्म',7,'205',246,'बइ'),
@@ -209878,7 +209833,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (19356,'hi','द्विकपाटी',7,'208',249,'द्व'),
 (19357,'hi','द्विचर',7,'208',249,'द्व'),
 (19358,'hi','द्विचर तंत्र*',7,'208',249,'द्व'),
-(19359,'hi','द्विचर सरणी-बंटन',7,'208',249,'द्व'),
 (19360,'hi','द्विचर*',7,'208',249,'द्व'),
 (19361,'hi','द्विचर द्विपद-वंटन',7,'208',249,'द्व'),
 (19362,'hi','द्विचर गुणांक',7,'209',250,'द्व'),
@@ -210372,7 +210326,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (19751,'hi','उत्मिश्रण',6,'16',27,'उत'),
 (19752,'hi','संमिश्रण गण',7,'214',255,'सम'),
 (19752,'hi','संमिश्रण बैच',7,'214',255,'सम'),
-(19753,'hi','संमिश्रण लक्षण',7,'214',255,'सम'),
 (19754,'hi','शब्द संकरण मिश्रण',3,'11',30,'शब'),
 (19754,'hi','मिश्रण त्रुटि',4,'24',49,'मश'),
 (19754,'hi','शब्द संकरण त्रुटि',4,'24',49,'शब'),
@@ -210643,7 +210596,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (19981,'hi','अवरोधी नेटवर्क',2,'55',79,'अव'),
 (19981,'hi','अवरोधी जालक्रम',2,'55',79,'अव'),
 (19982,'hi','अभिलेख समूहन',1,'15',27,'अभ'),
-(19983,'hi','अवरोधी दोलक',7,'216',257,'अव'),
 (19984,'hi','ब्लॉक दोलक',2,'55',79,'ब्ल'),
 (19985,'hi','अवरोधी दोलक',6,'17',28,'अव'),
 (19986,'hi','अवरोधकाल',7,'216',257,'अव'),
@@ -211214,7 +211166,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (20424,'hi','उच्छलनरोधी शलाका',7,'221',262,'उच'),
 (20425,'hi','उत्तप्त झरना',7,'221',262,'उत'),
 (20426,'hi','क्वथन जल रिऐक्टर',7,'222',263,'क्व'),
-(20427,'hi','गरम पानी का मंड',7,'222',263,'गर'),
 (20428,'hi','बॉल्तो बॉल्सोन पैसा',7,'222',263,'बल'),
 (20429,'hi','प्रचंड झंझा',7,'222',263,'प्र'),
 (20430,'hi','बोल्जानो-कौशी गुणधर्म',7,'222',263,'बल'),
@@ -211342,7 +211293,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (20530,'hi','आवंध लक्षण',7,'223',264,'आव'),
 (20531,'hi','आबध विदलन',7,'223',264,'आब'),
 (20532,'hi','आबध विदलन',7,'223',264,'आब'),
-(20533,'hi','परिबद्ध इलेक्ट्रॉन',6,'17',28,'पर'),
 (20534,'hi','बंधक सहसंयोजक',6,'17',28,'बध'),
 (20535,'hi','बांडधारी लेतदार',9,'152',228,'बड'),
 (20536,'hi','बांडधारी देनदार',9,'152',228,'बड'),
@@ -211937,7 +211887,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (21023,'hi','बोरॉन',7,'226',267,'बर'),
 (21024,'hi','बोरॉन कोष्ठ',7,'226',267,'बर'),
 (21025,'hi','बोरॉन कोष्ठ नलिका',7,'226',267,'बर'),
-(21026,'hi','बोरॉन न्यूनता रोग',7,'226',267,'बर'),
 (21027,'hi','बोरॉन क्षति',7,'226',267,'बर'),
 (21028,'hi','बोरॉन अल्ट्रामरीन',7,'226',267,'बर'),
 (21029,'hi','बोरोनैट्रोकेल्साइट',7,'226',267,'बर'),
@@ -212413,7 +212362,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (21403,'hi','बाहु नाल बाहु बिम्ब',7,'232',273,'बह'),
 (21404,'hi','बाडु गुच्छिका',7,'232',273,'बड'),
 (21405,'hi','बाहु जालक',7,'232',273,'बह'),
-(21406,'hi','बाहु कंकाल',7,'232',273,'बह'),
 (21407,'hi','बाहु शिरा',7,'232',273,'बह'),
 (21408,'hi','लघु बाहुपेशी',7,'232',273,'लघ'),
 (21409,'hi','स्फोतशाखी',7,'232',273,'स्फ'),
@@ -213115,8 +213063,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (21989,'hi','मद्य अनाना',7,'238',279,'मद'),
 (21989,'hi','मध बनना',7,'238',279,'मध'),
 (21989,'hi','निसवन',7,'238',279,'नस'),
-(21990,'hi','निक्वाध संवरित्र',7,'238',279,'नक'),
-(21990,'hi','निसदन संवरित्र',7,'238',279,'नस'),
 (21991,'hi','बूअर डामर',7,'238',279,'बअ'),
 (21992,'hi','मद्यनिर्माणशाला',9,'164',240,'मद'),
 (21993,'hi','निसवनी',7,'238',279,'नस'),
@@ -214206,7 +214152,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (22871,'hi','वरस्टोन मिल',7,'248',289,'वर'),
 (22871,'hi','बर-पेषणी',7,'248',289,'बर'),
 (22872,'hi','गोलशीषं अलमारी गोलशीषे भित्ति',9,'119',195,'गल'),
-(22873,'hi','कंदीय महाधमनी',7,'249',290,'कद'),
 (22874,'hi','विपुल-आयतनी पदार्थ',7,'250',291,'वप'),
 (22875,'hi','गठन',9,'168',244,'गठ'),
 (22876,'hi','वर्धन',7,'248',289,'वर'),
@@ -214249,7 +214194,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (22906,'hi','निर्मितः ब्लॉक',7,'248',289,'नर'),
 (22907,'hi','निर्मित अः निर्मिति साल',7,'248',289,'नर'),
 (22908,'hi','बाहू योवरण',9,'169',245,'बह'),
-(22909,'hi','मक्खन सुवास तितली',7,'254',295,'मक'),
 (22910,'hi','बटन संपरीक्षण',7,'255',296,'बट'),
 (22911,'hi','बुक्क (उत्तरी हंगरी) संस्कृति',9,'169',245,'बक'),
 (22912,'hi','गोमुख',9,'169',245,'गम'),
@@ -215712,8 +215656,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (24111,'hi','कैल्डेराइट',7,'262',303,'कल'),
 (24112,'hi','काल्डीसिएला',7,'262',303,'कल'),
 (24113,'hi','कैल्डॉन बॉटम',7,'262',303,'कल'),
-(24114,'hi','काल्डवेल मूषा',7,'262',303,'कल'),
-(24114,'hi','काल्डवेल कृसिबल',7,'262',303,'कल'),
 (24115,'hi','कैल्क फ्लिंटा',7,'260',301,'कल'),
 (24116,'hi','कैलीबेस',7,'262',303,'कल'),
 (24117,'hi','कैलिडोनियाई शैलसमूह',7,'262',303,'कल'),
@@ -218374,7 +218316,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (26320,'hi','आवरक',6,'22',33,'आव'),
 (26320,'hi','केस केसन',6,'22',33,'कस'),
 (26320,'hi','केसिंग कैसेग्रेनीन दूरबीन कैसेट',6,'22',33,'कस'),
-(26321,'hi','प्राकृत गैसालीन',7,'285',326,'प्र'),
 (26322,'hi','कास्केट वस्त्र',7,'285',326,'कस'),
 (26323,'hi','कैस्को खटिका',7,'285',326,'कस'),
 (26324,'hi','कैस्लेन',7,'285',326,'कस'),
@@ -222158,7 +222099,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (29458,'hi','चिप सेट',2,'66',90,'चप'),
 (29459,'hi','चिपवार्ड',7,'320',361,'चप'),
 (29460,'hi','चिपमंक',7,'320',361,'चप'),
-(29461,'hi','चिपमंक संदलित्र',7,'320',361,'चप'),
 (29462,'hi','तष्ट कांच',7,'320',361,'तष'),
 (29463,'hi','खंड-प्रस्तर छुरी',7,'320',361,'खड'),
 (29464,'hi','कीलना',6,'25',36,'कल'),
@@ -222267,7 +222207,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (29558,'hi','क्लोरीनित करना',7,'322',363,'क्ल'),
 (29559,'hi','क्लोरीनित हाइडोकार्बन',7,'322',363,'क्ल'),
 (29560,'hi','क्लोरीनित हाइडोकार्बन',7,'322',363,'क्ल'),
-(29561,'hi','क्तोरीनित नेप्तीलीन',7,'322',363,'क्त'),
 (29562,'hi','क्लोरीनितं रबर',7,'322',363,'क्ल'),
 (29563,'hi','क्लोरीनित ऊन',7,'322',363,'क्ल'),
 (29564,'hi','कलोरीनन',7,'322',363,'कल'),
@@ -222580,7 +222519,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (29829,'hi','कोरीसोप्लेथ',7,'326',367,'कर'),
 (29830,'hi','कोरिस्टिडा',7,'326',367,'कर'),
 (29831,'hi','वर्णप्रतीकी मानचित्र',7,'326',367,'वर'),
-(29832,'hi','वर्णप्रतीकी विधि',7,'326',367,'वर'),
 (29833,'hi','ध्वनिग्राही सवेदिका',7,'326',367,'ध्व'),
 (29834,'hi','कोरोग्राम',7,'326',367,'कर'),
 (29835,'hi','रक्‍तक पटल',7,'326',367,'रक'),
@@ -223108,7 +223046,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (30268,'hi','आइडोस',9,'445',523,'आइ'),
 (30269,'hi','विछ्ुत-अपघटन। गस',7,'610',651,'वछ'),
 (30270,'hi','विद्युत मापी अनुमापन',7,'612',653,'वद'),
-(30271,'hi','प्रारंभिक संरचना',7,'619',660,'प्र'),
 (30272,'hi','सीएनागा',7,'332',373,'सए'),
 (30273,'hi','साइफैक्स',7,'332',373,'सइ'),
 (30274,'hi','(सं)',7,'37',76,NULL),
@@ -223128,7 +223065,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (30284,'hi','पक्ष्माभी',7,'332',373,'पक'),
 (30285,'hi','पक्ष्माभ विस्पन्द',7,'332',373,'पक'),
 (30286,'hi','सिलिया-पिण्ड',7,'332',373,'सल'),
-(30287,'hi','पक्ष्माभी वृत्तक',7,'332',373,'पक'),
 (30288,'hi','पक्ष्माभ कंकत',7,'332',373,'पक'),
 (30289,'hi','पक्ष्माभ कणिका',7,'332',373,'पक'),
 (30290,'hi','पक्ष्माभ गुच्छिका',7,'332',373,'पक'),
@@ -223256,7 +223192,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (30403,'hi','पंचपर्णी',9,'220',296,'पच'),
 (30404,'hi','कलम',7,'333',374,'कल'),
 (30405,'hi','सायोना',7,'333',374,'सय'),
-(30406,'hi','लम्बा गर्त',7,'622',663,'लम'),
 (30407,'hi','सायोनिडी',7,'333',374,'सय'),
 (30408,'hi','सायोनिडी',7,'333',374,'सय'),
 (30409,'hi','बीजलेख',9,'220',296,'बज'),
@@ -223432,7 +223367,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (30565,'hi','वर्तुल सूची',2,'67',91,'वर'),
 (30566,'hi','वर्तुल भार',7,'335',376,'वर'),
 (30567,'hi','वृत्ताकार पाश',6,'25',36,'वत'),
-(30568,'hi','वृत्तीय चुम्बकन',7,'335',376,'वत'),
 (30570,'hi','वृत्तीय माप',7,'335',376,'वत'),
 (30571,'hi','वर्तुल गति',7,'335',376,'वर'),
 (30572,'hi','वर्तुल गति',7,'335',376,'वर'),
@@ -223531,7 +223465,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (30658,'hi','वर्तुल शिरस्क (सर्कुलस सेफेलिकरा',7,'336',377,'वर'),
 (30659,'hi','परिधुती याम्योत्तर',7,'336',377,'पर'),
 (30660,'hi','सर्कमैन्ध्रासान',7,'336',377,'सर'),
-(30661,'hi','पाराशखाग्र वृत्तक',7,'336',377,'पर'),
 (30662,'hi','परिअक्षी',7,'336',377,'पर'),
 (30662,'hi','वर्तुल',7,'336',377,'वर'),
 (30663,'hi','सर्कमवोरियल',7,'336',377,'सर'),
@@ -224281,7 +224214,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (31289,'hi','वर्गकारी भाषा वर्गक',3,'15',34,'वर'),
 (31289,'hi','वर्गीकारक',3,'15',34,'वर'),
 (31290,'hi','वर्षीकारक शंकु',7,'341',382,'वर'),
-(31291,'hi','वर्गीकरण चर',7,'341',382,'वर'),
 (31292,'hi','वर्मौकारका',7,'341',382,'वर'),
 (31292,'hi','वर्गकारित्र',7,'341',382,'वर'),
 (31292,'hi','वर्गाकर',7,'341',382,'वर'),
@@ -224553,7 +224485,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (31526,'hi','इलेक्टरान नलिका',6,'48',59,'इल'),
 (31527,'hi','इलेक्टान वोल्ट',6,'48',59,'इल'),
 (31528,'hi','धन विद्युती लक्षण',7,'617',658,'धन'),
-(31529,'hi','विद्युत',6,'47',58,'वद'),
 (31530,'hi','इलैक्ट्रोड अंतराल',7,'609',650,'इल'),
 (31531,'hi','इलैक्ट्रोड अंतराल',7,'609',650,'इल'),
 (31532,'hi','खंड रचना',3,'15',34,'खड'),
@@ -224632,7 +224563,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (31580,'hi','समुच्चय',6,'48',59,'सम'),
 (31581,'hi','उननतांशी गियर बाक्स',6,'48',59,'उन'),
 (31582,'hi','उननतांशी मोटर',6,'48',59,'उन'),
-(31583,'hi','उत्थापक फ्लटर',6,'48',59,'उत'),
 (31584,'hi','कलेव अम्ल',7,'345',386,'कल'),
 (31585,'hi','क्लेविया',7,'345',386,'क्ल'),
 (31586,'hi','क्लीवाइट',7,'345',386,'क्ल'),
@@ -224755,7 +224685,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (31675,'hi','जलवायु अपक्षय',7,'346',387,'जल'),
 (31676,'hi','जलवायवी अनुक्षेत्रण',7,'346',387,'जल'),
 (31677,'hi','जलवायवी अनुक्षेत्र',7,'346',387,'जल'),
-(31678,'hi','जलवायवी पृष्ठ भूमि',7,'345',386,'जल'),
 (31679,'hi','जलवायव समपादप (खा)',7,'346',387,'जल'),
 (31680,'hi','जलवायु संबंधी',7,'346',387,'जल'),
 (31681,'hi','जलवायु एटलस',7,'346',387,'जल'),
@@ -225536,7 +225465,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (32339,'hi','क्लिट्रा',7,'352',393,'क्ल'),
 (32340,'hi','दालचीनी का तेल',7,'333',374,'दल'),
 (32341,'hi','दालचीनी का तेल',7,'333',374,'दल'),
-(32342,'hi','कोष्ठ',7,'991',1032,'कष'),
 (32343,'hi','ऐस्कस अंतश्चोल',7,'629',670,'ऐस'),
 (32344,'hi','प्रजंधिका-प्रवर्ध',7,'352',393,'प्र'),
 (32345,'hi','नग्न तार लाइन',8,NULL,296,'नग'),
@@ -225610,7 +225538,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (32404,'hi','सह-विस्तारी',3,'16',35,'सह'),
 (32405,'hi','सहविस्तुत',9,'240',316,'सह'),
 (32406,'hi','सहवाहू यक',9,'240',316,'सह'),
-(32407,'hi','सहरूपांतरी',7,'363',404,'सह'),
 (32408,'hi','हवास',9,'241',317,'हव'),
 (32409,'hi','नति',7,'363',404,'नत'),
 (32410,'hi','हमवारिस',9,'241',317,'हम'),
@@ -225711,7 +225638,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (32491,'hi','सह-साझेदारी',9,'309',387,'सह'),
 (32491,'hi','सहभागिता',9,'309',387,'सह'),
 (32492,'hi','सहयाद्वी',9,'309',387,'सह'),
-(32493,'hi','सह आवर्ती',7,'425',466,'सह'),
 (32494,'hi','सहविमान-चालक',12,'16',22,'सह'),
 (32494,'hi','को-पाइलट',12,'16',22,'कप'),
 (32495,'hi','सह-पाइलट',9,'309',387,'सह'),
@@ -225898,7 +225824,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (32644,'hi','कोस्ट एंड ज्योडटिक सर्व',7,'355',396,'कस'),
 (32645,'hi','तटाय सुरक्षा रडार',7,'355',396,'तट'),
 (32646,'hi','तटीव मत्स्यग्रहण',7,'355',396,'तट'),
-(32647,'hi','तटीय वटिका',7,'355',396,'तट'),
 (32648,'hi','तट-रखा',7,'355',396,'तट'),
 (32649,'hi','तट-रखा',7,'355',396,'तट'),
 (32650,'hi','निमज्जन तट',7,'355',396,'नम'),
@@ -225939,7 +225864,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (32681,'hi','तटीय मैदानी अनूप',7,'355',396,'तट'),
 (32682,'hi','तटीय परिसर',6,'27',38,'तट'),
 (32683,'hi','तटीय प्रदेश',7,'355',396,'तट'),
-(32684,'hi','तटीय अपर्वतन',7,'355',396,'तट'),
 (32685,'hi','''तटीय बालू',7,'355',396,'तट'),
 (32686,'hi','तटवर्ती समुद्र',9,'237',313,'तट'),
 (32687,'hi','तटीय नौपरिवहन',9,'237',313,'तट'),
@@ -226135,15 +226059,12 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (32846,'hi','उदरगुहा धमनी',7,'361',402,'उद'),
 (32847,'hi','कीलक संवेदिका',7,'361',402,'कल'),
 (32848,'hi','प्रगुह कोश',7,'361',402,'प्र'),
-(32849,'hi','प्रगृही काश',7,'361',402,'प्र'),
 (32850,'hi','प्रगुहा रघ',7,'361',402,'प्र');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (32851,'hi','सालामाइरिअन',7,'361',402,'सल'),
 (32852,'hi','सीलोप्लाना',7,'361',402,'सल'),
-(32853,'hi','प्रगुही परजीवी',7,'361',402,'प्र'),
 (32854,'hi','तारास्थापी',7,'361',402,'तर'),
 (32854,'hi','सोलास्टैट',7,'361',402,'सल'),
-(32855,'hi','कोकड गठन',7,'357',398,'कक'),
 (32856,'hi','समंडपा',7,'361',402,'सम'),
 (32857,'hi','संयुग्मकधानी-युग्मन',7,'362',403,'सय'),
 (32858,'hi','सहजातता',7,'362',403,'सह'),
@@ -226483,7 +226404,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (33136,'hi','अनुदैर्घ्य प्रसार का गुणांक',7,'360',401,'अन'),
 (33137,'hi','अनुदैर्घ्य प्रसार का गुणांक',7,'360',401,'अन'),
 (33138,'hi','अन्योन्य प्रेरण गुणांक',7,'360',401,'अन'),
-(33139,'hi','चयनात्मक अवशोषण गुणांक',7,'360',401,'चय'),
 (33140,'hi','उपयोग गुणांक',7,'361',402,'उप'),
 (33141,'hi','साजात्य गुणांक',7,'360',401,'सज'),
 (33142,'hi','प्रत्यास्थता गुणांक',7,'360',401,'प्र'),
@@ -226733,7 +226653,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (33344,'hi','संसंजक बल',6,'28',39,'सस'),
 (33345,'hi','संसंजी गुण',7,'363',404,'सस'),
 (33346,'hi','संसंजकता',7,'363',404,'सस'),
-(33347,'hi','कान-प्रभाज',7,'363',404,'कन'),
 (33348,'hi','कलासम्वदध चैनल',7,'363',404,'कल'),
 (33349,'hi','कलासवटध दालक',7,'363',404,'कल'),
 (33350,'hi','मह -समजातता सह समजातता समूह',7,'363',404,'मह'),
@@ -226752,7 +226671,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (33358,'hi','धम्मिल्ल',9,'241',317,'धम'),
 (33359,'hi','कुंडली',9,'241',317,'कड'),
 (33360,'hi','कुंडली',6,'28',39,'कड'),
-(33361,'hi','कुंडली कण्डी निर्माण',7,'363',404,'कड'),
 (33362,'hi','कुंडली-भारित केबिल',9,'241',317,'कड'),
 (33363,'hi','कुंडली उदभारित ह केबल',7,'363',404,'कड'),
 (33364,'hi','कुंडलिक हानि',7,'363',404,'कड'),
@@ -226811,7 +226729,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (33406,'hi','घटना-संपात',9,'241',317,'घट'),
 (33407,'hi','संपात-दर',7,'364',405,'सप'),
 (33408,'hi','संपात गणित्र',7,'364',405,'सप'),
-(33409,'hi','सपात गुणाक',7,'363',404,'सप'),
 (33410,'hi','संपाती',7,'364',405,'सप'),
 (33411,'hi','संपाती',9,'241',317,'सप'),
 (33411,'hi','सहपाती',9,'241',317,'सह'),
@@ -227270,7 +227187,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (33782,'hi','समातरित्र',7,'368',409,'सम'),
 (33783,'hi','समांतरित्र',6,'28',39,'सम'),
 (33784,'hi','कॉफिन अक्ष-दंड प्रक्रम',7,'362',403,'कफ'),
-(33785,'hi','सरख हल',7,'368',409,'सर'),
 (33786,'hi','संरखता',7,'368',409,'सर'),
 (33787,'hi','रखा परिरक्षी रुपांतरण',7,'368',409,'रख'),
 (33788,'hi','सेरेख',7,'368',409,'सर'),
@@ -227550,7 +227466,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (34012,'hi','नवस्तन्य',7,'370',411,'नव'),
 (34012,'hi','नवदुग्ध',7,'370',411,'नव'),
 (34012,'hi','पीयूष',7,'370',411,'पय'),
-(34013,'hi','उपनिवेशी साम्राज्य',7,'370',411,'उप'),
 (34014,'hi','रंगीन फोटोग्राफी',7,'372',413,'रग'),
 (34015,'hi','रंग',9,'247',323,'रग'),
 (34015,'hi','वर्ण',9,'247',323,'वर'),
@@ -227936,7 +227851,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (34343,'hi','स्तंभ शैली',9,'249',325,'स्त'),
 (34344,'hi','स्तंभी परिच्छेद',7,'373',414,'स्त'),
 (34344,'hi','स्तंभी काट',7,'373',414,'स्त'),
-(34345,'hi','स्तंभीय चक्रिक सौर ज्वाला',7,'373',414,'स्त'),
 (34346,'hi','कालम्नैरिया',7,'373',414,'कल'),
 (34347,'hi','कॉलम्नैरिया ऐत्वियोलेटा',7,'373',414,'कल'),
 (34348,'hi','पशी स्तंभ',7,'373',414,'पश'),
@@ -227971,7 +227885,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (34371,'hi','समान्तराली फिल्टर',7,'374',415,'सम'),
 (34372,'hi','कंकत समतलन निकष',7,'375',416,'कक'),
 (34373,'hi','डा कंकत पटटिका',7,'375',416,'डक'),
-(34374,'hi','दण ''कंकती संरचना दाप कोयला',7,'375',416,'दण'),
 (34375,'hi','कौम्बा',7,'374',415,'कम'),
 (34375,'hi','घाटी',7,'374',415,'घट'),
 (34376,'hi','क्लांति',9,'249',325,'क्ल'),
@@ -228701,7 +228614,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (34951,'hi','उभयनिष्ठ विधा निराकरण अनुपात',6,'29',40,'उभ'),
 (34952,'hi','उभयनिष्ठ विधा सिग्नल',7,'378',419,'उभ'),
-(34953,'hi','समापवर्त्य गुण धर्म',7,'378',419,'सम'),
 (34954,'hi','सार्व गुणज',7,'378',419,'सर'),
 (34954,'hi','समापवर्त्य',7,'378',419,'सम'),
 (34955,'hi','सार्व गुणज',7,'378',419,'सर'),
@@ -229266,7 +229178,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (35427,'hi','तुलना संकारक',2,'80',104,'तल'),
 (35428,'hi','तुलना प्रचालित्र',6,'29',40,'तल'),
 (35429,'hi','तुलना-कमंचारी',9,'263',339,'तल'),
-(35430,'hi','तुलनाकारी स्पेक्ट्मदर्शी',7,'381',422,'तल'),
 (35431,'hi','तुलना स्पक्ट्म',7,'381',422,'तल'),
 (35432,'hi','तुलना तार',7,'381',422,'तल'),
 (35433,'hi','तुलना परीक्षण',1,'26',38,'तल'),
@@ -229546,7 +229457,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (35659,'hi','शिकायत-अधिकारी',12,'14',20,'शक'),
 (35660,'hi','चिपिट',7,'383',424,'चप'),
 (35660,'hi','समतलीय',7,'383',424,'सम'),
-(35661,'hi','पूर्ण माप',7,'385',426,'पर'),
 (35662,'hi','पूरक',9,'267',343,'पर'),
 (35663,'hi','पूरक',1,'26',38,'पर'),
 (35664,'hi','पूरक',2,'82',106,'पर'),
@@ -230256,7 +230166,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (36287,'hi','समासीकरण संयुकतीकरण',4,'39',64,'सम'),
 (36288,'hi','आमिध्रक',7,'391',432,'आम'),
 (36289,'hi','अपराध शमन',9,'271',347,'अप'),
-(36290,'hi','वग-संयोजन',7,'391',432,'वग'),
 (36291,'hi','बोधन',3,'18',37,'बध'),
 (36291,'hi','बोध',3,'18',37,'बध'),
 (36292,'hi','वाग्बोधन',3,'18',37,'वग'),
@@ -231250,7 +231159,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (37128,'hi','संचालित यात्रा',9,'280',356,'सच'),
 (37129,'hi','चालकत्वमितितः',7,'399',440,'चल'),
 (37130,'hi','चालन कक्ष',7,'399',440,'चल'),
-(37131,'hi','चालक दीर्घवूतज',7,'399',440,'चल'),
 (37132,'hi','चालक तरल',7,'399',440,'चल'),
 (37133,'hi','चालक तार',7,'399',440,'चल'),
 (37134,'hi','चालक माध्यम',7,'399',440,'चल'),
@@ -231271,8 +231179,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (37148,'hi','चालन बधिरता',3,'19',38,'चल'),
 (37148,'hi','चालन बघिरता',4,'41',66,'चल'),
 (37149,'hi','संवहन बधिरता',9,'280',356,'सव'),
-(37150,'hi','चालन इलेक्ट्रॉन',7,'399',440,'चल'),
-(37150,'hi','संयोजकता इलेक्टान',7,'399',440,'सय'),
 (37151,'hi','ऊष्मा चालन',6,'31',42,'ऊष'),
 (37152,'hi','चालन पथ',7,'399',440,'चल'),
 (37153,'hi','चालन पम्प',7,'399',440,'चल'),
@@ -231364,7 +231270,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (37222,'hi','शंक्वाकार-नली',7,'400',441,'शक'),
 (37223,'hi','शंकु चादर',7,'400',441,'शक'),
 (37224,'hi','शंकु-दलित्र',7,'400',441,'शक'),
-(37225,'hi','मूर्त श्रम',9,'277',353,'मर'),
 (37226,'hi','संगामी',7,'396',437,'सग'),
 (37227,'hi','संगामी',7,'396',437,'सग'),
 (37228,'hi','मिथ्यारचना',9,'280',356,'मथ'),
@@ -231915,7 +231820,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (37688,'hi','सहज संयोजन',7,'406',447,'सह'),
 (37689,'hi','कनॉट सूत्र',7,'406',447,'कन'),
 (37690,'hi','सबदध आलेख',7,'406',447,'सब'),
-(37691,'hi','संबदधतांक',7,'406',447,'सब'),
 (37692,'hi','संबदध करना',7,'406',447,'सब'),
 (37692,'hi','जोड़ना',7,'406',447,'जड'),
 (37693,'hi','संबंध फलन',1,'30',42,'सब'),
@@ -232062,7 +231966,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (37795,'hi','कोन्पर्निक',7,'407',448,'कन'),
 (37796,'hi','विजय',9,'285',361,'वज'),
 (37797,'hi','प्रकृति विजय',7,'407',448,'प्र'),
-(37798,'hi','शंखाकार [खाका [क',9,'285',361,'शख'),
 (37799,'hi','विजय नृत्य',9,'285',361,'वज'),
 (37800,'hi','अत्याचारी विजेता',5,'8',30,'अत');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
@@ -232866,7 +232769,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (38431,'hi','स्पर्श-कोण',7,'411',452,'स्प'),
 (38432,'hi','स्पर्श कोण',6,'31',42,'स्प'),
 (38433,'hi','संपर्क क्षेत्र',6,'31',42,'सप'),
-(38434,'hi','संस्पर्श-मंडल',7,'411',452,'सस'),
 (38435,'hi','संपर्क-विच्छेदक',7,'411',452,'सप'),
 (38436,'hi','संसर्गजवाहक',7,'411',452,'सस'),
 (38437,'hi','सपर्क -उत्प्ररण',7,'411',452,'सप'),
@@ -233000,7 +232902,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (38547,'hi','घ्यान',9,'295',373,'घ्य'),
 (38547,'hi','चितन',9,'295',373,'चत'),
 (38548,'hi','चितक',9,'295',373,'चत'),
-(38549,'hi','समकालीन शिरा',7,'413',454,'सम'),
 (38550,'hi','समसामयिक',9,'295',373,'सम');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (38551,'hi','समकालीन विरूपण',7,'412',453,'सम'),
@@ -233208,7 +233109,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (38689,'hi','(ष्ट महाद्वीपीय जलविभाजक',7,'413',454,'ष्ट'),
 (38690,'hi','G1 महाद्वीपीय विस्थापन',7,'413',454,'मह'),
 (38691,'hi','G! महाहीपीय टिब्वा',7,'413',454,'मह'),
-(38692,'hi','महाद्वीपीय विद्युत-ग्रिड',7,'413',454,'मह'),
 (38693,'hi','महाद्वीपीय रचना',7,'413',454,'मह'),
 (38694,'hi','महाट्टीमीय हिमनदन',7,'413',454,'मह'),
 (38695,'hi','G! महाद्रीपीय हिमानी',7,'413',454,'मह'),
@@ -233517,7 +233417,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (38947,'hi','यंत्रीय समोच्चय रेखा',7,'949',990,'यत'),
 (38948,'hi','समोच्च रेखा',6,'32',43,'सम'),
 (38948,'hi','कंटूर परिरेखा समाकृति रेखा',6,'32',43,'कट'),
-(38949,'hi','(कन्टूर) तीक्ष्णीकरण',7,'416',457,'कन'),
 (38950,'hi','आकृति-अनुकूलन',7,'416',457,'आक'),
 (38951,'hi','समोच्च पर्दा',9,'300',378,'सम'),
 (38952,'hi','समोच्चरेखा-घनत्व सूचक',7,'417',458,'सम'),
@@ -233816,7 +233715,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (39189,'hi','परिशोक',9,'302',380,'पर'),
 (39190,'hi','प्रयुक्ति',7,'418',459,'प्र'),
 (39191,'hi','प्रकल्पित स्थिति',7,'418',459,'प्र'),
-(39192,'hi','नियंत्रित संवोजकता',7,'419',460,'नय'),
 (39193,'hi','नियंत्रण',1,'31',43,'नय'),
 (39194,'hi','नियंत्रण',2,'91',115,'नय'),
 (39195,'hi','नियंत्रण',7,'418',459,'नय'),
@@ -233863,7 +233761,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (39234,'hi','नियंत्रण परिषथ',1,'31',43,'नय'),
 (39235,'hi','नियंत्रण परिपथ',2,'92',116,'नय'),
 (39236,'hi','नियंत्रण परिपथ',7,'419',460,'नय'),
-(39237,'hi','नियंत्रण इलेक्ट्रॉनिकी',6,'32',43,'नय'),
 (39238,'hi','नियंत्रण लिपिक',1,'31',43,'नय'),
 (39239,'hi','नियंत्रण लिपिक',2,'92',116,'नय'),
 (39240,'hi','नियंत्रण कूट',2,'92',116,'नय'),
@@ -233973,7 +233870,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (39338,'hi','नियंत्रण नेमका',1,'32',44,'नय'),
 (39339,'hi','नियंत्रण अनुभाग',1,'32',44,'नय'),
 (39340,'hi','नियंत्रण अनुभाग',6,'32',43,'नय'),
-(39341,'hi','नियत्रण-अनुभाग',7,'419',460,'नय'),
 (39342,'hi','नियंत्रण अनुकम',1,'32',44,'नय'),
 (39343,'hi','नियंत्रक संकेत',2,'93',117,'नय'),
 (39344,'hi','नियंत्रण संकेत',6,'32',43,'नय'),
@@ -234575,7 +234471,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (39855,'hi','ग्रंत:पुस्तकालय सहयोग',9,'687',773,'ग्र'),
 (39856,'hi','सहकार घटना',7,'423',464,'सह'),
 (39856,'hi','सहकार प्रायदर्शन',7,'423',464,'सह'),
-(39857,'hi','सहकारी समुदाय',7,'423',464,'सह'),
 (39858,'hi','साझेदारी का खेल सहकारी विपणन',7,'424',465,'सझ'),
 (39859,'hi','साझेदारी का खेल सहकारी विपणन',7,'424',465,'सझ'),
 (39860,'hi','सहयोगी उद्देश्य',7,'424',465,'सह'),
@@ -234647,8 +234542,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (39912,'hi','समन्वय-अधिकारी',12,'16',22,'सम'),
 (39913,'hi','समन्वय',7,'424',465,'सम'),
 (39914,'hi','समन्वयी जालक',7,'424',465,'सम'),
-(39915,'hi','समन्वयी समावयवता',7,'424',465,'सम'),
-(39915,'hi','उपसहसंयोजन समावयवता',7,'424',465,'उप'),
 (39916,'hi','समन्वय संख्या',7,'425',466,'सम'),
 (39917,'hi','समन्वयन भूयिष्ठ',7,'425',466,'सम'),
 (39918,'hi','समन्यय बहुफलक',7,'425',466,'सम'),
@@ -235177,7 +235070,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (40337,'hi','कोरिऑलिस अन्योन्यक्रिया',7,'430',471,'कर'),
 (40338,'hi','कोरिऑलिस प्राचल',7,'430',471,'कर'),
 (40339,'hi','कोरिऑलिस प्राचल',7,'430',471,'कर'),
-(40340,'hi','कोरायटस घटक',6,'33',44,'कर'),
 (40341,'hi','कॉरिटा',9,'312',390,'कर'),
 (40342,'hi','अधस्त्वचा कोरियम',7,'430',471,'अध'),
 (40343,'hi','अंतःत्वचा',9,'312',390,'अत'),
@@ -236094,7 +235986,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41063,'hi','कोटैजेंट',7,'437',478,'कट'),
 (41064,'hi','कोठारी',7,'437',478,'कठ'),
 (41065,'hi','कोटार्निक अम्ल',7,'437',478,'कट'),
-(41066,'hi','कोक्क्राफ्ट वाल्टन त्वरित्र',7,'357',398,'कक'),
 (41067,'hi','सहक्रांतिक क्रिस्टलन',7,'437',478,'सह'),
 (41068,'hi','कॉटलीन',7,'437',478,'कट'),
 (41069,'hi','काफारफारा',7,'357',398,'कफ'),
@@ -236399,7 +236290,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41313,'hi','गित्र दक्षता',7,'440',481,'गत'),
 (41314,'hi','प्रति विद्युत जेट',6,'33',44,'प्र'),
 (41315,'hi','विरोधी विद्युतवाहक-बल',7,'440',481,'वर'),
-(41316,'hi','प्रतिधारा विनिमय',7,'439',480,'प्र'),
 (41317,'hi','गणक उदाहरण',2,'96',120,'गण'),
 (41318,'hi','प्रति उदाहरण',3,'23',42,'प्र'),
 (41319,'hi','प्रत्युदाहरण',7,'440',481,'प्र'),
@@ -236563,7 +236453,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41453,'hi','काउंटी टाउन',7,'441',482,'कउ'),
 (41454,'hi','सहसाघात',7,'441',482,'सह'),
 (41454,'hi','बलात राजपरिवर्तन',7,'441',482,'बल'),
-(41455,'hi','युग्मन निकास',7,'441',482,'यग'),
 (41456,'hi','बल-युग्म',7,'441',482,'बल'),
 (41457,'hi','बल-युग्म',7,'441',482,'बल'),
 (41458,'hi','युग्मक',9,'322',400,'यग'),
@@ -236634,7 +236523,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41513,'hi','कूरियर',6,'34',45,'कर'),
 (41514,'hi','द्रुतवाहक व्यवस्था',9,'322',400,'द्र'),
 (41515,'hi','द्रुतवाहक पद्धति',9,'322',400,'द्र'),
-(41516,'hi','अनुरंजन प्रदर्शन',7,'442',483,'अन'),
 (41517,'hi','अभीष्ट दिशा मार्ग',7,'441',482,'अभ'),
 (41517,'hi','पथ',7,'441',482,'पथ'),
 (41518,'hi','प्रयोगशाला पाठ्यक्रम',10,'719',7,'प्र'),
@@ -236664,7 +236552,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41534,'hi','न्यायालय डिगरी',9,'323',401,'न्य'),
 (41535,'hi','दरबारी शिष्टाचार',9,'323',401,'दर'),
 (41535,'hi','दरबारी दरबारी क़ायदा',9,'323',401,'दर'),
-(41536,'hi','बाड़ा-पोषण',7,'442',483,'बड'),
 (41537,'hi','अदालती लिखावट',9,'323',401,'अद'),
 (41538,'hi','कोर्ट लीट',7,'442',483,'कर'),
 (41539,'hi','कोर्ट ऑफ',9,'323',401,'कर'),
@@ -236707,7 +236594,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41569,'hi','आंगन',7,'442',483,'आग'),
 (41570,'hi','कोर्टजीलाइट',7,'442',483,'कर'),
 (41571,'hi','चापाधार पाषाण',9,'323',401,'चप'),
-(41572,'hi','परामर्शदात्नी समिति',9,'293',371,'पर'),
 (41573,'hi','समतल प्रवाह',7,'777',818,'सम'),
 (41574,'hi','व्याजप्रसूति',9,'323',401,'व्य'),
 (41574,'hi','कुवाद',9,'323',401,'कव'),
@@ -236895,7 +236781,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41733,'hi','समसंकेत रेडियो परास बीकन',7,'650',691,'सम'),
 (41734,'hi','समसंकेत जोन',7,'650',691,'सम'),
 (41734,'hi','द्विसकेत जोन',7,'650',691,'द्व'),
-(41735,'hi','तुल्य बालू रुक्षता',7,'651',692,'तल'),
 (41736,'hi','विश्वव्यापी प्रतिरूप',10,'1364',656,'वश'),
 (41736,'hi','सावेभोम प्रतिरूप',10,'1364',656,'सव'),
 (41737,'hi','ककड़ा. कर्कट',7,'443',484,'कक'),
@@ -237167,7 +237052,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (41951,'hi','भांडागा र्‌ पूजन-चोकी',9,'327',405,'भड'),
 (41952,'hi','प्रत्ययपत',9,'327',405,'प्र'),
 (41953,'hi','प्रत्ययपत्र-समारोह्‌',9,'327',405,'प्र'),
-(41954,'hi','प्रत्ययपत्र-समिति',9,'327',405,'प्र'),
 (41955,'hi','प्रत्ययपत्न-समिति',12,'17',23,'प्र'),
 (41956,'hi','विश्वसनीयता',9,'327',405,'वश'),
 (41957,'hi','साख',9,'327',405,'सख'),
@@ -237481,7 +237365,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (42174,'hi','मुद्रिका उपास्थि',3,'23',42,'मद'),
 (42175,'hi','शब्द-प्रपंच',9,'221',297,'शब'),
 (42176,'hi','क्रीगी क्रियाविधि',7,'448',489,'क्र'),
-(42177,'hi','एपिथिल्ट',8,NULL,309,'एप'),
 (42178,'hi','प्रयोजन',10,'819',109,'प्र'),
 (42179,'hi','''पर्यवेक्षक अध्यापक',9,'332',410,'पर'),
 (42180,'hi','अपराध',9,'329',407,'अप'),
@@ -237629,7 +237512,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (42305,'hi','अतिछिन्नकोर',7,'448',489,'अत'),
 (42306,'hi','आइी-तिरछी रेखा',7,'448',489,'आइ'),
 (42307,'hi','आड़ा-तिरछा चित्रण',9,'331',409,'आड'),
-(42308,'hi','क्रिसक्रॉस प्रतिसत',7,'448',489,'क्र'),
 (42309,'hi','ग्राडा-तिरछा नमूना',9,'331',409,'ग्र'),
 (42310,'hi','आडी-तिरछी धारा',7,'448',489,'आड'),
 (42311,'hi','क्रिस्टा स्टैटिका',7,'449',490,'क्र'),
@@ -237776,7 +237658,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (42437,'hi','क्रांतिक कंठ व्यास',6,'34',45,'क्र'),
 (42438,'hi','क्रांतिक बल-आघूर्ण',7,'450',491,'क्र'),
 (42439,'hi','क्रांतिक मान',7,'450',491,'क्र'),
-(42440,'hi','क्रांतिक वेग',7,'450',491,'क्र'),
 (42441,'hi','क्रांतिक वेग',6,'34',45,'क्र'),
 (42442,'hi','क्रांतिक वोल्टता',7,'450',491,'क्र'),
 (42443,'hi','क्रांतिक वोल्टता वक्र',7,'450',491,'क्र'),
@@ -237891,7 +237772,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (42535,'hi','फसल प्रणाली',5,'9',31,'फस'),
 (42536,'hi','शस्य-ऋतु-सहसंबंध',7,'451',492,'शस'),
 (42537,'hi','कोफ्ता',7,'451',492,'कफ'),
-(42538,'hi','अपधर्षी ज्वलन प्रभाव',6,'50',61,'अप'),
 (42539,'hi','काट देना',9,'333',411,'कट'),
 (42540,'hi','मुष्टिकाकार क्रूस',10,'981',273,'मष'),
 (42541,'hi','स्वस्तिक',9,'571',655,'स्व'),
@@ -237959,7 +237839,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (42600,'hi','एकांतर रंजन',9,'334',412,'एक');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (42601,'hi','विनिमयी शिक्षा',9,'334',412,'वन'),
-(42602,'hi','प्रति लोच',7,'452',493,'प्र'),
 (42603,'hi','प्रतिलोच',9,'334',412,'प्र'),
 (42604,'hi','मांग प्रतिलोच',9,'334',412,'मग'),
 (42605,'hi','पूर्ति प्रतिलोच',9,'334',412,'पर'),
@@ -238307,7 +238186,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (42886,'hi','क़ॉजल करना',7,'455',496,'कज'),
 (42887,'hi','सूक्ष्मप्राणी लघुजीवपरागित लघुजीवभीर',8,NULL,161,'सक'),
 (42888,'hi','सूक्ष्मप्राणी लघुजीवपरागित लघुजीवभीर',8,NULL,161,'सक'),
-(42889,'hi','त्रुटिपूर्ण लब्धि',6,'50',61,'त्र'),
 (42890,'hi','सीआरटी',2,'98',122,'सआ'),
 (42891,'hi','सीआरटी (कैथोड रे ट्यूब)',2,'98',122,'सआ'),
 (42892,'hi','कू',7,'455',496,NULL),
@@ -238955,7 +238833,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (43427,'hi','कफू',7,'463',504,'कफ'),
 (43428,'hi','मुद्रा गुट',9,'342',420,'मद'),
 (43428,'hi','करेन्सी गुट',9,'342',420,'कर'),
-(43429,'hi','भाषा-संस्कार',3,'33',52,'भष'),
 (43430,'hi','कोजी',7,'443',484,'कज'),
 (43430,'hi','संचार क्षेत्र सूचक',7,'443',484,'सच'),
 (43431,'hi','कुइकुइल्को',9,'337',415,'कइ'),
@@ -238972,7 +238849,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (43439,'hi','कूल-ड-सैक अंध कोश',7,'463',504,'कल'),
 (43440,'hi','कूल-इ-सैक सड़क',7,'463',504,'कल'),
 (43441,'hi','त्वक धमनी',7,'470',511,'त्व'),
-(43442,'hi','त्वक श्‍वरान',7,'470',511,'त्व'),
 (43443,'hi','कयूलिऑलस',7,'463',504,'कय'),
 (43444,'hi','क्यूलेक्स',7,'463',504,'क्य'),
 (43445,'hi','कयूलेक्स पिपिएन्स',7,'463',504,'कय'),
@@ -239452,7 +239328,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (43860,'hi','ताम्रमय',7,'466',507,'तम'),
 (43860,'hi','क्यूप्रस',7,'466',507,'क्य'),
 (43861,'hi','क्यूप्रा क्लोराइड',7,'466',507,'क्य'),
-(43862,'hi','क्यूप्रस-बयूप्री संतुलन',7,'466',507,'क्य'),
 (43863,'hi','कयूप्रम',7,'466',507,'कय'),
 (43864,'hi','प्यालिका',7,'466',507,'प्य'),
 (43865,'hi','प्यालिकार',7,'466',507,'प्य'),
@@ -239752,7 +239627,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (44099,'hi','बक्रशिरायुकत',7,'469',510,'बक'),
 (44100,'hi','वक्रटंती',7,'469',510,'वक');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
-(44101,'hi','वक़रेखी निर्देशांक',7,'469',510,'वक'),
 (44102,'hi','वक्ररखी भ्रंश',7,'469',510,'वक'),
 (44103,'hi','वक्ररेखी',9,'344',422,'वक'),
 (44103,'hi','वक्ररेखीय',9,'344',422,'वक'),
@@ -240106,9 +239980,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (44376,'hi','वो वोकसन अंक समुद्री',8,NULL,1032,'वव'),
 (44377,'hi','वो वोकसन अंक समुद्री',8,NULL,1032,'वव'),
 (44378,'hi','वो वोकसन अंक समुद्री',8,NULL,1032,'वव'),
-(44379,'hi','व्याख्यात्मक ज्ञापन',9,'494',576,'व्य'),
-(44379,'hi','व्याख्यात्मक स्मारकपत्न',9,'494',576,'व्य'),
-(44380,'hi','विस्तार विभंग',7,'678',719,'वस'),
 (44381,'hi','सायमेलाइड',7,'472',513,'सय'),
 (44382,'hi','सायमोडस',7,'472',513,'सय'),
 (44383,'hi','साइऐमस',7,'472',513,'सइ'),
@@ -240384,7 +240255,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (44610,'hi','चक्रवात',7,'475',516,'चक'),
 (44611,'hi','चक्रवात',6,'35',46,'चक'),
 (44612,'hi','तलघर',9,'347',425,'तल'),
-(44613,'hi','अपकन्ट्री संग्राहित्र',7,'475',516,'अप'),
 (44614,'hi','चक्रवात गर्तिका',6,'35',46,'चक'),
 (44615,'hi','चक्रवात धूल संचयित्र',7,'475',516,'चक'),
 (44616,'hi','चक्रवात पृथक्कारित्र',7,'475',516,'चक'),
@@ -243482,7 +243352,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (47231,'hi','विगैसन कंप',7,'496',537,'वग'),
 (47232,'hi','स्वचालित (चुम्बकीय) विक्षेत्रक',7,'496',537,'स्व'),
 (47233,'hi','(चुम्बकीय) विक्षेत्रण कुंडली',7,'497',538,'चम'),
-(47234,'hi','अपभ्रष्ट',6,'38',49,'अप'),
 (47235,'hi','डेगेनर सूचक',7,'497',538,'डग'),
 (47236,'hi','अपकभ्रष्टता',7,'497',538,'अप'),
 (47236,'hi','अपहास',7,'497',538,'अप'),
@@ -244073,7 +243942,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (47719,'hi','डेल्टा झील',7,'501',542,'डल'),
 (47720,'hi','डेल्टा सलेख',7,'501',542,'डल'),
 (47721,'hi','डल्टा सुमेलित प्रतिबाधा ऐन्टना',7,'501',542,'डल'),
-(47722,'hi','डेल्टा सुमेलन',7,'501',542,'डल'),
 (47723,'hi','डेल्टा धातु',7,'501',542,'डल'),
 (47724,'hi','माडुलन',1,'39',51,'मड'),
 (47725,'hi','मॉडुलन',2,'113',137,'मड'),
@@ -244357,7 +244225,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (47958,'hi','पिशाचपूजक',9,'368',446,'पश'),
 (47959,'hi','पिशाचपूजा',9,'368',446,'पश'),
 (47960,'hi','प्रेत भी ति',9,'368',446,'प्र'),
-(47961,'hi','निदर्शक वाक्यांश',9,'369',447,'नद'),
 (47962,'hi','निरूपण करना प्रमाण देना निदर्शन करना',7,'503',544,'नर'),
 (47963,'hi','निरूपण करना प्रमाण देना निदर्शन करना',7,'503',544,'नर'),
 (47964,'hi','प्रदर्शित आवश्यकता',9,'368',446,'प्र'),
@@ -245526,7 +245393,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (48923,'hi','जल शुष्कन',7,'511',552,'जल'),
 (48924,'hi','शुष्कन संकोणाश्म',7,'511',552,'शष'),
 (48925,'hi','जलशोपित्र',7,'511',552,'जल'),
-(48926,'hi','शुष्कन विदर',7,'511',552,'शष'),
 (48927,'hi','जलशोषपिन्र प्याली अभीष्ट अभीष्ट शू',7,'511',552,'जल'),
 (48928,'hi','जलशोषपिन्र प्याली अभीष्ट अभीष्ट शू',7,'511',552,'जल'),
 (48929,'hi','निर्जलीकरण वांछित ग्रंथसूची',9,'377',455,'नर'),
@@ -246692,7 +246558,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (49905,'hi','अपोहक प्रतिचुंबकीय',6,'40',51,'अप'),
 (49906,'hi','प्रतिचुंबकीय संशोधनांक',7,'519',560,'प्र'),
 (49907,'hi','प्रतिचुंबकीय आघूर्ण',7,'519',560,'प्र'),
-(49908,'hi','प्रतिचुंबकीय परिरक्षण',6,'40',51,'प्र'),
 (49909,'hi','प्रतिचुंबकीय परिरक्षण',7,'519',560,'प्र'),
 (49910,'hi','प्रतिचुंबकीय पदार्थ',6,'40',51,'प्र'),
 (49911,'hi','प्रतिचुंबकीय प्रवृत्ति',7,'519',560,'प्र'),
@@ -248911,7 +248776,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (51859,'hi','दिशा निर्धारण',7,'543',584,'दश'),
 (51861,'hi','दिक सख्या',7,'543',584,'दक'),
 (51862,'hi','दिक सख्या',7,'543',584,'दक'),
-(51863,'hi','सहज चुम्बकन दिशा',7,'543',584,'सह'),
 (51864,'hi','नेट सर्पण दिशा',7,'543',584,'नट'),
 (51865,'hi','प्रक्षेपण दिशा',7,'543',584,'प्र'),
 (51866,'hi','प्रक्षेपण दिशा',7,'543',584,'प्र'),
@@ -248995,7 +248859,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (51938,'hi','स्वतापित वाल्व',7,'543',584,'स्व'),
 (51938,'hi','प्रत्यक्ष तप्त वाल्व',7,'543',584,'प्र'),
 (51939,'hi','अनुलोम अनपघटनीय',7,'543',584,'अन'),
-(51940,'hi','अनुलोम प्रश्षपी',7,'543',584,'अन'),
 (51941,'hi','अनुक्रमानुपात',7,'543',584,'अन'),
 (51942,'hi','अनुक्रमानुपाती होना',7,'543',584,'अन'),
 (51943,'hi','डाइरेवटरीकालीन',9,'394',472,'डइ'),
@@ -249056,8 +248919,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (51989,'hi','सीधी प्राप्त ध्वनि तरंग',7,'544',585,'सध'),
 (51990,'hi','प्रत्यक्ष पता',7,'541',582,'प्र'),
 (51990,'hi','प्राथमिक पता',7,'541',582,'प्र'),
-(51991,'hi','उच्चिष्ठ की दिशा',7,'543',584,'उच'),
-(51992,'hi','अनुलोम अपप्रटनीय',7,'543',584,'अन'),
 (51993,'hi','विलापगीत दिरहम',9,'395',473,'वल'),
 (51994,'hi','विलापगीत दिरहम',9,'395',473,'वल'),
 (51995,'hi','उभयनासापुट उद्दीपन',9,'395',473,'उभ'),
@@ -249482,8 +249343,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (52332,'hi','अव्यवट्त लाइन',7,'548',589,'अव'),
 (52333,'hi','निरभियोजन',7,'548',589,'नर'),
 (52334,'hi','द्वियाह्यदली',7,'548',589,'द्व'),
-(52335,'hi','विविकतकर फलन',7,'548',589,'वव'),
-(52336,'hi','विवेचक परीक्षण',7,'548',589,'वव'),
 (52337,'hi','अवखंडन',7,'548',589,'अव'),
 (52338,'hi','अवखंडन ऊर्जा',7,'548',589,'अव'),
 (52339,'hi','छद्‌म वाक्‌',4,'62',87,'छद'),
@@ -251701,14 +251560,11 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (54134,'hi','बिन्दुकित चित्राम',7,'565',606,'बन'),
 (54135,'hi','बिंदु चित्राम',6,'43',54,'बद'),
 (54136,'hi','मैट्रिक्स मुद्रित',1,'45',57,'मट'),
-(54137,'hi','बिन्दु-गुणनफल',7,'565',606,'बन'),
-(54137,'hi','अदिश गुणनफल',7,'565',606,'अद'),
 (54138,'hi','बिन्दु-चलनी',7,'565',606,'बन'),
 (54138,'hi','बिन्दु छादन',7,'565',606,'बन'),
 (54139,'hi','बिन्दु अनुक्रमी रंगीन दूरदर्शन',7,'565',606,'बन'),
 (54140,'hi','बिंदु अनुक्रमिक रंगीन टेलीविजन',6,'43',54,'बद'),
 (54141,'hi','बिन्दु अनुक्रमिक तंत्र',7,'565',606,'बन'),
-(54142,'hi','बिन्दु चित्र',7,'565',606,'बन'),
 (54143,'hi','बिन्दु संधान',7,'565',606,'बन'),
 (54144,'hi','डी. आ. टी. जी (डाइ औऑर्था-टॉलिल ग्वानिडीन)',7,'564',605,'डआ'),
 (54145,'hi','बिन्दु छैनी डोथिडिएलीज',7,'564',605,'बन'),
@@ -254551,7 +254407,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (56515,'hi','कनखजूरा',9,'434',512,'कन'),
 (56516,'hi','सर्चलाइटन',8,NULL,649,'सर'),
 (56516,'hi','खोज प्रदीपन',8,NULL,649,'खज'),
-(56517,'hi','प्रमुर्ख उंददीपेंक',7,'279',320,'प्र'),
 (56518,'hi','मालवहून-योग्यता',9,'188',264,'मल'),
 (56519,'hi','अलं',9,'433',511,'अल'),
 (56520,'hi','अलेपद',9,'433',511,'अल'),
@@ -254623,7 +254478,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (56573,'hi','कर्ण कुंडल',9,'434',512,'कर'),
 (56573,'hi','कर्णपूरिका',9,'434',512,'कर'),
 (56574,'hi','फलबीजाणुधानी',7,'282',323,'फल'),
-(56575,'hi','अर्जित समंक',7,'588',629,'अर'),
 (56576,'hi','शीषं पार्श्वं',9,'434',512,'शष'),
 (56577,'hi','पृथ्वी',9,'434',512,'पथ'),
 (56577,'hi','भू मिट्टी',9,'434',512,'भम'),
@@ -254685,7 +254539,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (56624,'hi','भू-वक़्रता',7,'589',630,'भव'),
 (56625,'hi','भूमध्यरेखीय समतल',6,'46',57,'भम'),
 (56626,'hi','भू-लक्षण',7,'589',630,'भल'),
-(56627,'hi','भू-क्रोड',7,'589',630,'भक'),
 (56628,'hi','पृथ्वी दर',7,'589',630,'पथ'),
 (56629,'hi','भूपृष्ठ',7,'589',630,'भप'),
 (56629,'hi','धरातल',7,'589',630,'धर'),
@@ -256336,7 +256189,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (58046,'hi','शत्रुता कार्य',9,'20',94,'शत'),
 (58047,'hi','व्हाइटिंग',8,NULL,1023,'व्ह'),
 (58048,'hi','सरल कवकमूल',7,'601',642,'सर'),
-(58049,'hi','आइन्सटाइन नियम',6,'46',57,'आइ'),
 (58050,'hi','आइन्स्टाइन स्मोलुचोव्स्की',7,'602',643,'आइ');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (58051,'hi','आइन्स्टाइन-गुणाक',7,'601',642,'आइ'),
@@ -256995,7 +256847,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (58616,'hi','_विदयुत्‌-अपपटयी परिष्करण',7,'610',651,'वद'),
 (58617,'hi','विद्युतू-अपपडनी टंकी',7,'610',651,'वद'),
 (58618,'hi','दिचुदशी मकेप्टन एकरे',7,'610',651,'दच'),
-(58619,'hi','विद्युत-चुम्बकीय विभव',7,'611',652,'वद'),
 (58620,'hi','विद्युत चुंबक',6,'47',58,'वद'),
 (58621,'hi','विधुत्‌-चुम्बकीय',7,'611',652,'वध'),
 (58622,'hi','विधुत्‌-चुम्बकीय',7,'611',652,'वध'),
@@ -257303,7 +257154,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (58902,'hi','इलेक्ट्रानिकतः नियंत्रित धारा',7,'613',654,'इल'),
 (58903,'hi','इलेक्ट्रॉनिकी',2,'142',166,'इल'),
 (58904,'hi','इलेक्ट्रॉनिकी',7,'615',656,'इल'),
-(58905,'hi','इल्लेक्ट्रॉनी धुवणता',7,'615',656,'इल'),
 (58906,'hi','इलेक्ट्रॉनस्नेही',7,'617',658,'इल'),
 (58907,'hi','इलेक्ट्रॉनस्नेही',7,'617',658,'इल'),
 (58908,'hi','इलेक्ट्रॉनस्नेही आक्रमण',7,'617',658,'इल'),
@@ -257423,13 +257273,9 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (59008,'hi','दातव्य निगम',9,NULL,527,'दत'),
 (59009,'hi','दातव्य निगम',9,NULL,527,'दत'),
 (59010,'hi','विद्युतित भस्म मेघ',7,'608',649,'वद'),
-(59011,'hi','वैद्युत संवर्ध',7,'608',649,'वद'),
-(59011,'hi','वैद्युत संवर्धन',7,'608',649,'वद'),
-(59012,'hi','विद्युत-रासायनिक अभिलेखन',7,'608',649,'वद'),
 (59013,'hi','विद्युत-रसायनज्ञ',7,'608',649,'वद'),
 (59014,'hi','वैद्युत रंजन',7,'608',649,'वद'),
 (59015,'hi','वैद्युत निक्षेपण प्रक्रम',7,'609',650,'वद'),
-(59016,'hi','विधुत-अपपटची दिवन का दाब',7,'610',651,'वध'),
 (59017,'hi','चारुता',9,NULL,527,'चर'),
 (59017,'hi','चारुत्व',9,NULL,527,'चर'),
 (59018,'hi','लालित्य',7,'618',659,'लल'),
@@ -259319,7 +259165,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (60554,'hi','वचनबद्धता कारये',9,'463',543,'वच'),
 (60555,'hi','कार्य डायरी',9,'463',543,'कर'),
 (60556,'hi','ऐंजल्स का उपभोग नियम',9,'463',543,'ऐज'),
-(60558,'hi','श्रभियांत्रिकी स्नातक ग्रायुविज्ञान तथा शल्य',9,'116',192,'श्र'),
 (60559,'hi','इजन',7,'635',676,'इज'),
 (60560,'hi','इजन',7,'635',676,'इज'),
 (60561,'hi','इंजन',9,'463',543,'इज'),
@@ -259952,7 +259797,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (61085,'hi','उष:पापाण उपकरण',9,'467',547,'उष'),
 (61086,'hi','उषःपापाणकाल',9,'467',547,'उष'),
 (61086,'hi','इयोलिथिक रि काल',9,'467',547,'इय'),
-(61087,'hi','दस्तावेज़ मिलान',9,'243',319,'दस'),
 (61088,'hi','वायुगति',7,'640',681,'वय'),
 (61089,'hi','शंखाभ',7,'396',437,'शख'),
 (61089,'hi','कॉन्काइड',7,'396',437,'कन'),
@@ -259977,7 +259821,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (61108,'hi','अल्पकालिक पंजी',9,'467',547,'अल'),
 (61108,'hi','इयोथोला',9,'467',547,'इय'),
 (61109,'hi','इओटिटैनॉप्स',7,'640',681,'इओ'),
-(61111,'hi','प्रतितदात्मीकरण',9,'320',398,'प्र'),
 (61112,'hi','कक्षांगपार्श्व',7,'443',484,'कक'),
 (61113,'hi','पूर्वपुराजीवी',7,'640',681,'पर'),
 (61114,'hi','उपः जीवन काल द्विरुक्ति',9,'467',547,'उप'),
@@ -260601,7 +260444,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (61634,'hi','समातराली वक्र',7,'648',689,'सम'),
 (61635,'hi','समदूरस्थ बेलनी प्रक्षेप ळे',7,'648',689,'सम'),
 (61636,'hi','समदूरस्थ बेलनी प्रक्षेप ळे',7,'648',689,'सम'),
-(61637,'hi','प्रक्षेप',7,'649',690,'प्र'),
 (61638,'hi','समलक्ष्यकता',9,'471',551,'सम'),
 (61639,'hi','समरूप',7,'649',690,'सम'),
 (61640,'hi','समरूप (व्यंजक)',9,'471',551,'सम'),
@@ -260892,7 +260734,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (61885,'hi','उच्छित',7,'652',693,'उच'),
 (61886,'hi','ऊर्ध्वशीर्घकारी नेत्रिका',7,'652',693,'ऊर'),
 (61887,'hi','उद्घर्षण',6,'50',61,'उद'),
-(61888,'hi','ऋणदाता राष्ट',7,'446',487,'ऋण'),
 (61889,'hi','सिमसिमाना',7,'446',487,'सम'),
 (61890,'hi','संकरी खाड़ी',7,'446',487,'सक'),
 (61890,'hi','निवेशिका',7,'446',487,'नव'),
@@ -260923,7 +260764,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (61910,'hi','शिखर-वाल्टमापी',7,'447',488,'शख'),
 (61911,'hi','क्रेस्टमोराइट',7,'447',488,'क्र'),
 (61912,'hi','क्रेस्टमाराइट',7,'447',488,'क्र'),
-(61913,'hi','चाकमप्रय',7,'447',488,'चक'),
 (61914,'hi','क्रिटोन',7,'447',488,'क्र'),
 (61915,'hi','परिन्यूक्लीय इलेक्टान',7,'336',377,'पर'),
 (61916,'hi','अर्ग',7,'652',693,'अर'),
@@ -261017,7 +260857,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (61993,'hi','जल्प',9,'473',553,'जल'),
 (61994,'hi','क्रिस्टोबेलाइट',7,'449',490,'क्र'),
 (61995,'hi','क्रिथमीन',7,'449',490,'क्र'),
-(61996,'hi','क्रांतिक फलन',7,'449',490,'क्र'),
 (61997,'hi','इरलैंग',1,'50',62,'इर'),
 (61998,'hi','अलगि-सूत्र',7,'653',694,'अल'),
 (61999,'hi','स्वानुभूति',9,'473',553,'स्व'),
@@ -261041,8 +260880,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (62013,'hi','अपरदनीय भूमि',7,'654',695,'अप'),
 (62014,'hi','कामोद्दीपक स्थान',9,'473',553,'कम'),
 (62015,'hi','क्रोम्फडोइट',7,'451',492,'क्र'),
-(62016,'hi','फसल कटाई प्रयाग',7,'451',492,'फस'),
-(62016,'hi','शस्य कर्तन प्रयोग',7,'451',492,'शस'),
 (62017,'hi','क्रोज',7,'451',492,'क्र'),
 (62017,'hi','हिमजगस्वर',7,'451',492,'हम'),
 (62018,'hi','जिजीविषा',9,'473',553,'जज'),
@@ -261225,13 +261062,11 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (62175,'hi','कृषिदांस',10,'1173',465,'कष'),
 (62175,'hi','खिदमती',10,'1173',465,'खद'),
 (62175,'hi','दास',10,'1173',465,'दस'),
-(62176,'hi','संस्कृति',9,'474',554,'सस'),
 (62177,'hi','आर्थेफोस्फोरिक असल',8,NULL,314,'आर'),
 (62178,'hi','लंबकोणीय वक़रेखी निर्देशांक',8,NULL,312,'लब'),
 (62179,'hi','लज्जा-अरुण',7,'655',696,'लज'),
 (62180,'hi','एरूबेसाइट',7,'655',696,'एर'),
 (62181,'hi','ईरुसिक अम्ल',7,'655',696,'ईर'),
-(62182,'hi','झल्लीरूप डिम्भक',7,'655',696,'झल'),
 (62183,'hi','विस्फोट वमन',7,'655',696,'वस'),
 (62184,'hi','उटभदी',7,'655',696,'उट'),
 (62185,'hi','अतिवलित',7,'456',497,'अत'),
@@ -261258,7 +261093,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (62205,'hi','क्राइओकोनाइट अपश्षरणावशेप',7,'457',498,'क्र'),
 (62205,'hi','क़राइओकोनाइट अपक्षरण',7,'457',498,'कर'),
 (62206,'hi','क्राइओकोनाइट पटटी',7,'457',498,'क्र'),
-(62207,'hi','निम्नतापिकी',6,'34',45,'नम'),
 (62208,'hi','क्राइयाग्लावूलिन',7,'457',498,'क्र'),
 (62209,'hi','हिम हाइडेट',7,'457',498,'हम'),
 (62209,'hi','क्राडयोहाइड़ेट',7,'457',498,'क्र'),
@@ -261277,7 +261111,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (62219,'hi','हिमांक मापन',7,'457',498,'हम'),
 (62220,'hi','क़ायोटॉन',7,'457',498,'कय'),
 (62220,'hi','निम्नतापी स्विच',7,'457',498,'नम'),
-(62221,'hi','गापक जाति',7,'457',498,'गप'),
 (62222,'hi','गूढ़फलिका',7,'457',498,'गढ'),
 (62222,'hi','क्रिप्टोकार्प',7,'457',498,'क्र'),
 (62223,'hi','गूढ़जाति',7,'458',499,'गढ'),
@@ -261965,7 +261798,7 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (62796,'hi','यूजेनीज',7,'662',703,'यज'),
 (62797,'hi','सुजननिकी',7,'662',703,'सज'),
 (62797,'hi','सुजननविज्ञान',7,'662',703,'सज'),
-(62798,'hi','भाषा-संस्कार',4,'71',96,'भष'),
+(62798,'hi','भाषा-संस्कार',3,'33',52,'भष'),
 (62799,'hi','युजिनॉल',7,'662',703,'यज'),
 (62800,'hi','सुअपघटनीय',7,'662',703,'सअ'),
 (62801,'hi','केन्द्रीभूअभिनति',7,'662',703,'कन'),
@@ -262257,11 +262090,7 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (63017,'hi','सुपोषी जल',7,'666',707,'सप'),
 (63018,'hi','सुपोषण',7,'666',707,'सप'),
 (63019,'hi','यूट्रॉपिक श्रेणी',7,'666',707,'यट'),
-(63020,'hi','सुपोषण',7,'666',707,'सप'),
-(63020,'hi','यूट्रॉफी',7,'666',707,'यट'),
 (63021,'hi','सकल प्रसूप',7,'666',707,'सक'),
-(63022,'hi','पर्यावरणी चालन',9,'467',547,'पर'),
-(63022,'hi','पर्यावरणी हेरफेर',9,'467',547,'पर'),
 (63023,'hi','यूविट्रेन',7,'666',707,'यव'),
 (63024,'hi','यूक्सेनाइट कृष्ण शैल.संलक्षणी यूजोनोसोमा',7,'666',707,'यक'),
 (63025,'hi','निर्वातित अवकाश',7,'666',707,'नर'),
@@ -263170,7 +262999,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (63753,'hi','प्रोत्साहार्थक संमावनार्थक',4,'72',97,'प्र'),
 (63754,'hi','उद्बोधक वृत्ति',3,'33',52,'उद'),
 (63755,'hi','अनावृत मोनेडनाक',7,'671',712,'अन'),
-(63756,'hi','दूरश्रावी लाउडस्पीकर',7,'678',719,'दर'),
 (63757,'hi','अनिवार्य आवशवकती',7,'671',712,'अन'),
 (63757,'hi','अत्यावश्यकता',7,'671',712,'अत'),
 (63758,'hi','निर्मम क्षेत्र',6,'51',62,'नर'),
@@ -264497,7 +264325,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (64836,'hi','पार्थिवेतर उद्भव',7,'682',723,'पर'),
 (64836,'hi','भौमेतर उद्भव',7,'682',723,'भम'),
 (64837,'hi','वृत्तेतरता',3,'35',54,'वत'),
-(64838,'hi','बहिरंग अभिप्रे रणा',9,'502',584,'बह'),
 (64839,'hi','बाहू य कारण',9,'502',584,'बह'),
 (64840,'hi','बाह्य उच्चावच प्रेरण',7,'682',723,'बह'),
 (64841,'hi','बाह्य व्यष्टि',7,'682',723,'बह'),
@@ -264729,7 +264556,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (65030,'hi','अक्षिका पिन',9,'504',586,'अक'),
 (65031,'hi','आइलेट लगाना',9,'504',586,'आइ'),
 (65031,'hi','छल्ला लगाना',9,'504',586,'छल'),
-(65032,'hi','चक्रीय वीजावली',7,'473',514,'चक'),
 (65033,'hi','चक्रिक विन्यास',7,'473',514,'चक'),
 (65034,'hi','चक ब्रोमॉनियम आयन',7,'473',514,'चक'),
 (65035,'hi','चक्रीय अनुक्रम',7,'474',515,'चक'),
@@ -264783,7 +264609,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (65070,'hi','F-बंटन',7,'695',736,'बट'),
 (65071,'hi','पिरामिड का छिन्नक गोले का छिन्नक क्षुपायमान',7,'755',796,'पर'),
 (65072,'hi','पिरामिड का छिन्नक गोले का छिन्नक क्षुपायमान',7,'755',796,'पर'),
-(65073,'hi','निश्चर',7,'712',753,'नश'),
 (65074,'hi','F-परत',7,'722',763,'पर'),
 (65074,'hi','F-संस्तर',7,'722',763,'सस'),
 (65075,'hi','F-परत',7,'722',763,'पर'),
@@ -266488,7 +266313,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (66458,'hi','फेनेस्टेला',7,'698',739,'फन'),
 (66459,'hi','गवाक्ष',7,'698',739,'गव'),
 (66460,'hi','गवाक्ष',7,'698',739,'गव'),
-(66461,'hi','कर्णावर्त गवाक्ष',7,'698',739,'कर'),
 (66462,'hi','अंडाकार गवाक्ष',7,'698',739,'अड'),
 (66462,'hi','फेनेस्ट्रा ओवेलिस',7,'698',739,'फन'),
 (66463,'hi','वर्तुल गवाक्ष',7,'698',739,'वर'),
@@ -266651,7 +266475,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (66605,'hi','फेरो ऐल्युमिनियम',7,'700',741,'फर'),
 (66606,'hi','''फेरो-कार्बन',7,'700',741,'फर'),
 (66607,'hi','फेरो-क्रोम',7,'700',741,'फर'),
-(66608,'hi','फेरो-कंक्रीट',7,'700',741,'फर'),
 (66609,'hi','फेरो-सायनिक',7,'700',741,'फर'),
 (66610,'hi','फेरो-सायनाइड',7,'700',741,'फर'),
 (66611,'hi','फेरो-सायनोजन',7,'700',741,'फर'),
@@ -267666,7 +267489,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (67485,'hi','फिल्मकारी यौगिक',6,'53',64,'फल'),
 (67486,'hi','फिल्म फ्रेम',1,'54',66,'फल'),
 (67487,'hi','फिल्म फ्रेम',2,'154',178,'फल'),
-(67488,'hi','फिल्म पटलित कागज',7,'708',749,'फल'),
 (67489,'hi','फिल्म प्रस्तुतकता',9,'525',607,'फल'),
 (67490,'hi','फिल्म संस्करण',9,'525',607,'फल'),
 (67491,'hi','फिल्म कार्यशाला',9,'525',607,'फल'),
@@ -267965,8 +267787,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (67717,'hi','सूक्ष्म सर्पण',7,'710',751,'सक'),
 (67718,'hi','फ़िच',7,'709',750,'फच'),
 (67718,'hi','कुलिंग',7,'709',750,'कल'),
-(67719,'hi','फिन्च आई प्राबल्य अनुबंध',7,'709',750,'फन'),
-(67720,'hi','तनुतानुपात',7,'710',751,'तन'),
 (67721,'hi','फाइन्स वर्ना',7,'710',751,'फइ'),
 (67721,'hi','सूक्ष्मक ज्वालक',7,'710',751,'सक'),
 (67722,'hi','प्राप्त वस्तु',9,'528',610,'प्र'),
@@ -269821,7 +269641,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (69277,'hi','पादप समृहिका',7,'726',767,'पद'),
 (69278,'hi','पुष्पी',7,'726',767,'पष'),
 (69279,'hi','फ्लोरी वितरण',6,'56',67,'फ्ल'),
-(69280,'hi','फलोरी-व्यंजक',7,'726',767,'फल'),
 (69281,'hi','फ्लास फेरई',7,'726',767,'फ्ल'),
 (69282,'hi','पुष्पाभिका',7,'726',767,'पष'),
 (69283,'hi','पुष्पक',7,'726',767,'पष'),
@@ -270150,8 +269969,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (69579,'hi','नालीयुक्त',9,'541',623,'नल'),
 (69580,'hi','नालीयुक्‍त क्रोड',9,'541',623,'नल'),
 (69581,'hi','बहुछिन्न स्पेक्ट्प',7,'730',771,'बह'),
-(69582,'hi','फ्लटर आवृत्ति',6,'57',68,'फ्ल'),
-(69583,'hi','फ्लटर स्थायित्व निर्धारक',6,'57',68,'फ्ल'),
 (69584,'hi','फ्लूटत',9,'541',623,'फ्ल'),
 (69584,'hi','नाली श्रलंकरण',9,'541',623,'नल'),
 (69585,'hi','छातिलन फ्लूटन',7,'730',771,'छत'),
@@ -271908,7 +271725,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (71056,'hi','फोर्डी नियर मशीन',9,'554',636,'फर'),
 (71057,'hi','फूरड़िनियर तार',7,'742',783,'फर'),
 (71058,'hi','चतुस्सारणी',9,'554',636,'चत'),
-(71059,'hi','फूरिये-विश्लेषण',7,'742',783,'फर'),
 (71060,'hi','फोरियर विश्लेषण',2,'160',184,'फर'),
 (71061,'hi','फूरिये-कोज्या सूत्र',7,'742',783,'फर'),
 (71062,'hi','फूरिये-कोज्या रूपान्तर',7,'742',783,'फर'),
@@ -271980,7 +271796,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (71123,'hi','भिन्न',7,'744',785,'भन'),
 (71124,'hi','दूषितानुपात',7,'744',785,'दष'),
 (71125,'hi','दूषितानुपात प्रतिदर्श प्रभाज',7,'744',785,'दष'),
-(71126,'hi','प्रशाजी अवक्षेपण',7,'744',785,'प्र'),
 (71127,'hi','भिन्नात्मक',7,'744',785,'भन'),
 (71128,'hi','अपूर्ण संख्यावाचक',4,'81',106,'अप'),
 (71129,'hi','भिन्नात्मक',7,'744',785,'भन'),
@@ -274989,7 +274804,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (73613,'hi','गेज क्षेत्र',7,'773',814,'गज'),
 (73614,'hi','प्रमापी निश्चरता',7,'773',814,'प्र'),
 (73615,'hi','प्रमापी निश्चर समीकरण',7,'773',814,'प्र'),
-(73616,'hi','प्रमाप लंबाई',6,'62',73,'प्र'),
 (73617,'hi','तार-प्रमाप',9,'572',656,'तर'),
 (73617,'hi','तार गेज',9,'572',656,'तर'),
 (73618,'hi','प्रमापित चापं',9,'572',656,'प्र'),
@@ -275165,7 +274979,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (73766,'hi','जेलफिशेराइट',7,'775',816,'जल'),
 (73767,'hi','जिलीडियम',7,'775',816,'जल'),
 (73768,'hi','जेलिग्नाइट',7,'775',816,'जल'),
-(73769,'hi','जेती सूचकांक',7,'775',816,'जत'),
 (73770,'hi','तुषार भूमि',7,'775',816,'तष'),
 (73770,'hi','जेलिसॉल',7,'775',816,'जल'),
 (73771,'hi','तुषारसंवेघता',7,'775',816,'तष'),
@@ -275239,7 +275052,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (73816,'hi','कपोल कंकत-कलोम',7,'775',816,'कप'),
 (73817,'hi','कपोल कंटक',7,'775',816,'कप'),
 (73818,'hi','जेनेप',7,'775',816,'जन'),
-(73819,'hi','आनुवंशिक वाहक',7,'779',820,'आन'),
 (73820,'hi','जानडार्म (शिखर) जीन',7,'775',816,'जन'),
 (73821,'hi','सशस्त्र-पुलिस',9,'573',657,'सश'),
 (73822,'hi','लिंग',3,'39',58,'लग'),
@@ -275720,7 +275532,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (74226,'hi','चिबुक जिह विका पेशी',9,'578',662,'चब'),
 (74227,'hi','जीनिओहाइऑइड',7,'779',820,'जन'),
 (74228,'hi','जिनिस्टाइन',7,'779',820,'जन'),
-(74229,'hi','जॅनन-वलन',7,'780',821,'जन'),
 (74230,'hi','जननांगीय',9,'578',662,'जन'),
 (74230,'hi','जननांग',9,'578',662,'जन'),
 (74231,'hi','जनन अंकुर',7,'779',820,'जन'),
@@ -278889,7 +278700,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (76762,'hi','ग्रिड संचित्र',2,'169',193,'ग्र'),
 (76763,'hi','ग्रिड बंधन',7,'817',858,'ग्र'),
 (76764,'hi','ग्रिड निर्देशांक',7,'817',858,'ग्र'),
-(76765,'hi','शिइ संबँधक वलय',7,'817',858,'शइ'),
 (76766,'hi','ग्रिड धारां रव',7,'817',858,'ग्र'),
 (76767,'hi','ग्रिडयुक्त ग्रिड नमन मापी',7,'817',858,'ग्र'),
 (76768,'hi','ग्रिड क्षय',7,'817',858,'ग्र'),
@@ -279428,7 +279238,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (77219,'hi','वृदधि कारक',7,'822',863,'वद'),
 (77220,'hi','वृदधि रूप',7,'822',863,'वद'),
 (77221,'hi','वृदधि सूत्र',7,'822',863,'वद'),
-(77222,'hi','वृद्धिकर हार्मोन',7,'822',863,'वद'),
 (77223,'hi','स्वस्थाने-वृदधि-सिदधांत',7,'822',863,'स्व'),
 (77224,'hi','बृद्धि रोधक',7,'822',863,'बद'),
 (77225,'hi','वृदधि परत',7,'822',863,'वद'),
@@ -280014,7 +279823,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (77723,'hi','वासयोग्य पश्‍चभूमि',7,'830',871,'वस'),
 (77724,'hi','वासयोग्य पश्‍चभूमि',7,'830',871,'वस'),
 (77725,'hi','वासयोग्य भूमंडल',7,'830',871,'वस'),
-(77726,'hi','आवासज रूप',7,'830',871,'आव'),
 (77727,'hi','आवास',7,'830',871,'आव'),
 (77728,'hi','आवास',7,'830',871,'आव'),
 (77729,'hi','प्राकृतिक आवास',5,'18',40,'प्र'),
@@ -280188,7 +279996,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (77877,'hi','करकाछाप',7,'832',873,'कर'),
 (77878,'hi','ओला चिहन',7,'832',873,'ओल'),
 (77878,'hi','करकाचिह्न',7,'832',873,'कर'),
-(77879,'hi','प्राक्षेपिक परीक्षण मुक्त प्रक्षेप पथ',6,'13',24,'प्र'),
 (77880,'hi','रोम',7,'832',873,'रम'),
 (77880,'hi','बाल',7,'832',873,'बल'),
 (77880,'hi','केश',7,'832',873,'कश'),
@@ -281103,7 +280910,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (78648,'hi','हार्मोनिक स्वर',3,'42',61,'हर'),
 (78648,'hi','संनाद',9,'611',695,'सन'),
 (78649,'hi','गुणावृत्ति',6,'66',77,'गण'),
-(78650,'hi','हरात्मक अन्वालोप',7,'841',882,'हर'),
 (78651,'hi','सामंजस्यपूर्ण',5,'18',40,'सम'),
 (78652,'hi','समरस समायोजन टर',9,'611',695,'सम'),
 (78653,'hi','सामंजस्यपूण प्रकाय',9,'611',695,'सम'),
@@ -283532,7 +283338,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (80766,'hi','प्रहामार्गी इंजीनियर',7,'868',909,'प्र'),
 (80767,'hi','लिग्नोसेरिक अप्ल',8,NULL,42,'लग'),
 (80768,'hi','जीभिका',8,NULL,42,'जभ'),
-(80769,'hi','हिल्बर्ट-श्मिट सिद्धान्त',7,'868',909,'हल'),
 (80770,'hi','पेदल सैर',9,'623',707,'पद'),
 (80770,'hi','पदयात्रा',9,'623',707,'पद'),
 (80771,'hi','ईश्वरनिदा',9,'146',222,'ईश'),
@@ -283626,7 +283431,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (80839,'hi','हिंदी अध्यापक',9,'623',707,'हद'),
 (80840,'hi','हिदी अनुवाद',9,'623',707,'हद'),
 (80840,'hi','हिंदी रूपांतर',9,'623',707,'हद'),
-(80841,'hi','किनारा वंधी',7,'200',241,'कन'),
 (80842,'hi','बाण कारक कब्जा',7,'869',910,'बण'),
 (80842,'hi','हिंज',7,'869',910,'हज'),
 (80843,'hi','राजपथ प्रभाग',12,'32',38,'रज'),
@@ -284735,7 +284539,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (81778,'hi','समयुग्मजन',7,'880',921,'सम'),
 (81779,'hi','समयुग्मज',9,'630',714,'सम'),
 (81780,'hi','समयुग्मजता',7,'880',921,'सम'),
-(81781,'hi','अप्रतियोगी',8,NULL,248,'अप'),
 (81782,'hi','होनन',7,'881',922,'हन'),
 (81783,'hi','मधभोजी',7,'881',922,'मध'),
 (81784,'hi','शाणाश्म',7,'881',922,'शण'),
@@ -284769,7 +284572,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (81803,'hi','छिद्रालकृत भित्ति',9,'630',714,'छद'),
 (81803,'hi','जालीदार दीवार',9,'630',714,'जल'),
 (81804,'hi','कूपिकामय',7,'881',922,'कप'),
-(81805,'hi','करंड अभिविन्यास',7,'881',922,'कर'),
 (81806,'hi','हागहा रशम',7,'881',922,'हग'),
 (81807,'hi','हांगकांग',7,'881',922,'हग'),
 (81808,'hi','शाणन',7,'881',922,'शण'),
@@ -288820,8 +288622,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (85229,'hi','अंतर्वाही विनाल',7,'941',982,'अत'),
 (85230,'hi','अंतर्वाही विनाल',7,'941',982,'अत'),
 (85231,'hi','अंतर्बैंड सकेतन',1,'63',75,'अत'),
-(85232,'hi','वंशागत रोधक्षमता',7,'942',983,'वश'),
-(85232,'hi','वेशागत प्रतिरक्षा नची',7,'942',983,'वश'),
 (85233,'hi','कोरछादो',7,'918',959,'कर'),
 (85234,'hi','अपाहिज',9,'654',738,'अप'),
 (85234,'hi','अक्षम',9,'654',738,'अक'),
@@ -290150,7 +289950,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (86348,'hi','मूल्य निरपेक्षता',9,'667',751,'मल'),
 (86349,'hi','पूर्ति की लोचहीनता',9,'667',751,'पर'),
 (86349,'hi','पूर्ति की मूल्य- निरपेक्षता',9,'667',751,'पर'),
-(86350,'hi','अप्रत्यास्थ परिक्षेत्र',7,'935',976,'अप'),
 (86351,'hi','भूणहीन',7,'935',976,'भण'),
 (86352,'hi','अयुक्‍तता',9,'667',751,'अय'),
 (86353,'hi','असम',7,'935',976,'अस'),
@@ -290166,7 +289965,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (86361,'hi','असमकणिक',7,'935',976,'अस'),
 (86362,'hi','असमानता असमता',5,'20',42,'अस'),
 (86363,'hi','असमता संकेत',3,'46',65,'अस'),
-(86364,'hi','बढ़ी मांग',7,'926',967,'बढ'),
 (86365,'hi','वर्धमान',7,'926',967,'वर'),
 (86366,'hi','वर्धमान',7,'926',967,'वर'),
 (86367,'hi','कंटकहीन',7,'935',976,'कट'),
@@ -291005,9 +290803,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (87036,'hi','अवरोधक प्रतिप्राप्ति',3,'47',66,'अव'),
 (87037,'hi','संदमनी परस्परक्रिया',7,'942',983,'सद'),
 (87038,'hi','संदमनी परस्परक्रिया',7,'942',983,'सद'),
-(87039,'hi','असमांगी ट्रांसफार्मर पारंभिक',6,'73',84,'अस'),
-(87039,'hi','आरंभिक',6,'73',84,'आर'),
-(87039,'hi','आदि',6,'73',84,'आद'),
 (87040,'hi','असमगी',7,'942',983,'अस'),
 (87041,'hi','असमगी',7,'942',983,'अस'),
 (87042,'hi','असमांग लारेन्टज हृपान्तरण',7,'942',983,'अस'),
@@ -293884,7 +293679,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (89474,'hi','अंतराजाति',7,'966',1007,'अत'),
 (89475,'hi','अंतराजातीय',7,'966',1007,'अत'),
 (89475,'hi','अंतरास्पीसीजी',7,'966',1007,'अत'),
-(89476,'hi','अंतराजातीय सहसंबंध',7,'966',1007,'अत'),
 (89477,'hi','अंतराजातीय प्रतियोगिता',7,'966',1007,'अत'),
 (89478,'hi','अंतराजाति संघर्ष',7,'966',1007,'अत'),
 (89479,'hi','अंतराजाति संबंध',7,'966',1007,'अत'),
@@ -294570,7 +294364,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (90090,'hi','प्रतिलोम अनुपात',3,'50',69,'प्र'),
 (90091,'hi','व्युत्क्रमानुपात',7,'974',1015,'व्य'),
 (90092,'hi','व्युत्क्रमानुपात',7,'974',1015,'व्य'),
-(90093,'hi','प्रतिलोमी दूरमापी',7,'974',1015,'प्र'),
 (90094,'hi','प्रतिलोम घूर्णन',7,'974',1015,'प्र'),
 (90095,'hi','विलोम क्रमवीक्षण',2,'186',210,'वल'),
 (90095,'hi','स्कैनिंग',2,'186',210,'स्क'),
@@ -294639,8 +294432,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (90151,'hi','उल्टा ऐन्टेना',7,'976',1017,'उल'),
 (90152,'hi','सपिल चाप',9,'699',785,'सप'),
-(90153,'hi','प्रतिलोमित फफोला',7,'975',1016,'प्र'),
-(90153,'hi','प्रतिलोमित स्फोट',7,'975',1016,'प्र'),
 (90154,'hi','व्युत्क्रमित कैनो वलन',7,'975',1016,'व्य'),
 (90155,'hi','उद्धरण-चिहन',3,'50',69,'उद'),
 (90155,'hi','उद्धरण-चिह्‌न',4,'109',134,'उद'),
@@ -295112,9 +294903,7 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (90564,'hi','तथ्यतः देशीयकरण विधितः',9,'701',787,'तथ'),
 (90565,'hi','धरणिक',10,'1324',616,'धर'),
 (90566,'hi','ईराकी',7,'980',1021,'ईर'),
-(90567,'hi','विद्युत-ध्वनिक ऊर्जा परिवर्तित्र',7,'608',649,'वद'),
 (90568,'hi','रूपांतरक',10,'1331',623,'रप'),
-(90569,'hi','रूपांतरित प्राप्तांक',10,'1331',623,'रप'),
 (90570,'hi','ट्रान्सफॉर्मर घर',10,'1331',623,'ट्र'),
 (90571,'hi','परिणा मित्र कक्ष',10,'1331',623,'पर'),
 (90571,'hi','ट्रान्सफॉर्मर कक्ष',10,'1331',623,'ट्र'),
@@ -295132,7 +294921,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (90581,'hi','सफरी तिजोरी',10,'1335',627,'सफ'),
 (90582,'hi','कलमी बर्फ',7,'746',787,'कल'),
 (90583,'hi','इंटरनेट प्रसारण',2,'186',210,'इट'),
-(90584,'hi','अनुक्रमी उपचार',6,'115',126,'अन'),
 (90585,'hi','अर्काइजिंग',7,'980',1021,'अर'),
 (90586,'hi','इरडोम',7,'980',1021,'इर'),
 (90586,'hi','अवरक्त गुबज',7,'980',1021,'अव'),
@@ -296114,7 +295902,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (91431,'hi','समदैशिक टरव्यस्यैतिक दाव',7,'993',1034,'सम'),
 (91432,'hi','वृत्तीय रेखा',7,'993',1034,'वत'),
 (91433,'hi','समदैशिक विकासनीय',7,'993',1034,'सम'),
-(91434,'hi','सम्दैगिक समरैशिक प्रक्षोभ',7,'993',1034,'सम'),
 (91435,'hi','समदैशिक दोलित्र',7,'993',1034,'सम'),
 (91436,'hi','समदैशिक दोलित्र',7,'993',1034,'सम'),
 (91437,'hi','समदैशिक प्लैज्मा',7,'993',1034,'सम'),
@@ -297483,7 +297270,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (92537,'hi','बृहस्पति',7,'1000',1041,'बह'),
 (92537,'hi','गुरु',7,'1000',1041,'गर'),
 (92538,'hi','बेधिक नीतिशास्त्र',9,'711',797,'बध'),
-(92539,'hi','न्य पिक बुव हुवाद न्यायिक {तण बाहुल्य',9,'711',797,'न्य'),
 (92540,'hi','न्यायिक अभिगृहीत',9,'711',797,'न्य'),
 (92540,'hi','न्यायिक अभिधारण',9,'711',797,'न्य'),
 (92541,'hi','न्यायिक र राज्य',9,'711',797,'न्य'),
@@ -298332,7 +298118,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (93276,'hi','गतिजविकास',7,'1010',1051,'गत'),
 (93277,'hi','गतिजविकास',7,'1010',1051,'गत'),
 (93278,'hi','काइनेटी',7,'1010',1051,'कइ'),
-(93279,'hi','शुदधगतिक सुसंगत प्रतिबंध',7,'1009',1050,'शद'),
 (93280,'hi','शुद्धगतिक परिसीमा प्रतिबंध',7,'1009',1050,'शद'),
 (93281,'hi','शुद्धगतिक*-प्रभाव',7,'1009',1050,'शद'),
 (93282,'hi','Pl! शुद्धगतिक प्राचल',7,'1010',1051,'शद'),
@@ -298879,7 +298664,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (93761,'hi','कुद्जूरेशा',7,'1016',1057,'कद'),
 (93762,'hi','कुलमान अवचूषण मीनार',7,'1016',1057,'कल'),
 (93763,'hi','कून रॉथ निर्धारण',7,'1016',1057,'कन'),
-(93764,'hi','कून परिकलन',7,'1016',1057,'कन'),
 (93765,'hi','कुन वाद',7,'1016',1057,'कन'),
 (93766,'hi','कुन टकर सिद्धांत',7,'1016',1057,'कन'),
 (93767,'hi','कूपर मापक्रम',7,'1016',1057,'कप'),
@@ -302311,8 +302095,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (96624,'hi','शिथिलन नियम',3,'55',74,'शथ'),
 (96625,'hi','शब्दसमूह',3,'55',74,'शब'),
 (96626,'hi','कोश कम',8,NULL,38,'कश'),
-(96627,'hi','सूक्ष्म संव्यूति',7,'710',751,'सक'),
-(96627,'hi','सुक्ष्म गटन',7,'710',751,'सक'),
 (96628,'hi','ले-खेती',8,NULL,38,'लख'),
 (96629,'hi','लीडेन जार',8,NULL,38,'लड'),
 (96630,'hi','लीडिग कोशिका',8,NULL,38,'लड'),
@@ -302836,7 +302618,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (97063,'hi','फलक',8,NULL,42,'फल'),
 (97064,'hi','फलक',8,NULL,42,'फल'),
 (97065,'hi','समरुचि जनसंकुल',10,'742',30,'सम'),
-(97066,'hi','संभाविता फलन',8,NULL,42,'सभ'),
 (97067,'hi','संभाविता',8,NULL,42,'सभ'),
 (97068,'hi','संभाव्यता अनुपात परिकलन',6,'79',90,'सभ'),
 (97069,'hi','लिकर्ट प्रविधि',10,'742',30,'लक'),
@@ -305682,7 +305463,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (99495,'hi','दीर्घक्रिस्टलाणु',8,NULL,69,'दर'),
 (99496,'hi','दीर्घभित्ति पद्धति',8,NULL,69,'दर'),
 (99497,'hi','बोनीनाइट',7,'224',265,'बन'),
-(99498,'hi','आयनोस्फेयर',2,'186',210,'आय'),
 (99499,'hi','रे लूफा',8,NULL,69,'रल'),
 (99500,'hi','अग्रावलोकन',3,'58',77,'अग'),
 (99501,'hi','हासिल अग्रावलोकन',2,'205',229,'हस'),
@@ -306379,7 +306159,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (100086,'hi','लोजेन्जरूपी सुग्मन',8,NULL,76,'लज'),
 (100087,'hi','एलएसबी',2,'206',230,'एल'),
 (100088,'hi','एलएसआई',2,'206',230,'एल'),
-(100089,'hi','समाकारिता',2,'187',211,'सम'),
 (100090,'hi','सामान्य उच्चारण प्रकृत रूप सामान्य रूप',3,'68',87,'सम'),
 (100091,'hi','मार्ग निर्देश रेखा',8,NULL,76,'मर'),
 (100092,'hi','प्रक्रम',8,NULL,76,'प्र'),
@@ -307549,7 +307328,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (101104,'hi','चुंबक क्रिस्टली क्रिया',8,NULL,89,'चब'),
 (101104,'hi','चुंबक स्फटिकी',8,NULL,89,'चब'),
 (101104,'hi','क्रिया',8,NULL,89,'क्र'),
-(101105,'hi','चुंबकन-कुंडली',8,NULL,93,'चब'),
 (101106,'hi','मैग्नैस',8,NULL,89,'मग'),
 (101107,'hi','मैगनीशिया',6,'82',93,'मग'),
 (101108,'hi','मैग्नीशिया',8,NULL,89,'मग'),
@@ -310587,7 +310365,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (103644,'hi','संगम',8,NULL,114,'सग'),
 (103645,'hi','संगम उड़ान',8,NULL,114,'सग'),
 (103646,'hi','मैथुन ग्रंथि',8,NULL,114,'मथ'),
-(103647,'hi','संगम वृत्ति',8,NULL,114,'सग'),
 (103648,'hi','मैथुन संबंध',10,'777',67,'मथ'),
 (103649,'hi','संगम ऋतु',8,NULL,114,'सग'),
 (103650,'hi','संगम प्ररुप',8,NULL,114,'सग');
@@ -313724,7 +313501,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (106294,'hi','मेटकोलन मीटेल',8,NULL,147,'मट'),
 (106295,'hi','उल्का धारा',8,NULL,148,'उल'),
 (106296,'hi','उल्का धारा',8,NULL,148,'उल'),
-(106297,'hi','उत्काभ कवच',6,'85',96,'उत'),
 (106299,'hi','मौसम आधार सूचना',6,'85',96,'मस'),
 (106300,'hi','मौसम विज्ञान',8,NULL,148,'मस'),
 (106301,'hi','मौसम विज्ञान',8,NULL,148,'मस'),
@@ -317205,7 +316981,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (109254,'hi','मनीऑर्डर',12,'42',48,'मन'),
 (109255,'hi','नकद मजदूरी दर मोंगोग्राफ',10,'810',100,'नक'),
 (109256,'hi','प्रंगोल नारंगी पैंसिल',8,NULL,183,'प्र'),
-(109257,'hi','मंगोलकल्प प्रभव',8,NULL,183,'मग'),
 (109258,'hi','मंगोलीय जडबुद्धिता',10,'810',100,'मग'),
 (109258,'hi','मंगोलीय जई मंगोलीय प्रलप मंगोलीयता',10,'810',100,'मग'),
 (109259,'hi','मंगोलकल्प प्रजाति',8,NULL,183,'मग'),
@@ -319005,7 +318780,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (110781,'hi','य्यूलर',8,NULL,200,'य्य'),
 (110782,'hi','मुल्गा-गुल्म',8,NULL,200,'मल'),
 (110783,'hi','(विधि-) प्र ख्यापक',10,'1031',323,'वध'),
-(110784,'hi','विश्लेषण',8,NULL,208,'वश'),
 (110785,'hi','अंतरीप मल',8,NULL,200,'अत'),
 (110786,'hi','अंतरीप मल',8,NULL,200,'अत'),
 (110787,'hi','फट द फेटा बनाना',10,'821',111,'फट'),
@@ -319310,7 +319084,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (111055,'hi','र बहुपक्षीय संधि',10,'822',112,'रब'),
 (111056,'hi','बहु पारक',1,'87',99,'बह'),
 (111057,'hi','बहु पारक छँटाई',2,'242',266,'बह'),
-(111058,'hi','बहुपार संधान निरसम',8,NULL,203,'बह'),
 (111059,'hi','बहुपदीय काय',8,NULL,203,'बह'),
 (111060,'hi','बहुछिद्री',8,NULL,203,'बह'),
 (111061,'hi','बहुकला धारा',8,NULL,203,'बह'),
@@ -320288,7 +320061,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (111907,'hi','म्रीरिओथेला',8,NULL,214,'म्र'),
 (111908,'hi','मिरिस्टेट',8,NULL,214,'मर'),
 (111909,'hi','मिरिस्टिक अम्ल',8,NULL,214,'मर'),
-(111910,'hi','पिरिस्टिक ऐल्कोहॉल',8,NULL,214,'पर'),
 (111911,'hi','मिरिस्टिका प्ररूप',8,NULL,214,'मर'),
 (111912,'hi','मिरिस्टिकेसी',8,NULL,214,'मर'),
 (111913,'hi','मिरिस्टोलिइक अम्ल',8,NULL,214,'मर'),
@@ -321444,7 +321216,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (112854,'hi','नेबर बॉसेल अभिक्रिया',8,NULL,224,'नब'),
 (112855,'hi','नीहारिका',8,NULL,224,'नह'),
 (112856,'hi','नीहारिका',8,NULL,224,'नह'),
-(112857,'hi','नीहारिका',6,'90',101,'नह'),
 (112858,'hi','नीहारिका बंटन',8,NULL,224,'नह'),
 (112859,'hi','नीहारिका बंटन',8,NULL,224,'नह'),
 (112860,'hi','नीहारिका-परिकल्पना',8,NULL,224,'नह'),
@@ -323731,12 +323502,10 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (114799,'hi','असावी वातित नियंत्रक',6,'92',103,'अस'),
 (114800,'hi','अनावरोधी. संचार पूर्व अनुसूचन',2,'250',274,'अन'),
 (114801,'hi','अप्रसारण फ्रेम',2,'251',275,'अप'),
-(114802,'hi','अनुत्प्रेरित भंजन',8,NULL,247,'अन'),
 (114803,'hi','निष्कलन क्रियाविधि',8,NULL,247,'नष'),
 (114804,'hi','अकेशिका-पछिद्र',8,NULL,247,'अक'),
 (114805,'hi','विघटन',8,NULL,247,'वघ'),
 (114806,'hi','बल',8,NULL,247,'बल'),
-(114807,'hi','भकेन्द्रीय',8,NULL,247,'भक'),
 (114808,'hi','अवर्णी विकिरण',6,'92',103,'अव'),
 (114809,'hi','अचक़क परिझागा',8,NULL,248,'अच'),
 (114810,'hi','अपरिसंचारी क्षेत्र',8,NULL,248,'अप'),
@@ -323792,7 +323561,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (114857,'hi','अश्लिष्ट योगात्मक भाषा',3,'66',85,'अश'),
 (114858,'hi','परंपरा-विरोधी',10,'856',146,'पर'),
 (114859,'hi','तथापूरक',1,'89',101,'तथ'),
-(114860,'hi','असंलग्न नगरीकृत क्षेत्र',8,NULL,248,'अस'),
 (114861,'hi','प्रकीर्ण भंडारण',1,'89',101,'प्र'),
 (114862,'hi','अक्रमविनिमयता',8,NULL,248,'अक'),
 (114863,'hi','असंविलेय',8,NULL,248,'अस'),
@@ -323818,7 +323586,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (114880,'hi','असहयोगी अनुग',10,'856',146,'अस'),
 (114881,'hi','असहयोगी तंत्र',6,'92',103,'अस'),
 (114882,'hi','अजिह्वाफलकीय',3,'66',85,'अज'),
-(114883,'hi','अवुग्मित दोलक',8,NULL,249,'अव'),
 (114884,'hi','अकुंदनशाला वाडिका',8,NULL,248,'अक'),
 (114885,'hi','अलिप्सा',10,'856',146,'अल'),
 (114886,'hi','बेजमा',10,'856',146,'बज'),
@@ -324025,8 +323792,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (115060,'hi','असंघटूट मुद्रक',2,'252',276,'अस'),
 (115060,'hi','असंघट्ट प्रिंटर',2,'252',276,'अस'),
 (115061,'hi','असम्मिलित अंतः क्षेपित्र',6,'92',103,'अस'),
-(115062,'hi','अव्यष्टिंगत़ पिंड',8,NULL,251,'अव'),
-(115063,'hi','प्रेरणहीन प्रतिरोध',8,NULL,251,'प्र'),
 (115064,'hi','कुंडलन',8,NULL,251,'कड'),
 (115065,'hi','न चोट उद्योगेतर',10,'858',148,'नच'),
 (115066,'hi','अंतंक़ामक',8,NULL,251,'अत'),
@@ -324051,7 +323816,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (115083,'hi','अप्रतिच्छेद',3,'67',86,'अप'),
 (115083,'hi','अप्रतिच्छेदन',3,'67',86,'अप'),
 (115084,'hi','अप्रकोपक',8,NULL,252,'अप'),
-(115085,'hi','असमदिशिक प्रश्नोभ',8,NULL,252,'अस'),
 (115086,'hi','असमतापी',8,NULL,252,'अस'),
 (115087,'hi','असमतापी प्रवाह अरैखिक धारिता एवं प्रतिरोध',6,'92',103,'अस'),
 (115088,'hi','असमदैशिक निकाय',8,NULL,252,'अस'),
@@ -324348,7 +324112,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (115344,'hi','अनुत्कमणीय',8,NULL,256,'अन'),
 (115345,'hi','अनुत्कमणीय',8,NULL,256,'अन'),
 (115346,'hi','अरीमानी ज्यामिति',8,NULL,256,'अर'),
-(115347,'hi','अपूर्णी निर्देश तत्र',8,NULL,256,'अप'),
 (115348,'hi','धातुभिन्न',3,'67',86,'धत'),
 (115348,'hi','धातु-इतर',3,'67',86,'धत'),
 (115349,'hi','अघूर्णात्मक विकृति',8,NULL,256,'अघ'),
@@ -324474,7 +324237,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (115458,'hi','असमान मेमोरी अभिगम तंत्र',2,'251',275,'अस'),
 (115459,'hi','नैकसमान प्रदेश',6,'93',104,'नक'),
 (115460,'hi','असणएन घूर्णन',8,NULL,258,'अस'),
-(115461,'hi','असम समुग्राहिता',8,NULL,258,'अस'),
 (115462,'hi','नैकसमान सुग्राहिता',6,'93',104,'नक'),
 (115463,'hi','गर-संघीय श्रमिक',10,'864',154,'गर'),
 (115464,'hi','संघेतर प्रतिष्ठान',10,'864',154,'सघ'),
@@ -324770,7 +324532,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (115707,'hi','अतकनीकी',8,NULL,257,'अत'),
 (115707,'hi','अप्राविधिक अटेक्टोनाइड अकालिक',8,NULL,257,'अप'),
 (115708,'hi','अनवसानी भिन्‍न',8,NULL,258,'अन'),
-(115709,'hi','अरैखिक कंपन',6,'92',103,'अर'),
 (115710,'hi','नॉन ट्रांजिट थियोडोलाइट',8,NULL,258,'नन'),
 (115711,'hi','अतुच्छ समष्टि',8,NULL,258,'अत'),
 (115712,'hi','अतुच्छ स्थानांतरण',8,NULL,258,'अत'),
@@ -324792,7 +324553,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (115727,'hi','नॉनिलिक',8,NULL,259,'नन'),
 (115728,'hi','शुन्येतर गुणजावली',8,NULL,259,'शन'),
 (115729,'hi','अप्रभादी',8,NULL,251,'अप'),
-(115730,'hi','अपू्"णवि',8,NULL,252,'अप'),
 (115731,'hi','Fs” अप्रक्षण ही',10,'860',150,'अप'),
 (115732,'hi','मूर्ख कथा',10,'864',154,'मर'),
 (115733,'hi','जिर्जन स्थान',8,NULL,259,'जर'),
@@ -324977,7 +324737,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (115901,'hi','प्रसामान्य विधा',6,'93',104,'प्र'),
 (115902,'hi','प्रसामान्य विधा विश्लेषण',6,'93',104,'प्र'),
 (115903,'hi','प्रसामान्य विधामूलक विधि',8,NULL,262,'प्र'),
-(115904,'hi','सामान्य अणु',8,NULL,262,'सम'),
 (115905,'hi','प्रसाप्रान्य बहुविचर बंटन',8,NULL,262,'प्र'),
 (115906,'hi','प्रसामान्य संख्या',8,NULL,262,'प्र'),
 (115907,'hi','प्रसामान्य संख्या',8,NULL,262,'प्र'),
@@ -327234,7 +326993,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (117782,'hi','तेल प्रघात',8,NULL,285,'तल'),
 (117783,'hi','पैल-गुहा',8,NULL,285,'पल'),
 (117784,'hi','तैलीय शीतलन',8,NULL,285,'तल'),
-(117785,'hi','''तैल-निर्जलीकास्क संयंत्र',8,NULL,285,'तल'),
 (117786,'hi','तैल इमल्सन',8,NULL,285,'तल'),
 (117786,'hi','पायस',8,NULL,285,'पय'),
 (117787,'hi','तैल इमल्सन',8,NULL,285,'तल'),
@@ -327756,7 +327514,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (118235,'hi','ओचन्‍सागर चालकता समीकरण',8,NULL,293,'ओच'),
 (118236,'hi','ओनन्‍्सागर चालकता समीकरण',8,NULL,291,'ओन'),
 (118236,'hi','ओचन्‍सागर चालकता समीकरण',8,NULL,293,'ओच'),
-(118237,'hi','ओन्‍सागर परस्परता-सिद्धांत',8,NULL,291,'ओन'),
 (118238,'hi','सिदधांत',7,'488',529,'सद'),
 (118239,'hi','प्रारंभ',3,'69',88,'प्र'),
 (118239,'hi','प्रांरम',4,'151',176,'प्र'),
@@ -328704,7 +328461,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (119058,'hi','अनुकृलतम',8,NULL,302,'अन'),
 (119059,'hi','अनुकृलतम',8,NULL,302,'अन'),
 (119060,'hi','इष्टतमकारी प्रोग्रामन',1,'95',107,'इष'),
-(119061,'hi','इध्टतम',8,NULL,302,'इध'),
 (119062,'hi','इष्टतन',8,NULL,302,'इष'),
 (119063,'hi','इष्डतम',8,NULL,302,'इष'),
 (119064,'hi','इष्डतम',8,NULL,302,'इष'),
@@ -328907,7 +328663,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (119235,'hi','अभिसरण',8,NULL,305,'अभ'),
 (119236,'hi','क्रिस्टलन-क्रम',8,NULL,305,'क्र'),
 (119237,'hi','क्रिस्टलन-क्रम',8,NULL,305,'क्र'),
-(119238,'hi','अवकल सप्रीकरण की अं',8,NULL,305,'अव'),
 (119239,'hi','गणन-क्रा',8,NULL,305,'गण'),
 (119240,'hi','वर्शितता की कोटि',8,NULL,305,'वर'),
 (119241,'hi','बाएंबारता क्रम',8,NULL,306,'बए'),
@@ -328951,7 +328706,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (119274,'hi','क्रम-परिरक्षी',8,NULL,306,'क्र'),
 (119275,'hi','प्राप्त ऑडरबही',10,'894',184,'प्र'),
 (119276,'hi','दत्त श्रॉर्डर बही',10,'894',184,'दत'),
-(119277,'hi','_क़रम-प्रतिदर्शज',8,NULL,306,'कर'),
 (119278,'hi','मे क्रपादेश पर्ची',10,'894',184,'मक'),
 (119278,'hi','ऑर्डर',10,'894',184,'ऑर'),
 (119279,'hi','क्रम सांख्यिकी',1,'95',107,'क्र'),
@@ -329443,7 +329197,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (119691,'hi','आफिज्म',10,'900',190,'आफ'),
 (119692,'hi','ओरोया ज्वर हरताल',8,NULL,311,'ओर'),
 (119693,'hi','स्थिर शीर्ष टंकी स्थिर ऊष्मा-संकलन अचर होलोमॉर्फिक वक्रता',7,'409',450,'स्थ'),
-(119694,'hi','ओर्सा का उपकरण',8,NULL,311,'ओर'),
 (119695,'hi','ऑर्सिलिनिक अप्ल',8,NULL,311,'ऑर'),
 (119696,'hi','ऑर्थनिलिक अम्ल',8,NULL,311,'ऑर'),
 (119697,'hi','ठदग्रोतक',8,NULL,311,'ठद'),
@@ -329641,8 +329394,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (119859,'hi','क',10,'1282',574,NULL),
 (119860,'hi','ऑस्कैरेला ऑस्केरिया',8,NULL,315,'ऑस'),
 (119861,'hi','जाइम्बर',8,NULL,317,'जइ'),
-(119862,'hi','सिद॒धांत',8,NULL,315,'सद'),
-(119862,'hi','दोलनघाद दोलन आयतन',8,NULL,315,'दल'),
 (119863,'hi','केंद्र मणिबंधिकास्थि दोलन करना',8,NULL,315,'कद'),
 (119864,'hi','केंद्र मणिबंधिकास्थि दोलन करना',8,NULL,315,'कद'),
 (119865,'hi','दोलायप्रान पिंड',8,NULL,315,'दल'),
@@ -329791,7 +329542,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (119990,'hi','परासरणी प्रवणता',8,NULL,317,'पर'),
 (119991,'hi','परासरणी अन्तर्वाह',8,NULL,317,'पर'),
 (119992,'hi','परासरण दाब',6,'96',107,'पर'),
-(119993,'hi','परासरणी नियमन',8,NULL,317,'पर'),
 (119994,'hi','परासरण मान',8,NULL,317,'पर'),
 (119995,'hi','परासरण मान',8,NULL,317,'पर'),
 (119996,'hi','ओसमडेसीय',8,NULL,317,'ओस'),
@@ -331395,7 +331145,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (121362,'hi','युगलन ऊर्जा',8,NULL,331,'यग'),
 (121363,'hi','युगलतः संगत समतुल्यता',8,NULL,331,'यग'),
 (121364,'hi','पाइसानाइट',8,NULL,331,'पइ'),
-(121365,'hi','पैटर्सन हार्कर पद्धति',8,NULL,351,'पट'),
 (121366,'hi','पैडिन्सन श्वेतिका',8,NULL,352,'पड'),
 (121366,'hi','व्हाइट लैड',8,NULL,352,'व्ह'),
 (121367,'hi','पाइसबगईइिट',8,NULL,331,'पइ'),
@@ -332720,7 +332469,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (122516,'hi','भित्तीय गहिका',8,NULL,345,'भत'),
 (122517,'hi','भित्तीय खंड',8,NULL,345,'भत'),
 (122518,'hi','पैराइटेरिया',8,NULL,345,'पर'),
-(122519,'hi','आंशिक पृष्ठ मानचित्र आंशिक',8,NULL,347,'आश'),
 (122520,'hi','पैरिनेरिक अम्ल',8,NULL,345,'पर'),
 (122521,'hi','कर्तन दहन विधि',8,NULL,345,'कर'),
 (122522,'hi','छीलने की छुरी',8,NULL,345,'छल'),
@@ -333476,7 +333224,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (123149,'hi','पथ घटक पथ पाश घटक',1,'99',111,'पथ'),
 (123150,'hi','पथ रेखा',8,NULL,350,'पथ');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
-(123151,'hi','अल्पांतरी बंटन',8,NULL,351,'अल'),
 (123152,'hi','रोगजनक',8,NULL,351,'रग'),
 (123153,'hi','पथान्वेषी',8,NULL,350,'पथ'),
 (123154,'hi','रोगजनन रोगजनक',8,NULL,351,'रग'),
@@ -334622,7 +334369,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (124111,'hi','पूर्णतावाची पक्ष',4,'159',184,'पर'),
 (124112,'hi','आदर्श कृश्णिका',8,NULL,362,'आद'),
 (124113,'hi','आदर्श कृश्णिका',8,NULL,362,'आद'),
-(124114,'hi','परिपूर्ण विदलन',8,NULL,362,'पर'),
 (124115,'hi','परिपूर्ण कूट',1,'99',111,'पर'),
 (124116,'hi','पूर्ण चालक',8,NULL,362,'पर'),
 (124117,'hi','पूर्ण चालक',8,NULL,362,'पर'),
@@ -334983,7 +334729,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (124433,'hi','पैरिपेटिडी',8,NULL,367,'पर'),
 (124434,'hi','पेरीपेटॉइडीज',8,NULL,367,'पर'),
 (124435,'hi','पेरीपेटॉप्सिस',8,NULL,367,'पर'),
-(124436,'hi','परिधीय शक्ति ‘e',8,NULL,367,'पर'),
 (124437,'hi','दलपरिगत',8,NULL,367,'दल'),
 (124438,'hi','परिग्रसनी संधायी',8,NULL,367,'पर'),
 (124439,'hi','परिग्रलनी',8,NULL,367,'पर'),
@@ -336356,7 +336101,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (125616,'hi','स्वनकारी',10,'956',248,'स्व'),
 (125617,'hi','स्वनकारी',3,'74',93,'स्व'),
 (125618,'hi','फोनोटोग्राफ',8,NULL,383,'फन'),
-(125619,'hi','फ़ोनीग्राफ प्रवर्धक',8,NULL,383,'फन'),
 (125620,'hi','स्वन',3,'74',93,'स्व'),
 (125621,'hi','फोन',8,NULL,383,'फन'),
 (125621,'hi','टेलीफ़ोन',8,NULL,383,'टल'),
@@ -336700,7 +336444,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (125908,'hi','फोटो-जिलेटिन प्रक्रम',10,'958',250,'फट'),
 (125909,'hi','फोटो-वर्ग',8,NULL,388,'फट'),
 (125910,'hi','फोटो सूचक',8,NULL,388,'फट'),
-(125911,'hi','फ़ोटॉन प्रेरित अभिक्रिया',8,NULL,388,'फट'),
 (125912,'hi','प्रकाश समारंभन',8,NULL,388,'प्र'),
 (125913,'hi','फोटो निर्वचचन',8,NULL,388,'फट'),
 (125913,'hi','फोटो-व्याख्या',8,NULL,388,'फट'),
@@ -336779,7 +336522,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (125974,'hi','भा-इलेक्टॉन नलिका शटर',8,NULL,391,'भइ'),
 (125975,'hi','प्रकाशीय टाइप सेटर',1,'100',112,'प्र'),
 (125976,'hi','फोटो सत्यापन',8,NULL,391,'फट'),
-(125977,'hi','प्रकाशिक श्यान प्रत्यास्थता',6,'100',111,'प्र'),
 (125978,'hi','फोटो जस्तमुद्रण',10,'960',252,'फट'),
 (125979,'hi','फोटो काष्ठ-रूपांकन',10,'960',252,'फट'),
 (125980,'hi','प्रकाश इलेक्ट्रॉन संवर्धक',8,NULL,385,'प्र'),
@@ -337368,7 +337110,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (126499,'hi','पर्ण',8,NULL,394,'पर'),
 (126500,'hi','पर्ण',8,NULL,394,'पर'),
 (126501,'hi','भ्‌ जात्यनस'' री वि शर नप जातिजेविकी',10,'960',252,'भ्ज'),
-(126502,'hi','जातिवृत्तीय',8,NULL,394,'जत'),
 (126503,'hi','जातिवृत्तीय परिवर्तन',4,'166',191,'जत'),
 (126504,'hi','जातिवृत्त',3,'76',95,'जत'),
 (126504,'hi','जातिवृत',4,'166',191,'जत'),
@@ -339317,7 +339058,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (128141,'hi','प्लेट रूला',10,'968',260,'प्ल'),
 (128141,'hi','फलक रता',10,'968',260,'फल'),
 (128142,'hi','ब्लॉक सेवा',10,'968',260,'ब्ल'),
-(128143,'hi','ऐनोड प्रदायी वोल्टता',8,NULL,417,'ऐन'),
 (128144,'hi','पट्ट-जालकरम पट्ट-जाली',10,'968',260,'पट'),
 (128145,'hi','प्लेटो',8,NULL,416,'प्ल'),
 (128145,'hi','पठार भूमि',8,NULL,416,'पठ'),
@@ -339325,7 +339065,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (128147,'hi','चित्रपृष्ठ है पठार',10,'968',260,'चत'),
 (128148,'hi','पठारी बैसाल्ट',8,NULL,416,'पठ'),
 (128149,'hi','पठारी ज्वलन ठोस नोदक',6,'101',112,'पठ'),
-(128150,'hi','पठार-उद्गार',8,NULL,416,'पठ'),
 (128151,'hi','पठार लक्षण',8,NULL,416,'पठ'),
 (128152,'hi','हिमनद',8,NULL,416,'हम'),
 (128153,'hi','हिमनद',8,NULL,416,'हम'),
@@ -340225,7 +339964,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (128905,'hi','असमतापी',8,NULL,426,'अस'),
 (128906,'hi','असमतापता',8,NULL,426,'अस'),
 (128907,'hi','पोइल',8,NULL,426,'पइ'),
-(128908,'hi','राजनीतिक विशेषाधिकार',10,'978',270,'रज'),
 (128909,'hi','आधार-स्यल परेड का मैदान',10,'973',265,'आध'),
 (128910,'hi','पोइनी',10,'973',265,'पइ'),
 (128911,'hi','प्वांकोरे समूह',8,NULL,426,'प्व'),
@@ -341697,7 +341435,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (130186,'hi','समष्टि समाश्रवणांक',8,NULL,442,'सम'),
 (130187,'hi','जनसंख्या प्रतिस्थापन',10,'982',274,'जन'),
 (130188,'hi','जनसंख्या निग्रह',10,'982',274,'जन'),
-(130189,'hi','समष्टि प्रतिचयन',8,NULL,442,'सम'),
 (130190,'hi','जनसंख्या संरचना',10,'982',274,'जन'),
 (130190,'hi','जनसंख्या सवर्श',10,'982',274,'जन'),
 (130191,'hi','जनसंख्या संरचना',8,NULL,442,'जन'),
@@ -343196,7 +342933,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (131495,'hi','पूर्वापाशवक',8,NULL,461,'पर'),
 (131496,'hi','पूर्व उद्गारी काल',8,NULL,461,'पर'),
 (131497,'hi','रकताणुपूर्व शाइजॉस्ट',8,NULL,461,'रक'),
-(131498,'hi','रक्ताणुपूर्व प्रावस्था',8,NULL,461,'रक'),
 (131499,'hi','पूर्ववर्ती',8,NULL,461,'पर'),
 (131500,'hi','पूर्ववर्ती',8,NULL,461,'पर'),
 (131501,'hi','पूर्ववर्ती',8,NULL,461,'पर'),
@@ -347079,7 +346815,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (134777,'hi','परावासी-संरक्षक',12,'51',57,'पर'),
 (134778,'hi','उत्प्रवासी संरक्षक',10,'1036',328,'उत'),
 (134779,'hi','आप्रवासी संरक्षक',10,'1036',328,'आप'),
-(134780,'hi','संरक्षात्मक निरोध',10,'1036',328,'सर'),
 (134781,'hi','आश्रित',10,'1036',328,'आश'),
 (134782,'hi','प्रोटीड रसधानी',8,NULL,489,'प्र'),
 (134783,'hi','प्रोटीन',8,NULL,489,'प्र'),
@@ -347273,7 +347008,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (134957,'hi','प्रोटोलेक प्रक़म',8,NULL,491,'प्र'),
 (134959,'hi','प्रोटोलिकेस्टरिक अम्ल',8,NULL,491,'प्र'),
 (134960,'hi','प्रशिखर',8,NULL,492,'प्र'),
-(134961,'hi','आदिप्ररुप मीटर',8,NULL,493,'आद'),
 (134962,'hi','प्रोटोअपघटन',8,NULL,492,'प्र'),
 (134963,'hi','प्रोटोपघटनी',8,NULL,492,'प्र'),
 (134964,'hi','प्रोटो अपघटनी अभिक्रिया',8,NULL,492,'प्र'),
@@ -347545,7 +347279,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (135184,'hi','निकट पंबंध',8,NULL,495,'नक'),
 (135185,'hi','सान्निध्य',10,'1040',332,'सन'),
 (135186,'hi','सापीप्य अभियहीत',8,NULL,495,'सप'),
-(135187,'hi','संसूचक',8,NULL,495,'सस'),
 (135188,'hi','सुख का सान्निध्य',10,'1040',332,'सख'),
 (135189,'hi','सान्निध्य सुतक',10,'1040',332,'सन'),
 (135190,'hi','लोको किति',10,'1038',330,'लक'),
@@ -348027,7 +347760,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (135620,'hi','ग्न्थि',8,NULL,408,'ग्न'),
 (135621,'hi','फोटो प्रिन्ट',10,'959',251,'फट'),
 (135622,'hi','परभक्षी',8,NULL,460,'पर'),
-(135623,'hi','गिरिपद हिमानी',8,NULL,400,'गर'),
 (135624,'hi','पक्षकठिका हे',8,NULL,501,'पक'),
 (135625,'hi','टेरैंनोडॉन',8,NULL,501,'टर'),
 (135626,'hi','टेरैस्पिडी',8,NULL,501,'टर'),
@@ -350987,7 +350719,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (138217,'hi','विकिरण अपार्य',8,NULL,533,'वक'),
 (138218,'hi','रैडियोफ़ोटो',8,NULL,533,'रड'),
 (138219,'hi','रैडियोफ़ोटो',8,NULL,533,'रड'),
-(138220,'hi','रेडियो भा-संदीप्ति',8,NULL,533,'रड'),
 (138221,'hi','जैडियोफ़ाइलाइट',8,NULL,533,'जड'),
 (138222,'hi','विकिरण प्रतिरोध',8,NULL,533,'वक'),
 (138223,'hi','रेडिओसा',8,NULL,533,'रड'),
@@ -351541,7 +351272,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (138717,'hi','संबंध परिसर',8,NULL,539,'सब'),
 (138718,'hi','द्वितीय कोटि की माला',8,NULL,539,'द्व'),
 (138719,'hi','जाति परिसर',8,NULL,539,'जत'),
-(138720,'hi','ताप परिसर',8,NULL,540,'तप'),
 (138721,'hi','नगर-परास',8,NULL,540,'नग'),
 (138722,'hi','परिवर्तन-परिसर',8,NULL,540,'पर'),
 (138723,'hi','पशु अनुकूलन परिसर',8,NULL,539,'पश'),
@@ -351930,7 +351660,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (139061,'hi','निश्षिप',8,NULL,199,'नश'),
 (139062,'hi','निश्षिप',8,NULL,199,'नश'),
 (139063,'hi','पंक मैदान',8,NULL,200,'पक'),
-(139064,'hi','प्रमापी समीकरण',7,'773',814,'प्र'),
 (139065,'hi','रैंक',8,NULL,544,'रक'),
 (139065,'hi','समुद्री स्टैक',8,NULL,544,'सम'),
 (139066,'hi','म्यूल कताई फ्रेम खच्चरवान',8,NULL,200,'म्य'),
@@ -358071,7 +357800,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (144367,'hi','आर. एन. ए. रेप्लिकिस',8,NULL,602,'आर'),
 (144368,'hi','आर. एन. ए. विषाणु',8,NULL,602,'आर'),
 (144369,'hi','आर. एन. ए. विषाणु',8,NULL,602,'आर'),
-(144370,'hi','खनिज रत्तायन खनिज वर्गकिरण',8,NULL,166,'खन'),
 (144371,'hi','मोरिया',8,NULL,191,'मर'),
 (144372,'hi','प्त- ग र त',10,'910',202,'प्त'),
 (144373,'hi','सड़क',8,NULL,602,'सड'),
@@ -358964,7 +358692,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (145118,'hi','घूर्णनांक',8,NULL,611,'घर'),
 (145119,'hi','घूर्णनांक',8,NULL,611,'घर'),
 (145120,'hi','घूर्णन हास प्रभाव',8,NULL,611,'घर'),
-(145121,'hi','घूर्णन प्रभाव',6,'112',123,'घर'),
 (145122,'hi','आवर्तन घास',8,NULL,611,'आव'),
 (145123,'hi','आवर्तन घासस्थल',8,NULL,611,'आव'),
 (145124,'hi','घूर्णन समूह',8,NULL,611,'घर'),
@@ -359738,8 +359465,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (145771,'hi','भीड़ के समय यातायात',8,NULL,618,'भड'),
 (145772,'hi','सरपत की चटाई',8,NULL,618,'सर'),
 (145773,'hi','व्यय का म्राधिक्य',10,'1137',429,'व्य'),
-(145774,'hi','रसल पृदाकु',8,NULL,618,'रस'),
-(145774,'hi','रसल घोणस',8,NULL,618,'रस'),
 (145775,'hi','रसल परिघटना',8,NULL,618,'रस'),
 (145776,'hi','रसेल-विरोधाभास',8,NULL,618,'रस'),
 (145777,'hi','रसेल-मिश्रण',8,NULL,618,'रस'),
@@ -360539,7 +360264,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (146465,'hi','प्रतिचयन स्पंद',8,NULL,628,'प्र'),
 (146466,'hi','प्रतिचयन दर',6,'112',123,'प्र'),
 (146467,'hi','प्रतिचयन अनुपात',8,NULL,628,'प्र'),
-(146468,'hi','प्रतिचयन नित्यक्रम',8,NULL,628,'प्र'),
 (146469,'hi','प्रतिचयन स्पेक्ट्रम',6,'112',123,'प्र'),
 (146470,'hi','प्रतिदर्शी सर्वेक्षण',8,NULL,628,'प्र'),
 (146471,'hi','प्रतिदर्शी सर्वेक्षण',8,NULL,628,'प्र'),
@@ -361371,7 +361095,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (147186,'hi','लघुता का',8,NULL,636,'लघ'),
 (147187,'hi','सर्वेक्षण पैमाना',8,NULL,636,'सर'),
 (147188,'hi','द्वि-आधारी माप',8,NULL,636,'द्व'),
-(147189,'hi','मापनी प्राचल',8,NULL,636,'मप'),
 (147190,'hi','मापनी प्राचल',6,'113',124,'मप'),
 (147191,'hi','बृहत्‌ मान परिघटना',8,NULL,17,'बह'),
 (147191,'hi','बड़े पैमाने की धरिघटना',8,NULL,17,'बड'),
@@ -361672,7 +361395,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (147453,'hi','संशयवाद',10,'1147',439,'सश'),
 (147454,'hi','राजदंड',5,'36',58,'रज'),
 (147454,'hi','सेप्टर',5,'36',58,'सप'),
-(147455,'hi','गुप्त समुदाय',8,NULL,654,'गप'),
 (147456,'hi','शाल निकष',8,NULL,639,'शल'),
 (147457,'hi','शैफर अम्ल',8,NULL,639,'शफ'),
 (147458,'hi','शैफर',8,NULL,639,'शफ'),
@@ -361973,7 +361695,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (147721,'hi','सिऐडोफाइट',8,NULL,643,'सऐ'),
 (147722,'hi','छायाप्रक्षेपकी',10,'1149',441,'छय'),
 (147723,'hi','सामाजिक प्रतिपुष्टि',10,'1201',493,'सम'),
-(147724,'hi','नितंब शिरा',8,NULL,643,'नत'),
 (147725,'hi','नितंब',8,NULL,643,'नत'),
 (147725,'hi','नितंबी',8,NULL,643,'नत'),
 (147726,'hi','नितंब धमनी',8,NULL,643,'नत'),
@@ -362072,7 +361793,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (147812,'hi','सेलेनियमधर',8,NULL,660,'सल'),
 (147813,'hi','चांद्रपृष्ठिकी',8,NULL,660,'चद'),
 (147813,'hi','चंद्रभूगौल',8,NULL,660,'चद'),
-(147814,'hi','भूचंद्रबदध उपग्रह',6,'114',125,'भच'),
 (147815,'hi','सिलिनोफीन',8,NULL,660,'सल'),
 (147816,'hi','चंद्रानुवर्तन',8,NULL,660,'चद'),
 (147817,'hi','सिलिनस अम्ल',8,NULL,660,'सल'),
@@ -362860,7 +362580,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (148475,'hi','अस्थिचयत',10,'1157',449,'अस'),
 (148476,'hi','द्वितीय भविष्यत्‌',3,'88',107,'द्व'),
 (148476,'hi','द्वितीय भविष्यत्‌ (काल)',4,'191',216,'द्व'),
-(148477,'hi','द्वितीय पीढ़ी का न्यूट्रॉन',8,NULL,653,'द्व'),
 (148478,'hi','द्वितीय पीढ़ी अभिकलित्र',1,'119',131,'द्व'),
 (148479,'hi','द्वितीय पीढ़ी अभिकलित्र',2,'318',342,'द्व'),
 (148479,'hi','द्वितीय पीढ़ी कंप्यूटर',2,'318',342,'द्व'),
@@ -363806,7 +363525,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (149279,'hi','स्वतःआधायंक व्याकरण',10,'1163',455,'स्व'),
 (149280,'hi','स्वनियोजित',10,'1163',455,'स्व'),
 (149281,'hi','स्वनियोजन',10,'1163',455,'स्व'),
-(149282,'hi','आत्म-वधेत',10,'1163',455,'आत'),
 (149283,'hi','नैज ऊर्जा',8,NULL,661,'नज'),
 (149284,'hi','ग्रात्म-सम्मात',10,'1163',455,'ग्र'),
 (149285,'hi','आात्म-मूल्यांकन',10,'1163',455,'आत'),
@@ -363881,7 +363599,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (149353,'hi','स्वलांबिक',8,NULL,662,'स्व'),
 (149354,'hi','स्वपोष प्रवृत्तियां',10,'1164',456,'स्व'),
 (149355,'hi','स्वस्थायीकरण',10,'1164',456,'स्व'),
-(149356,'hi','स्वत:शाएवतता आत्म-शक्ति',10,'1164',456,'स्व'),
 (149357,'hi','स्वपरिरक्षी हल',8,NULL,662,'स्व'),
 (149358,'hi','स्वपरिरक्षी हल',8,NULL,662,'स्व'),
 (149359,'hi','स्वदाब पृथुलन',8,NULL,662,'स्व'),
@@ -366820,7 +366537,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (151876,'hi','अमिका',8,NULL,690,'अम'),
 (151877,'hi','साइडा',8,NULL,690,'सइ'),
 (151878,'hi','उथला भारवाही पोत',8,NULL,680,'उथ'),
-(151879,'hi','नाक्षत्र सारणी',6,'116',127,'नक'),
 (151880,'hi','लोहरागी',8,NULL,691,'लह'),
 (151881,'hi','लोहदर्शी',8,NULL,691,'लह'),
 (151882,'hi','पार्श्व',8,NULL,690,'पर'),
@@ -366873,9 +366589,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (151924,'hi','पार्श्वदर्शी वायुवर्ती',6,'116',127,'पर'),
 (151925,'hi','पार्श्वदर्श रेडार',6,'116',127,'पर'),
 (151926,'hi','पावे काट',10,'1185',477,'पव'),
-(151927,'hi','पार्श्व क्षुरक',10,'1185',477,'पर'),
-(151927,'hi','पाएवं क्षुरणी',10,'1185',477,'पए'),
-(151927,'hi','पार्श्व खुरचनी',10,'1185',477,'पर'),
 (151928,'hi','बगली धागा-सिलाई',10,'1185',477,'बग'),
 (151929,'hi','द्विकरेखा',8,NULL,691,'द्व'),
 (151930,'hi','पार्श्व-डाल अनुपात',8,NULL,691,'पर'),
@@ -366899,7 +366612,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (151946,'hi','पक्ष-पट',10,'1185',477,'पक'),
 (151947,'hi','आवृत्ति',8,NULL,690,'आव'),
 (151948,'hi','आवृत्ति',8,NULL,690,'आव'),
-(151949,'hi','नाक्षत्र',8,NULL,690,'नक'),
 (151950,'hi','नाक्षत्र आह्निक परिवर्तन',8,NULL,691,'नक');
 INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
 (151951,'hi','नाक्षत्र घंटा',8,NULL,691,'नक'),
@@ -367591,7 +367303,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (152542,'hi','सरल चयन',1,'123',135,'सर'),
 (152543,'hi','सरल बफरन',2,'328',352,'सर'),
 (152544,'hi','एकस्फोटी ज्वालामुखी कुंड सरल सोपानी पात',8,NULL,697,'एक'),
-(152545,'hi','एकवेधी हाइक',8,NULL,697,'एक'),
 (152546,'hi','सरल संवृत जोरदां चाप',8,NULL,697,'सर'),
 (152547,'hi','सरल संवृत',8,NULL,697,'सर'),
 (152548,'hi','साधारण संपीडन तरंग',8,NULL,697,'सध'),
@@ -367914,7 +367625,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (152821,'hi','एक आबंध',8,NULL,700,'एक'),
 (152822,'hi','एकल चयकन',1,'124',136,'एक'),
 (152823,'hi','एकल एकल आश्रय',2,'330',354,'एक'),
-(152824,'hi','एकल कोशिका वियोजन',8,NULL,700,'एक'),
 (152825,'hi','एक-कोशीय शैवाल',8,NULL,700,'एक'),
 (152826,'hi','एकल चैनल एकस्पंद',6,'117',128,'एक'),
 (152827,'hi','एकल परिपथ',1,'124',136,'एक'),
@@ -368342,7 +368052,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (153201,'hi','गतिपदी',10,'1251',543,'गत'),
 (153201,'hi','स्ट ट्रोफी',10,'1251',543,'स्ट'),
 (153202,'hi','हड़ताल-प्रभावित माल',10,'1251',543,'हड'),
-(153203,'hi','संरचनात्मक विश्लेषण',10,'1251',543,'सर'),
 (153204,'hi','प्रवणित संघि',10,'1251',543,'प्र'),
 (153204,'hi','ढलबां जोड़',10,'1251',543,'ढल'),
 (153205,'hi','शर्बत',8,NULL,705,'शर'),
@@ -368487,7 +368196,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (153314,'hi','स्कैटॉक्सिल',8,NULL,706,'स्क'),
 (153315,'hi','हिमविदर क्षेत्र',8,NULL,706,'हम'),
 (153316,'hi','(हिमलहर)',8,NULL,706,'हम'),
-(153317,'hi','कंकाल-अक्ष',8,NULL,706,'कक'),
 (153318,'hi','अनुसूची',10,'1193',485,'अन'),
 (153319,'hi','स्कीडोफायर',8,NULL,706,'स्क'),
 (153320,'hi','प्रकीर्ण फेनोक़िस्टी',8,NULL,706,'प्र'),
@@ -368864,7 +368572,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (153615,'hi','स्‍्लेकर',8,NULL,709,'स्ल'),
 (153616,'hi','चूर्णशमन',8,NULL,709,'चर'),
 (153616,'hi','बुझाना',8,NULL,709,'बझ'),
-(153617,'hi','मानक भार',10,'1233',525,'मन'),
 (153618,'hi','अपमातवचन',10,'1194',486,'अप'),
 (153618,'hi','झपवधत',10,'1194',486,'झप'),
 (153619,'hi','स्लैनेज',8,NULL,709,'स्ल'),
@@ -370379,7 +370086,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (154906,'hi','सोडियम वाष्प लैम्प',8,NULL,719,'सड'),
 (154907,'hi','सॉडोलिन',8,NULL,719,'सड'),
 (154908,'hi','रीठा',8,NULL,717,'रठ'),
-(154909,'hi','समाजीय घटनाएं',10,'1206',498,'सम'),
 (154910,'hi','अभिनेयता',10,'1229',521,'अभ'),
 (154910,'hi','मंचानुकूलता',10,'1229',521,'मच'),
 (154911,'hi','सोफियोनी',8,NULL,719,'सफ'),
@@ -370560,7 +370266,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (155060,'hi','अंतः भूस्तारी',8,NULL,720,'अत'),
 (155061,'hi','अंतहित पूंजी प्रच्छस्त तुलना',10,'727',15,'अत'),
 (155062,'hi','सम यातायात',10,'1197',489,'सम'),
-(155063,'hi','टांकिया लेप',10,'1210',502,'टक'),
 (155064,'hi','भूमि',8,NULL,720,'भम'),
 (155065,'hi','भूमि',8,NULL,720,'भम'),
 (155066,'hi','मृदा अम्लता',8,NULL,720,'मद'),
@@ -370707,7 +370412,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (155196,'hi','सौर वायुमंडलीय ज्वार',8,NULL,722,'सर'),
 (155197,'hi','सौर उपांग',8,NULL,722,'सर'),
 (155198,'hi','सौर सेल आरोपण पटट',6,'118',129,'सर'),
-(155199,'hi','सोर कालानुक्रम',10,'1210',502,'सर'),
 (155200,'hi','सौर वर्णमंडल',8,NULL,722,'सर'),
 (155201,'hi','सौर वर्णमंडल',8,NULL,722,'सर'),
 (155202,'hi','सोर ऊष्मांक',10,'1210',502,'सर'),
@@ -373366,7 +373070,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (157436,'hi','प्रचक्रण राकेट',6,'121',132,'प्र'),
 (157437,'hi','प्रचक्रणी क़रमवीक्षण मेघ कैमरा',6,'121',132,'प्र'),
 (157438,'hi','प्रचक्रण क्रमवीक्षण',6,'121',132,'प्र'),
-(157439,'hi','प्रचक्रण सुग्राही',8,NULL,747,'प्र'),
 (157440,'hi','प्रचक्रण सम्ष्टि',8,NULL,747,'प्र'),
 (157441,'hi','प्रचक्रण-प्रचक्रण युग्मन',8,NULL,747,'प्र'),
 (157442,'hi','प्रचक्रण-प्रचक्रण युग्मन',8,NULL,747,'प्र'),
@@ -374316,8 +374019,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (158236,'hi','शल्कास्थि',8,NULL,755,'शल'),
 (158236,'hi','स्क्वामोसल',8,NULL,755,'स्क'),
 (158237,'hi','शल्कसम',8,NULL,755,'शल'),
-(158238,'hi','उपकला',8,NULL,755,'उप'),
-(158238,'hi','एपीथीलियम',8,NULL,755,'एप'),
 (158239,'hi','पालिका',8,NULL,755,'पल'),
 (158240,'hi','पालिकी',8,NULL,755,'पल'),
 (158241,'hi','वर्ग-प्रतिप्रिज्म',8,NULL,755,'वर'),
@@ -374804,8 +374505,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (158659,'hi','स्टैलैग्माइटी संगमरमर',8,NULL,759,'स्ट'),
 (158660,'hi','स्टैलग्मोमीटर',8,NULL,759,'स्ट'),
 (158660,'hi','बिंदुमापी',8,NULL,759,'बद'),
-(158661,'hi','दिवाला लाभांश- विवरण',10,'1235',527,'दव'),
-(158662,'hi','सांख्यिकीय लागत फलन',8,NULL,766,'सख'),
 (158663,'hi','बंध्य कोशिका',8,NULL,759,'बध'),
 (158663,'hi','निम्नकोशिका',8,NULL,759,'नम'),
 (158664,'hi','डंडीकार',12,'58',64,'डड'),
@@ -375764,7 +375463,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (159501,'hi','सांख्यिकीय बंटन',8,NULL,766,'सख'),
 (159502,'hi','सांख्यिकीय आर्थिक सूचना',8,NULL,766,'सख'),
 (159503,'hi','सांख्यिकीय अर्थशास्त्र',8,NULL,766,'सख'),
-(159504,'hi','सांख्यिकीय इंजीनियरी',8,NULL,766,'सख'),
 (159505,'hi','सांड्यिकीय अन्वेषण',8,NULL,766,'सड'),
 (159506,'hi','सांख्यिकीय संतुलन',8,NULL,766,'सख'),
 (159507,'hi','सांख्यिकीय त्रुटि',8,NULL,766,'सख'),
@@ -376417,7 +376115,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (160057,'hi','स्टीरियोस्कोप',8,NULL,774,'स्ट'),
 (160058,'hi','त्रिविमदर्शी',8,NULL,774,'त्र'),
 (160058,'hi','स्टीरियोस्कोप',8,NULL,774,'स्ट'),
-(160059,'hi','अतिसीम मुद्रण धातु',8,NULL,774,'अत'),
 (160060,'hi','स्टरक्यूलिएसी',8,NULL,773,'स्ट'),
 (160061,'hi','दृढ़ कोशिका',8,NULL,773,'दढ'),
 (160062,'hi','दृढ़कोशिका-पूल',8,NULL,773,'दढ'),
@@ -376916,7 +376613,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (160474,'hi','स्टोकेस्टिक विधि',8,NULL,778,'स्ट'),
 (160474,'hi','प्रसंभाव्य विधि',8,NULL,778,'प्र'),
 (160475,'hi','प्रसंभाव्य',8,NULL,778,'प्र'),
-(160476,'hi','प्रसंभाव्य प्राचल',8,NULL,778,'प्र'),
 (160477,'hi','प्रसंभाव्य प्रक्रम',1,'130',142,'प्र'),
 (160478,'hi','प्रसंभाव्य',8,NULL,778,'प्र'),
 (160479,'hi','प्रसंभाव्य प्रोग्रामन',8,NULL,778,'प्र'),
@@ -377263,7 +376959,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (160759,'hi','अंडारण',6,'123',134,'अड'),
 (160760,'hi','भंडारण नियतन',1,'130',142,'भड'),
 (160761,'hi','भंडारण नियतन',2,'339',363,'भड'),
-(160762,'hi','संचय और निरीक्षण-निदेशालव',12,'59',65,'सच'),
 (160763,'hi','भंडारण क्षेत्र',1,'130',142,'भड'),
 (160764,'hi','संचायक बैटरी',8,NULL,781,'सच'),
 (160765,'hi','संचायक बैटरी',8,NULL,781,'सच'),
@@ -378867,7 +378562,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (162123,'hi','सब-बोरिक अम्ल',8,NULL,797,'सब'),
 (162124,'hi','उपशाखा',10,'1254',546,'उप'),
 (162125,'hi','उपशाखा',4,'212',237,'उप'),
-(162126,'hi','अवक्लोमी',8,NULL,797,'अव'),
 (162127,'hi','उपवाहक प्रस्फोट',8,NULL,797,'उप'),
 (162128,'hi','उपवाहक विभेदक',8,NULL,797,'उप'),
 (162129,'hi','उपवाहक संकेत',8,NULL,797,'उप'),
@@ -378980,7 +378674,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (162218,'hi','उपक्षेत्रीय संस्कृति',10,'1258',550,'उप'),
 (162219,'hi','उप-रजिस्टर',8,NULL,803,'उप'),
 (162220,'hi','अववियोजन अवविभेदन',6,'123',134,'अव'),
-(162221,'hi','अतिसूक्ष्म क्रिस्टल',8,NULL,802,'अत'),
 (162222,'hi','ड उप नियम',10,'1259',551,'डउ'),
 (162223,'hi','उप रिडबर्ग संक्रमण',8,NULL,803,'उप'),
 (162224,'hi','उप विक्रय है उप ह विक्री',10,'1259',551,'उप'),
@@ -379083,7 +378776,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (162308,'hi','संपादन',10,'1254',546,'सप'),
 (162308,'hi','उप-संपादन',10,'1254',546,'उप'),
 (162309,'hi','उपतीमा',8,NULL,797,'उप'),
-(162310,'hi','उपकेशिका-अंतराकाश',8,NULL,797,'उप'),
 (162311,'hi','उपकेशिकीय अंतराल',8,NULL,797,'उप'),
 (162312,'hi','उपराजधानी',8,NULL,797,'उप'),
 (162313,'hi','उपप्रमुख शिरा',8,NULL,797,'उप'),
@@ -381781,8 +381473,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (164606,'hi','प्रतिदर्श समूह',8,NULL,824,'प्र'),
 (164607,'hi','प्रमार्ज',6,'124',135,'प्र'),
 (164608,'hi','प्रमार्ज चौड़ाई',6,'124',135,'प्र'),
-(164609,'hi','अपब्रजन',8,NULL,824,'अप'),
-(164609,'hi','स्वीलन',8,NULL,824,'स्व'),
 (164610,'hi','स्वेदन पेटी',8,NULL,824,'स्व'),
 (164611,'hi','स्वेद शीतलन',8,NULL,824,'स्व'),
 (164611,'hi','शीतलन रे',8,NULL,824,'शत'),
@@ -382246,7 +381936,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (165007,'hi','कला में प्रतीक',4,'217',242,'कल'),
 (165008,'hi','सिम्ब्रैन्कि आइ',8,NULL,827,'सम'),
 (165009,'hi','संमाध्यिका रेखा माध्यिका संयुग्मी रेखा)',8,NULL,827,'सम'),
-(165010,'hi','ड',7,'619',660,NULL),
 (165011,'hi','सिश्रधातु मान',10,'1278',570,'सश'),
 (165012,'hi','सिश्रधातु मान',10,'1278',570,'सश'),
 (165013,'hi','संमाध्यिका बिन्दु सममितपुष्पी',8,NULL,828,'सम'),
@@ -383267,8 +382956,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (165862,'hi','व्यवस्थित मनन',10,'1282',574,'व्य'),
 (165862,'hi','व्यवस्थित भनुचितन',10,'1282',574,'व्य'),
 (165863,'hi','व्यवस्थित ग्राढ्य अंक',10,'1282',574,'व्य'),
-(165864,'hi','व्यवस्थित नमूना-चयन',10,'1282',574,'व्य'),
-(165864,'hi','सुयोजित प्रतिदर्श-ग्रहण',10,'1282',574,'सय'),
 (165865,'hi','व्यवस्थित नमूना',10,'1282',574,'व्य'),
 (165865,'hi','सुयोजित प्रतिदर्श',10,'1282',574,'सय'),
 (165866,'hi','व्यवस्थित सारणी',10,'1282',574,'व्य'),
@@ -383278,7 +382965,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (165869,'hi','वर्गीकरणतः',8,NULL,834,'वर'),
 (165869,'hi','क्रमबद्धतः',8,NULL,834,'क्र'),
 (165870,'hi','व्यवस्थात्मकता',3,'102',121,'व्य'),
-(165871,'hi','एकप्राती व्यवस्थित प्रतिदर्श_',8,NULL,49,'एक'),
 (165872,'hi','पद्धतीयन',8,NULL,835,'पद'),
 (165872,'hi','क्रमबन्धन',8,NULL,835,'क्र'),
 (165873,'hi','वर्गीकरणविज्ञ',8,NULL,835,'वर'),
@@ -389783,7 +389469,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (171403,'hi','स्थाननाम',8,NULL,895,'स्थ'),
 (171404,'hi','स्थान-नाम विद्या',8,NULL,895,'स्थ'),
 (171405,'hi','स्थान-नाम विद्या',8,NULL,895,'स्थ'),
-(171406,'hi','सन',7,'914',955,'सन'),
 (171407,'hi','मूलस्थानप्ररुप',8,NULL,895,'मल'),
 (171407,'hi','स्थानप्ररूप',8,NULL,895,'स्थ'),
 (171408,'hi','मूलस्थानप्ररुप',8,NULL,895,'मल'),
@@ -391840,6 +391525,7 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (173115,'hi','प्रबंध',10,'1336',628,'प्र'),
 (173116,'hi','विवेचन',8,NULL,913,'वव'),
 (173117,'hi','विवेचन',8,NULL,913,'वव'),
+(173118,'hi','अनुक्रमी उपचार',6,'115',126,'अन'),
 (173118,'hi','अनुकूलन',6,'132',143,'अन'),
 (173119,'hi','उपचार वर्ग-माध्य',8,NULL,913,'उप'),
 (173120,'hi','पुरालेख अभिक्रियण',10,'1336',628,'पर'),
@@ -391996,7 +391682,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (173238,'hi','उपनति',8,NULL,914,'उप'),
 (173239,'hi','प्रवृत्ति विश्लेषण',2,'365',389,'प्र'),
 (173239,'hi','प्रचलन विश्लेषण',2,'365',389,'प्र'),
-(173240,'hi','उपनति निराकरण',8,NULL,914,'उप'),
 (173241,'hi','उपनति आकल',8,NULL,914,'उप'),
 (173242,'hi','प्रवृत्ति आलेख',8,NULL,914,'प्र'),
 (173242,'hi','प्रवृत्ति ग्राफ',8,NULL,914,'प्र'),
@@ -393369,7 +393054,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (174418,'hi','न्यास भूभाग',8,NULL,929,'न्य'),
 (174419,'hi','न्यास-क्षे्',10,'1343',635,'न्य'),
 (174420,'hi','न्यास-क्षे्',10,'1343',635,'न्य'),
-(174421,'hi','न्यासिता भुभाग',8,NULL,929,'न्य'),
 (174422,'hi','ब्यासी',10,'1343',635,'ब्य'),
 (174423,'hi','न्यासी',8,NULL,929,'न्य'),
 (174424,'hi','न्यासी परिवार',10,'1343',635,'न्य'),
@@ -398687,7 +398371,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (179064,'hi','दिक्‍्घूर्णन',8,NULL,977,'दक'),
 (179065,'hi','दक्षिणावर्त पवन',8,NULL,977,'दक'),
 (179066,'hi','वैगर्ड नियम',8,NULL,977,'वग'),
-(179067,'hi','वनस्पति क्षार',8,NULL,977,'वन'),
 (179068,'hi','वनस्पति',8,NULL,977,'वन'),
 (179068,'hi','शाक',8,NULL,977,'शक'),
 (179069,'hi','वनस्पति',8,NULL,977,'वन'),
@@ -402040,8 +401723,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (181904,'hi','सांडागारिक',10,'1391',683,'सड'),
 (181905,'hi','मालगोदाम प्रभार',10,'1391',683,'मल'),
 (181906,'hi','मालगोदामी कजं',10,'1391',683,'मल'),
-(181907,'hi','मालगोदाम पत्तन',10,'1391',683,'मल'),
-(181907,'hi','भांडागार पत्त युद्ध-स्थापता)',10,'1391',683,'भड'),
 (181908,'hi','जीवाण्विक युद्ध',9,'118',194,'जव'),
 (181908,'hi','कमीशन',9,'255',331,'कम'),
 (181909,'hi','मुड',10,'1391',683,'मड'),
@@ -403929,7 +403610,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (183484,'hi','पूर्णकालिक श्रमिक',10,'1400',692,'पर'),
 (183485,'hi','संपूर्ण शब्द पठन',3,'111',130,'सप'),
 (183486,'hi','सकलता',3,'111',130,'सक'),
-(183487,'hi','थोक',10,'1400',692,'थक'),
 (183488,'hi','थोक पुस्तक व्यापार',10,'1400',692,'थक'),
 (183489,'hi','थोक विक्रय एजेन्ट',10,'1400',692,'थक'),
 (183490,'hi','_यापार प्रतिष्ठान थोक वितरण क्षेत्र है',8,NULL,1023,'यप'),
@@ -406677,7 +406357,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (185790,'hi','क्षेत्र द्रयंक',1,'147',159,'क्ष'),
 (185791,'hi','क्षेत्र विट',8,NULL,1045,'क्ष'),
 (185791,'hi','पहिचान विट',8,NULL,1045,'पह'),
-(185792,'hi','संस्पर्श कायांतरण',7,'411',452,'सस'),
 (185793,'hi','जोन जीवाश्म',8,NULL,1045,'जन'),
 (185794,'hi','र क्षत्रश: भाड़ा दरः',10,NULL,709,'रक'),
 (185795,'hi','क क्षत्रश: भाड़ा दर',10,NULL,711,'कक'),
@@ -407369,8 +407048,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (186328,'hi','कोष्डीकरण',7,'381',422,'कष'),
 (186329,'hi','संकुलमितीयतः',7,'387',428,'सक'),
 (186329,'hi','संकुलमितौय रीति से',7,'387',428,'सक'),
-(186330,'hi','संयुक्‍त ट्रान्जिस्टर',7,'390',431,'सय'),
-(186331,'hi','संमीडयता दाब परिकल्पना',7,'392',433,'सम'),
 (186332,'hi','संपीडन अवतलन',7,'393',434,'सप'),
 (186333,'hi','सांट्रण-आय्रित अर्घ नियम',7,'395',436,'सट'),
 (186334,'hi','विन्यास-अन्योन्यक्रिया',7,'401',442,'वन'),
@@ -407561,7 +407238,6 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (186504,'hi','चुंबक द्रवस्यैतिक स्थायित्व',8,NULL,94,'चब'),
 (186505,'hi','चुंबक द्रवस्थैतिकी',8,NULL,94,'चब'),
 (186506,'hi','मैंगेनहेडिनबर्गाइट',8,NULL,100,'मग'),
-(186507,'hi','मास्टर संपात गणित्र',8,NULL,111,'मस'),
 (186508,'hi','मैक्सवेल-वोल्टसमान बंटन नियम',8,NULL,118,'मक'),
 (186509,'hi','मैक्सवेल-वोल्टसमान बंटन नियम',8,NULL,118,'मक'),
 (186510,'hi','पैक्सवेल-बोल्टसमान सांख्यिकी',8,NULL,118,'पक'),
@@ -407930,7 +407606,332 @@ INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUE
 (186926,'hi','भारित सवंविध प्रतिनिधान प्रणाली',10,'1397',689,'भर'),
 (186927,'hi','वायुपूरित =a विंजर',8,NULL,1026,'वय'),
 (186928,'hi','वायुपूरित =a विंजर',8,NULL,1026,'वय'),
-(186929,'hi','सपुच्चयंतर्गत प्रसरण',8,NULL,1028,'सप');
+(186929,'hi','सपुच्चयंतर्गत प्रसरण',8,NULL,1028,'सप'),
+(186930,'hi','प्रत्यायित पुस्तकालय',9,'13',87,'प्र'),
+(186931,'hi','ध्वानिक दुर्नम्पता ध्वनि-मात्रक',7,'20',59,'ध्व'),
+(186932,'hi','ध्वानिक पार्श्व रेखा',7,'21',60,'ध्व'),
+(186933,'hi','क्रिया प्रायिकता',7,'25',64,'क्र'),
+(186934,'hi','सक्रियित कैथोड',7,'25',64,'सक'),
+(186935,'hi','योगज परिष्कृति',7,'29',68,'यग'),
+(186936,'hi','समायोज्य लेन्स धारक',7,'33',72,'सम'),
+(186937,'hi','वातित्र',7,'37',76,'वत'),
+(186938,'hi','ऐरोसॉल कण',7,'40',79,'ऐर'),
+(186939,'hi','वांतरिक्ष यान',6,'4',15,'वत'),
+(186940,'hi','पुंज प्रतिक्षेप',7,'44',83,'पज'),
+(186941,'hi','त्रिक समाज',7,'44',83,'त्र'),
+(186941,'hi','खेतिहर समाज',7,'44',83,'खत'),
+(186942,'hi','सम्भिश्रप्राय प्रतिचित्रण',7,'61',100,'सम'),
+(186943,'hi','सम्मिश्रप्राय प्रसमष्टि',7,'61',100,'सम'),
+(186944,'hi','ऐल्फा अस्थायी',7,'63',102,'ऐल'),
+(186945,'hi','स्थिरकस्थान',7,'80',119,'स्थ'),
+(186945,'hi','लंगरंगाह',7,'80',119,'लग'),
+(186946,'hi','ऐनिलीन परीक्षण',7,'87',126,'ऐन'),
+(186947,'hi','वार्षिक तोरण',7,'90',129,'वर'),
+(186948,'hi','दक्षिणधुवीय अभिसरण',7,'93',132,'दक'),
+(186949,'hi','प्रतिसंघनन पेन्ट',7,'99',138,'प्र'),
+(186950,'hi','अनुप्रयुक्त ज्यामिति*',7,'111',150,'अन'),
+(186951,'hi','क्षेत्रीय निर्देशांक',7,'119',158,'क्ष'),
+(186952,'hi','उच्चारित भाषा',9,'88',164,'उच'),
+(186953,'hi','सहचारी समुच्चय',7,'132',171,'सह'),
+(186954,'hi','साहचर्य-संबंध',7,'133',172,'सह'),
+(186955,'hi','खगोलीय ज्वारभाटा जनक बल',7,'136',175,'खग'),
+(186956,'hi','आयु विद्युत',6,'10',21,'आय'),
+(186956,'hi','वायु मंडलीय विद्युत',6,'10',21,'वय'),
+(186957,'hi','श्रव्य आवृत्ति प्रवर्धक',7,'144',183,'श्र'),
+(186958,'hi','स्वतः आयनन',7,'149',188,'स्व'),
+(186959,'hi','स्वचालित ब्यूरेट',7,'149',188,'स्व'),
+(186960,'hi','प्राक्षेपिक परीक्षण मुक्त प्रक्षेप पथ',6,'13',24,'प्र'),
+(186961,'hi','हस्त संच पीडक',7,'837',878,'हस'),
+(186962,'hi','आधार परिच्छेद',7,NULL,216,'आध'),
+(186963,'hi','कुंड विद्युत-विलेपन',6,'14',25,'कड'),
+(186964,'hi','विकिरणपुंज परकषेप्य',7,'184',225,'वक'),
+(186965,'hi','बरमन घनत्व तुला',7,'192',233,'बर'),
+(186966,'hi','बेसल असमिका',7,'193',234,'बस'),
+(186967,'hi','बायस माइलन',7,'195',236,'बय'),
+(186968,'hi','द्विदिशी माइक्रोफोन',7,'196',237,'द्व'),
+(186969,'hi','किनारा वंधी',7,'200',241,'कन'),
+(186970,'hi','जैव समीरण',7,'201',242,'जव'),
+(186971,'hi','जैव दक्षता',7,'202',243,'जव'),
+(186972,'hi','द्विधुवी तंत्रिका कोशिका',7,'205',246,'द्व'),
+(186973,'hi','द्विचर सरणी-बंटन',7,'208',249,'द्व'),
+(186974,'hi','रकतस्रावशील',7,'214',255,'रक'),
+(186975,'hi','संमिश्रण लक्षण',7,'214',255,'सम'),
+(186976,'hi','अवरोधी दोलक',7,'216',257,'अव'),
+(186977,'hi','गरम पानी का मंड',7,'222',263,'गर'),
+(186978,'hi','परिबद्ध इलेक्ट्रॉन',6,'17',28,'पर'),
+(186979,'hi','बोरॉन न्यूनता रोग',7,'226',267,'बर'),
+(186980,'hi','बाहु कंकाल',7,'232',273,'बह'),
+(186981,'hi','निक्वाध संवरित्र',7,'238',279,'नक'),
+(186981,'hi','निसदन संवरित्र',7,'238',279,'नस'),
+(186982,'hi','कंदीय महाधमनी',7,'249',290,'कद'),
+(186983,'hi','मक्खन सुवास तितली',7,'254',295,'मक'),
+(186984,'hi','काल्डवेल मूषा',7,'262',303,'कल'),
+(186984,'hi','काल्डवेल कृसिबल',7,'262',303,'कल'),
+(186985,'hi','प्रमुर्ख उंददीपेंक',7,'279',320,'प्र'),
+(186986,'hi','अर्जित समंक',7,'588',629,'अर'),
+(186987,'hi','प्राकृत गैसालीन',7,'285',326,'प्र'),
+(186988,'hi','चिपमंक संदलित्र',7,'320',361,'चप'),
+(186989,'hi','क्तोरीनित नेप्तीलीन',7,'322',363,'क्त'),
+(186990,'hi','वर्णप्रतीकी विधि',7,'326',367,'वर'),
+(186991,'hi','पक्ष्माभी वृत्तक',7,'332',373,'पक'),
+(186992,'hi','वृत्तीय चुम्बकन',7,'335',376,'वत'),
+(186993,'hi','पाराशखाग्र वृत्तक',7,'336',377,'पर'),
+(186994,'hi','वर्गीकरण चर',7,'341',382,'वर'),
+(186995,'hi','जलवायवी पृष्ठ भूमि',7,'345',386,'जल'),
+(186996,'hi','सहरूपांतरी',7,'363',404,'सह'),
+(186997,'hi','सह आवर्ती',7,'425',466,'सह'),
+(186998,'hi','तटीय वटिका',7,'355',396,'तट'),
+(186999,'hi','तटीय अपर्वतन',7,'355',396,'तट'),
+(187000,'hi','कोकड गठन',7,'357',398,'कक'),
+(187001,'hi','चयनात्मक अवशोषण गुणांक',7,'360',401,'चय'),
+(187002,'hi','प्रगुही परजीवी',7,'361',402,'प्र'),
+(187003,'hi','प्रगृही काश',7,'361',402,'प्र'),
+(187004,'hi','कान-प्रभाज',7,'363',404,'कन'),
+(187005,'hi','कुंडली कण्डी निर्माण',7,'363',404,'कड'),
+(187006,'hi','सपात गुणाक',7,'363',404,'सप'),
+(187007,'hi','दस्तावेज़ मिलान',9,'243',319,'दस'),
+(187008,'hi','सरख हल',7,'368',409,'सर'),
+(187009,'hi','उपनिवेशी साम्राज्य',7,'370',411,'उप'),
+(187010,'hi','स्तंभीय चक्रिक सौर ज्वाला',7,'373',414,'स्त'),
+(187011,'hi','दण ''कंकती संरचना दाप कोयला',7,'375',416,'दण'),
+(187012,'hi','समापवर्त्य गुण धर्म',7,'378',419,'सम'),
+(187013,'hi','तुलनाकारी स्पेक्ट्मदर्शी',7,'381',422,'तल'),
+(187014,'hi','पूर्ण माप',7,'385',426,'पर'),
+(187015,'hi','संयुक्‍त ट्रान्जिस्टर',7,'390',431,'सय'),
+(187016,'hi','वग-संयोजन',7,'391',432,'वग'),
+(187017,'hi','संमीडयता दाब परिकल्पना',7,'392',433,'सम'),
+(187018,'hi','मूर्त श्रम',9,'277',353,'मर'),
+(187019,'hi','चालक दीर्घवूतज',7,'399',440,'चल'),
+(187020,'hi','चालन इलेक्ट्रॉन',7,'399',440,'चल'),
+(187020,'hi','संयोजकता इलेक्टान',7,'399',440,'सय'),
+(187021,'hi','संबदधतांक',7,'406',447,'सब'),
+(187022,'hi','शंखाकार [खाका [क',9,'285',361,'शख'),
+(187023,'hi','परामर्शदात्नी समिति',9,'293',371,'पर'),
+(187024,'hi','संस्पर्श-मंडल',7,'411',452,'सस'),
+(187025,'hi','समकालीन शिरा',7,'413',454,'सम'),
+(187026,'hi','महाद्वीपीय विद्युत-ग्रिड',7,'413',454,'मह'),
+(187027,'hi','(कन्टूर) तीक्ष्णीकरण',7,'416',457,'कन'),
+(187028,'hi','नियंत्रण इलेक्ट्रॉनिकी',6,'32',43,'नय'),
+(187029,'hi','नियत्रण-अनुभाग',7,'419',460,'नय'),
+(187030,'hi','नियंत्रित संवोजकता',7,'419',460,'नय'),
+(187031,'hi','सहकारी समुदाय',7,'423',464,'सह'),
+(187032,'hi','समन्वयी समावयवता',7,'424',465,'सम'),
+(187032,'hi','उपसहसंयोजन समावयवता',7,'424',465,'उप'),
+(187033,'hi','कोरायटस घटक',6,'33',44,'कर'),
+(187034,'hi','कोक्क्राफ्ट वाल्टन त्वरित्र',7,'357',398,'कक'),
+(187035,'hi','प्रतिधारा विनिमय',7,'439',480,'प्र'),
+(187036,'hi','प्रतितदात्मीकरण',9,'320',398,'प्र'),
+(187037,'hi','युग्मन निकास',7,'441',482,'यग'),
+(187038,'hi','बाड़ा-पोषण',7,'442',483,'बड'),
+(187039,'hi','अनुरंजन प्रदर्शन',7,'442',483,'अन'),
+(187040,'hi','प्रत्ययपत्र-समिति',9,'327',405,'प्र'),
+(187041,'hi','ऋणदाता राष्ट',7,'446',487,'ऋण'),
+(187042,'hi','चाकमप्रय',7,'447',488,'चक'),
+(187043,'hi','क्रिसक्रॉस प्रतिसत',7,'448',489,'क्र'),
+(187044,'hi','क्रांतिक फलन',7,'449',490,'क्र'),
+(187045,'hi','क्रांतिक वेग',7,'450',491,'क्र'),
+(187046,'hi','प्रति लोच',7,'452',493,'प्र'),
+(187047,'hi','झल्लीरूप डिम्भक',7,'655',696,'झल'),
+(187048,'hi','निम्नतापिकी',6,'34',45,'नम'),
+(187049,'hi','गापक जाति',7,'457',498,'गप'),
+(187050,'hi','त्वक श्‍वरान',7,'470',511,'त्व');
+INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
+(187051,'hi','क्यूप्रस-बयूप्री संतुलन',7,'466',507,'क्य'),
+(187052,'hi','वक़रेखी निर्देशांक',7,'469',510,'वक'),
+(187053,'hi','अपकन्ट्री संग्राहित्र',7,'475',516,'अप'),
+(187054,'hi','अपभ्रष्ट',6,'38',49,'अप'),
+(187055,'hi','डेल्टा सुमेलन',7,'501',542,'डल'),
+(187056,'hi','निदर्शक वाक्यांश',9,'369',447,'नद'),
+(187057,'hi','शुष्कन विदर',7,'511',552,'शष'),
+(187058,'hi','प्रतिचुंबकीय परिरक्षण',6,'40',51,'प्र'),
+(187059,'hi','सहज चुम्बकन दिशा',7,'543',584,'सह'),
+(187060,'hi','उच्चिष्ठ की दिशा',7,'543',584,'उच'),
+(187061,'hi','अनुलोम अपप्रटनीय',7,'543',584,'अन'),
+(187062,'hi','अनुलोम प्रश्षपी',7,'543',584,'अन'),
+(187063,'hi','विविकतकर फलन',7,'548',589,'वव'),
+(187064,'hi','विवेचक परीक्षण',7,'548',589,'वव'),
+(187065,'hi','बिन्दु-गुणनफल',7,'565',606,'बन'),
+(187065,'hi','अदिश गुणनफल',7,'565',606,'अद'),
+(187066,'hi','बिन्दु चित्र',7,'565',606,'बन'),
+(187067,'hi','भू-क्रोड',7,'589',630,'भक'),
+(187068,'hi','आइन्सटाइन नियम',6,'46',57,'आइ'),
+(187069,'hi','विद्युत',6,'47',58,'वद'),
+(187070,'hi','वैद्युत संवर्ध',7,'608',649,'वद'),
+(187070,'hi','वैद्युत संवर्धन',7,'608',649,'वद'),
+(187071,'hi','विद्युत-रासायनिक अभिलेखन',7,'608',649,'वद'),
+(187072,'hi','विधुत-अपपटची दिवन का दाब',7,'610',651,'वध'),
+(187073,'hi','विद्युत-चुम्बकीय विभव',7,'611',652,'वद'),
+(187074,'hi','इल्लेक्ट्रॉनी धुवणता',7,'615',656,'इल'),
+(187075,'hi','प्रारंभिक संरचना',7,'619',660,'प्र'),
+(187076,'hi','उत्थापक फ्लटर',6,'48',59,'उत'),
+(187077,'hi','लम्बा गर्त',7,'622',663,'लम'),
+(187078,'hi','कोष्ठ',7,'991',1032,'कष'),
+(187079,'hi','श्रभियांत्रिकी स्नातक ग्रायुविज्ञान तथा शल्य',9,'116',192,'श्र'),
+(187080,'hi','सुपोषण',7,'666',707,'सप'),
+(187080,'hi','यूट्रॉफी',7,'666',707,'यट'),
+(187081,'hi','पर्यावरणी चालन',9,'467',547,'पर'),
+(187081,'hi','पर्यावरणी हेरफेर',9,'467',547,'पर'),
+(187082,'hi','प्रक्षेप',7,'649',690,'प्र'),
+(187083,'hi','तुल्य बालू रुक्षता',7,'651',692,'तल'),
+(187084,'hi','फसल कटाई प्रयाग',7,'451',492,'फस'),
+(187084,'hi','शस्य कर्तन प्रयोग',7,'451',492,'शस'),
+(187085,'hi','अपधर्षी ज्वलन प्रभाव',6,'50',61,'अप'),
+(187086,'hi','त्रुटिपूर्ण लब्धि',6,'50',61,'त्र'),
+(187087,'hi','संस्कृति',9,'474',554,'सस'),
+(187088,'hi','व्याख्यात्मक ज्ञापन',9,'494',576,'व्य'),
+(187088,'hi','व्याख्यात्मक स्मारकपत्न',9,'494',576,'व्य'),
+(187089,'hi','विस्तार विभंग',7,'678',719,'वस'),
+(187090,'hi','दूरश्रावी लाउडस्पीकर',7,'678',719,'दर'),
+(187091,'hi','बहिरंग अभिप्रे रणा',9,'502',584,'बह'),
+(187092,'hi','चक्रीय वीजावली',7,'473',514,'चक'),
+(187093,'hi','निश्चर',7,'712',753,'नश'),
+(187094,'hi','कर्णावर्त गवाक्ष',7,'698',739,'कर'),
+(187095,'hi','फेरो-कंक्रीट',7,'700',741,'फर'),
+(187096,'hi','फिल्म पटलित कागज',7,'708',749,'फल'),
+(187097,'hi','फिन्च आई प्राबल्य अनुबंध',7,'709',750,'फन'),
+(187098,'hi','तनुतानुपात',7,'710',751,'तन'),
+(187099,'hi','फलोरी-व्यंजक',7,'726',767,'फल'),
+(187100,'hi','फ्लटर आवृत्ति',6,'57',68,'फ्ल'),
+(187101,'hi','फ्लटर स्थायित्व निर्धारक',6,'57',68,'फ्ल'),
+(187102,'hi','फूरिये-विश्लेषण',7,'742',783,'फर'),
+(187103,'hi','प्रशाजी अवक्षेपण',7,'744',785,'प्र'),
+(187104,'hi','प्रमाप लंबाई',6,'62',73,'प्र'),
+(187105,'hi','जेती सूचकांक',7,'775',816,'जत'),
+(187106,'hi','आनुवंशिक वाहक',7,'779',820,'आन'),
+(187107,'hi','जॅनन-वलन',7,'780',821,'जन'),
+(187108,'hi','शिइ संबँधक वलय',7,'817',858,'शइ'),
+(187109,'hi','वृद्धिकर हार्मोन',7,'822',863,'वद'),
+(187110,'hi','आवासज रूप',7,'830',871,'आव'),
+(187111,'hi','हरात्मक अन्वालोप',7,'841',882,'हर'),
+(187112,'hi','हिल्बर्ट-श्मिट सिद्धान्त',7,'868',909,'हल'),
+(187113,'hi','अप्रतियोगी',8,NULL,248,'अप'),
+(187114,'hi','करंड अभिविन्यास',7,'881',922,'कर'),
+(187115,'hi','बढ़ी मांग',7,'926',967,'बढ'),
+(187116,'hi','अप्रत्यास्थ परिक्षेत्र',7,'935',976,'अप'),
+(187117,'hi','वंशागत रोधक्षमता',7,'942',983,'वश'),
+(187117,'hi','वेशागत प्रतिरक्षा नची',7,'942',983,'वश'),
+(187118,'hi','असमांगी ट्रांसफार्मर पारंभिक',6,'73',84,'अस'),
+(187118,'hi','आरंभिक',6,'73',84,'आर'),
+(187118,'hi','आदि',6,'73',84,'आद'),
+(187119,'hi','अंतराजातीय सहसंबंध',7,'966',1007,'अत'),
+(187120,'hi','प्रतिलोमी दूरमापी',7,'974',1015,'प्र'),
+(187121,'hi','प्रतिलोमित फफोला',7,'975',1016,'प्र'),
+(187121,'hi','प्रतिलोमित स्फोट',7,'975',1016,'प्र'),
+(187122,'hi','आयनोस्फेयर',2,'186',210,'आय'),
+(187123,'hi','समाकारिता',2,'187',211,'सम'),
+(187124,'hi','सम्दैगिक समरैशिक प्रक्षोभ',7,'993',1034,'सम'),
+(187125,'hi','न्य पिक बुव हुवाद न्यायिक {तण बाहुल्य',9,'711',797,'न्य'),
+(187126,'hi','शुदधगतिक सुसंगत प्रतिबंध',7,'1009',1050,'शद'),
+(187127,'hi','कून परिकलन',7,'1016',1057,'कन'),
+(187128,'hi','संभाविता फलन',8,NULL,42,'सभ'),
+(187129,'hi','चुंबकन-कुंडली',8,NULL,93,'चब'),
+(187130,'hi','मास्टर संपात गणित्र',8,NULL,111,'मस'),
+(187131,'hi','संगम वृत्ति',8,NULL,114,'सग'),
+(187132,'hi','उत्काभ कवच',6,'85',96,'उत'),
+(187133,'hi','खनिज रत्तायन खनिज वर्गकिरण',8,NULL,166,'खन'),
+(187134,'hi','मंगोलकल्प प्रभव',8,NULL,183,'मग'),
+(187135,'hi','बहुपार संधान निरसम',8,NULL,203,'बह'),
+(187136,'hi','विश्लेषण',8,NULL,208,'वश'),
+(187137,'hi','पिरिस्टिक ऐल्कोहॉल',8,NULL,214,'पर'),
+(187138,'hi','नीहारिका',6,'90',101,'नह'),
+(187139,'hi','अनुत्प्रेरित भंजन',8,NULL,247,'अन'),
+(187140,'hi','भकेन्द्रीय',8,NULL,247,'भक'),
+(187141,'hi','असंलग्न नगरीकृत क्षेत्र',8,NULL,248,'अस'),
+(187142,'hi','अवुग्मित दोलक',8,NULL,249,'अव'),
+(187143,'hi','अव्यष्टिंगत़ पिंड',8,NULL,251,'अव'),
+(187144,'hi','प्रेरणहीन प्रतिरोध',8,NULL,251,'प्र'),
+(187145,'hi','असमदिशिक प्रश्नोभ',8,NULL,252,'अस'),
+(187146,'hi','अपूर्णी निर्देश तत्र',8,NULL,256,'अप'),
+(187147,'hi','असम समुग्राहिता',8,NULL,258,'अस'),
+(187148,'hi','अरैखिक कंपन',6,'92',103,'अर'),
+(187149,'hi','अपू्"णवि',8,NULL,252,'अप'),
+(187150,'hi','सामान्य अणु',8,NULL,262,'सम'),
+(187151,'hi','''तैल-निर्जलीकास्क संयंत्र',8,NULL,285,'तल'),
+(187152,'hi','ओन्‍सागर परस्परता-सिद्धांत',8,NULL,291,'ओन'),
+(187153,'hi','इध्टतम',8,NULL,302,'इध'),
+(187154,'hi','अवकल सप्रीकरण की अं',8,NULL,305,'अव'),
+(187155,'hi','_क़रम-प्रतिदर्शज',8,NULL,306,'कर'),
+(187156,'hi','एपिथिल्ट',8,NULL,309,'एप'),
+(187157,'hi','ओर्सा का उपकरण',8,NULL,311,'ओर'),
+(187158,'hi','सिद॒धांत',8,NULL,315,'सद'),
+(187158,'hi','दोलनघाद दोलन आयतन',8,NULL,315,'दल'),
+(187159,'hi','परासरणी नियमन',8,NULL,317,'पर'),
+(187160,'hi','आंशिक पृष्ठ मानचित्र आंशिक',8,NULL,347,'आश'),
+(187161,'hi','अल्पांतरी बंटन',8,NULL,351,'अल'),
+(187162,'hi','पैटर्सन हार्कर पद्धति',8,NULL,351,'पट'),
+(187163,'hi','परिपूर्ण विदलन',8,NULL,362,'पर'),
+(187164,'hi','परिधीय शक्ति ‘e',8,NULL,367,'पर'),
+(187165,'hi','फ़ोनीग्राफ प्रवर्धक',8,NULL,383,'फन'),
+(187166,'hi','फ़ोटॉन प्रेरित अभिक्रिया',8,NULL,388,'फट'),
+(187167,'hi','प्रकाशिक श्यान प्रत्यास्थता',6,'100',111,'प्र'),
+(187168,'hi','जातिवृत्तीय',8,NULL,394,'जत'),
+(187169,'hi','गिरिपद हिमानी',8,NULL,400,'गर'),
+(187170,'hi','ऐनोड प्रदायी वोल्टता',8,NULL,417,'ऐन'),
+(187171,'hi','पठार-उद्गार',8,NULL,416,'पठ'),
+(187172,'hi','राजनीतिक विशेषाधिकार',10,'978',270,'रज'),
+(187173,'hi','समष्टि प्रतिचयन',8,NULL,442,'सम'),
+(187174,'hi','रक्ताणुपूर्व प्रावस्था',8,NULL,461,'रक'),
+(187175,'hi','संरक्षात्मक निरोध',10,'1036',328,'सर'),
+(187176,'hi','आदिप्ररुप मीटर',8,NULL,493,'आद'),
+(187177,'hi','संसूचक',8,NULL,495,'सस'),
+(187178,'hi','रेडियो भा-संदीप्ति',8,NULL,533,'रड'),
+(187179,'hi','ताप परिसर',8,NULL,540,'तप'),
+(187180,'hi','प्रमापी समीकरण',7,'773',814,'प्र'),
+(187181,'hi','घूर्णन प्रभाव',6,'112',123,'घर'),
+(187182,'hi','रसल पृदाकु',8,NULL,618,'रस'),
+(187182,'hi','रसल घोणस',8,NULL,618,'रस'),
+(187183,'hi','प्रतिचयन नित्यक्रम',8,NULL,628,'प्र'),
+(187184,'hi','मापनी प्राचल',8,NULL,636,'मप'),
+(187185,'hi','गुप्त समुदाय',8,NULL,654,'गप'),
+(187186,'hi','नितंब शिरा',8,NULL,643,'नत'),
+(187187,'hi','द्वितीय पीढ़ी का न्यूट्रॉन',8,NULL,653,'द्व'),
+(187188,'hi','आत्म-वधेत',10,'1163',455,'आत'),
+(187189,'hi','स्वत:शाएवतता आत्म-शक्ति',10,'1164',456,'स्व'),
+(187190,'hi','पार्श्व क्षुरक',10,'1185',477,'पर'),
+(187190,'hi','पाएवं क्षुरणी',10,'1185',477,'पए'),
+(187190,'hi','पार्श्व खुरचनी',10,'1185',477,'पर'),
+(187191,'hi','नाक्षत्र',8,NULL,690,'नक'),
+(187192,'hi','नाक्षत्र सारणी',6,'116',127,'नक'),
+(187193,'hi','एकवेधी हाइक',8,NULL,697,'एक'),
+(187194,'hi','एकल कोशिका वियोजन',8,NULL,700,'एक'),
+(187195,'hi','कंकाल-अक्ष',8,NULL,706,'कक'),
+(187196,'hi','समाजीय घटनाएं',10,'1206',498,'सम'),
+(187197,'hi','सोर कालानुक्रम',10,'1210',502,'सर'),
+(187198,'hi','टांकिया लेप',10,'1210',502,'टक'),
+(187199,'hi','भूचंद्रबदध उपग्रह',6,'114',125,'भच'),
+(187200,'hi','प्रचक्रण सुग्राही',8,NULL,747,'प्र');
+INSERT INTO translations (term_id,lang_code,text,source_id,page,leaf,hkey) VALUES
+(187201,'hi','उपकला',8,NULL,755,'उप'),
+(187201,'hi','एपीथीलियम',8,NULL,755,'एप'),
+(187202,'hi','मानक भार',10,'1233',525,'मन'),
+(187203,'hi','दिवाला लाभांश- विवरण',10,'1235',527,'दव'),
+(187204,'hi','सांख्यिकीय लागत फलन',8,NULL,766,'सख'),
+(187205,'hi','सांख्यिकीय इंजीनियरी',8,NULL,766,'सख'),
+(187206,'hi','अतिसीम मुद्रण धातु',8,NULL,774,'अत'),
+(187207,'hi','प्रसंभाव्य प्राचल',8,NULL,778,'प्र'),
+(187208,'hi','संचय और निरीक्षण-निदेशालव',12,'59',65,'सच'),
+(187209,'hi','संरचनात्मक विश्लेषण',10,'1251',543,'सर'),
+(187210,'hi','अवक्लोमी',8,NULL,797,'अव'),
+(187211,'hi','अतिसूक्ष्म क्रिस्टल',8,NULL,802,'अत'),
+(187212,'hi','उपकेशिका-अंतराकाश',8,NULL,797,'उप'),
+(187213,'hi','अपब्रजन',8,NULL,824,'अप'),
+(187213,'hi','स्वीलन',8,NULL,824,'स्व'),
+(187214,'hi','ड',7,'619',660,NULL),
+(187215,'hi','एकप्राती व्यवस्थित प्रतिदर्श_',8,NULL,49,'एक'),
+(187216,'hi','व्यवस्थित नमूना-चयन',10,'1282',574,'व्य'),
+(187216,'hi','सुयोजित प्रतिदर्श-ग्रहण',10,'1282',574,'सय'),
+(187217,'hi','सूक्ष्म संव्यूति',7,'710',751,'सक'),
+(187217,'hi','सुक्ष्म गटन',7,'710',751,'सक'),
+(187218,'hi','सन',7,'914',955,'सन'),
+(187219,'hi','विद्युत-ध्वनिक ऊर्जा परिवर्तित्र',7,'608',649,'वद'),
+(187220,'hi','रूपांतरित प्राप्तांक',10,'1331',623,'रप'),
+(187221,'hi','उपनति निराकरण',8,NULL,914,'उप'),
+(187222,'hi','न्यासिता भुभाग',8,NULL,929,'न्य'),
+(187223,'hi','वनस्पति क्षार',8,NULL,977,'वन'),
+(187224,'hi','मालगोदाम पत्तन',10,'1391',683,'मल'),
+(187224,'hi','भांडागार पत्त युद्ध-स्थापता)',10,'1391',683,'भड'),
+(187225,'hi','थोक',10,'1400',692,'थक'),
+(187226,'hi','संस्पर्श कायांतरण',7,'411',452,'सस');
 INSERT INTO moved (old_id,new_id) VALUES
 (2,186023),
 (3,186024),
@@ -408122,18 +408123,32 @@ INSERT INTO moved (old_id,new_id) VALUES
 (931,186854),
 (970,186201);
 INSERT INTO moved (old_id,new_id) VALUES
+(1743,186930),
 (1768,186202);
 INSERT INTO moved (old_id,new_id) VALUES
 (1817,186855),
 (1826,186203);
 INSERT INTO moved (old_id,new_id) VALUES
+(2038,186935);
+INSERT INTO moved (old_id,new_id) VALUES
+(2210,186931),
+(2212,186932),
 (2221,186204);
 INSERT INTO moved (old_id,new_id) VALUES
-(2313,186205);
+(2262,186937),
+(2313,186205),
+(2385,186938),
+(2387,186939);
+INSERT INTO moved (old_id,new_id) VALUES
+(2543,186933);
+INSERT INTO moved (old_id,new_id) VALUES
+(2560,186934);
 INSERT INTO moved (old_id,new_id) VALUES
 (2832,186206);
 INSERT INTO moved (old_id,new_id) VALUES
 (2864,186207);
+INSERT INTO moved (old_id,new_id) VALUES
+(3464,186936);
 INSERT INTO moved (old_id,new_id) VALUES
 (3718,186208);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408143,10 +408158,18 @@ INSERT INTO moved (old_id,new_id) VALUES
 (4412,186210),
 (4413,186211);
 INSERT INTO moved (old_id,new_id) VALUES
+(4584,186940);
+INSERT INTO moved (old_id,new_id) VALUES
+(4713,186941);
+INSERT INTO moved (old_id,new_id) VALUES
+(4890,186942);
+INSERT INTO moved (old_id,new_id) VALUES
 (5256,186212);
 INSERT INTO moved (old_id,new_id) VALUES
-(6096,186213);
+(6096,186213),
+(6113,186943);
 INSERT INTO moved (old_id,new_id) VALUES
+(6174,186944),
 (6202,186856),
 (6203,186857);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408158,14 +408181,20 @@ INSERT INTO moved (old_id,new_id) VALUES
 (7784,186217),
 (7793,186218);
 INSERT INTO moved (old_id,new_id) VALUES
+(7822,186945),
 (7912,186219),
 (7915,186220);
 INSERT INTO moved (old_id,new_id) VALUES
 (8139,186221),
 (8140,186222),
+(8159,186946),
 (8164,186223),
 (8174,186858),
 (8177,186859);
+INSERT INTO moved (old_id,new_id) VALUES
+(8432,186947);
+INSERT INTO moved (old_id,new_id) VALUES
+(8767,186948);
 INSERT INTO moved (old_id,new_id) VALUES
 (8963,186860);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408176,7 +408205,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (9074,186229),
 (9091,186230),
 (9092,186231),
-(9093,186232);
+(9093,186232),
+(9132,186949);
 INSERT INTO moved (old_id,new_id) VALUES
 (9213,186233);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408189,6 +408219,7 @@ INSERT INTO moved (old_id,new_id) VALUES
 (9776,186239),
 (9808,186240);
 INSERT INTO moved (old_id,new_id) VALUES
+(10181,186950),
 (10195,186241),
 (10196,186242);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408198,17 +408229,34 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (10680,186244);
 INSERT INTO moved (old_id,new_id) VALUES
+(10954,186951);
+INSERT INTO moved (old_id,new_id) VALUES
+(11597,186952);
+INSERT INTO moved (old_id,new_id) VALUES
 (11795,186245),
 (11796,186246);
 INSERT INTO moved (old_id,new_id) VALUES
 (12135,186862);
 INSERT INTO moved (old_id,new_id) VALUES
+(12256,186953);
+INSERT INTO moved (old_id,new_id) VALUES
+(12359,186954);
+INSERT INTO moved (old_id,new_id) VALUES
+(12579,186955);
+INSERT INTO moved (old_id,new_id) VALUES
+(12888,186956);
+INSERT INTO moved (old_id,new_id) VALUES
 (13266,186760);
+INSERT INTO moved (old_id,new_id) VALUES
+(13394,186957);
 INSERT INTO moved (old_id,new_id) VALUES
 (13684,186247);
 INSERT INTO moved (old_id,new_id) VALUES
+(13837,186958),
 (13852,186248),
 (13925,186249);
+INSERT INTO moved (old_id,new_id) VALUES
+(14045,186959);
 INSERT INTO moved (old_id,new_id) VALUES
 (14126,186863),
 (14227,186250),
@@ -408224,7 +408272,14 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (15607,186257);
 INSERT INTO moved (old_id,new_id) VALUES
-(15908,186258);
+(15908,186258),
+(15985,186961);
+INSERT INTO moved (old_id,new_id) VALUES
+(16659,186962);
+INSERT INTO moved (old_id,new_id) VALUES
+(17098,186963);
+INSERT INTO moved (old_id,new_id) VALUES
+(17370,186964);
 INSERT INTO moved (old_id,new_id) VALUES
 (17458,186864);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408232,6 +408287,13 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (17760,186764);
 INSERT INTO moved (old_id,new_id) VALUES
+(18027,186965),
+(18086,186966);
+INSERT INTO moved (old_id,new_id) VALUES
+(18255,186967);
+INSERT INTO moved (old_id,new_id) VALUES
+(18381,186968),
+(18396,186974),
 (18401,186260);
 INSERT INTO moved (old_id,new_id) VALUES
 (18460,186007),
@@ -408239,26 +408301,44 @@ INSERT INTO moved (old_id,new_id) VALUES
 (18508,186865),
 (18509,186866);
 INSERT INTO moved (old_id,new_id) VALUES
+(18860,186970);
+INSERT INTO moved (old_id,new_id) VALUES
+(18928,186971);
+INSERT INTO moved (old_id,new_id) VALUES
+(19084,186972),
 (19196,186262);
 INSERT INTO moved (old_id,new_id) VALUES
+(19359,186973);
+INSERT INTO moved (old_id,new_id) VALUES
+(19753,186975);
+INSERT INTO moved (old_id,new_id) VALUES
 (19866,186263);
+INSERT INTO moved (old_id,new_id) VALUES
+(19983,186976);
 INSERT INTO moved (old_id,new_id) VALUES
 (20226,186264);
 INSERT INTO moved (old_id,new_id) VALUES
 (20302,186266);
 INSERT INTO moved (old_id,new_id) VALUES
-(20480,186267);
+(20427,186977),
+(20480,186267),
+(20533,186978);
 INSERT INTO moved (old_id,new_id) VALUES
 (20665,186268);
 INSERT INTO moved (old_id,new_id) VALUES
 (20824,186269);
 INSERT INTO moved (old_id,new_id) VALUES
-(21007,186270);
+(21007,186270),
+(21026,186979);
 INSERT INTO moved (old_id,new_id) VALUES
 (21239,186271),
 (21286,21287);
 INSERT INTO moved (old_id,new_id) VALUES
+(21406,186980);
+INSERT INTO moved (old_id,new_id) VALUES
 (21783,186272);
+INSERT INTO moved (old_id,new_id) VALUES
+(21990,186981);
 INSERT INTO moved (old_id,new_id) VALUES
 (22156,186273);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408266,7 +408346,12 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (22366,186274);
 INSERT INTO moved (old_id,new_id) VALUES
+(22873,186982),
+(22909,186983);
+INSERT INTO moved (old_id,new_id) VALUES
 (23946,186868);
+INSERT INTO moved (old_id,new_id) VALUES
+(24114,186984);
 INSERT INTO moved (old_id,new_id) VALUES
 (24537,186869);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408285,6 +408370,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (25647,186280);
 INSERT INTO moved (old_id,new_id) VALUES
 (25850,186281);
+INSERT INTO moved (old_id,new_id) VALUES
+(26321,186987);
 INSERT INTO moved (old_id,new_id) VALUES
 (26807,186282),
 (26842,186283);
@@ -408306,11 +408393,15 @@ INSERT INTO moved (old_id,new_id) VALUES
 (29358,186292),
 (29361,186293);
 INSERT INTO moved (old_id,new_id) VALUES
+(29461,186988),
 (29510,186294),
 (29512,186295),
 (29513,186296);
 INSERT INTO moved (old_id,new_id) VALUES
-(29736,186297);
+(29561,186989);
+INSERT INTO moved (old_id,new_id) VALUES
+(29736,186297),
+(29832,186990);
 INSERT INTO moved (old_id,new_id) VALUES
 (29929,186298);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408321,31 +408412,63 @@ INSERT INTO moved (old_id,new_id) VALUES
 (30107,186302),
 (30135,186303);
 INSERT INTO moved (old_id,new_id) VALUES
+(30271,187075),
+(30287,186991);
+INSERT INTO moved (old_id,new_id) VALUES
+(30406,187077);
+INSERT INTO moved (old_id,new_id) VALUES
+(30568,186992),
 (30569,186304);
 INSERT INTO moved (old_id,new_id) VALUES
+(30661,186993),
 (30728,186305);
 INSERT INTO moved (old_id,new_id) VALUES
 (31274,186306),
 (31279,186308),
+(31291,186994),
 (31345,186309);
 INSERT INTO moved (old_id,new_id) VALUES
+(31529,187069),
+(31583,187076);
+INSERT INTO moved (old_id,new_id) VALUES
+(31678,186995),
 (31686,186310),
 (31799,186311);
 INSERT INTO moved (old_id,new_id) VALUES
 (31946,186312);
 INSERT INTO moved (old_id,new_id) VALUES
-(32459,186313);
+(32342,187078);
+INSERT INTO moved (old_id,new_id) VALUES
+(32407,186996),
+(32459,186313),
+(32493,186997);
+INSERT INTO moved (old_id,new_id) VALUES
+(32647,186998),
+(32684,186999);
 INSERT INTO moved (old_id,new_id) VALUES
 (32702,186314),
-(32820,186315);
+(32820,186315),
+(32849,187003);
+INSERT INTO moved (old_id,new_id) VALUES
+(32853,187002),
+(32855,187000);
+INSERT INTO moved (old_id,new_id) VALUES
+(33139,187001);
 INSERT INTO moved (old_id,new_id) VALUES
 (33157,186316),
 (33174,186317);
 INSERT INTO moved (old_id,new_id) VALUES
+(33347,187004),
+(33361,187005),
+(33409,187006);
+INSERT INTO moved (old_id,new_id) VALUES
 (33656,186318),
 (33663,186319);
 INSERT INTO moved (old_id,new_id) VALUES
-(33934,186320);
+(33785,187008);
+INSERT INTO moved (old_id,new_id) VALUES
+(33934,186320),
+(34013,187009);
 INSERT INTO moved (old_id,new_id) VALUES
 (34065,186321),
 (34066,186322),
@@ -408353,88 +408476,153 @@ INSERT INTO moved (old_id,new_id) VALUES
 (34134,186324);
 INSERT INTO moved (old_id,new_id) VALUES
 (34210,186325),
+(34345,187010),
 (34349,186871);
+INSERT INTO moved (old_id,new_id) VALUES
+(34374,187011);
 INSERT INTO moved (old_id,new_id) VALUES
 (34932,186326);
 INSERT INTO moved (old_id,new_id) VALUES
+(34953,187012);
+INSERT INTO moved (old_id,new_id) VALUES
+(35430,187013),
 (35444,186327),
 (35445,186328);
 INSERT INTO moved (old_id,new_id) VALUES
+(35661,187014);
+INSERT INTO moved (old_id,new_id) VALUES
 (35992,186329);
 INSERT INTO moved (old_id,new_id) VALUES
-(36179,186330);
+(36179,187015),
+(36290,187016);
 INSERT INTO moved (old_id,new_id) VALUES
-(36309,186331),
+(36309,187017),
 (36333,186332);
 INSERT INTO moved (old_id,new_id) VALUES
 (36653,186333);
 INSERT INTO moved (old_id,new_id) VALUES
 (36818,186872);
 INSERT INTO moved (old_id,new_id) VALUES
+(37131,187019),
+(37150,187020);
+INSERT INTO moved (old_id,new_id) VALUES
+(37225,187018),
 (37303,186334);
 INSERT INTO moved (old_id,new_id) VALUES
 (37555,186335),
 (37600,186336);
 INSERT INTO moved (old_id,new_id) VALUES
+(37691,187021),
+(37798,187022);
+INSERT INTO moved (old_id,new_id) VALUES
 (37816,186873);
+INSERT INTO moved (old_id,new_id) VALUES
+(38434,187024),
+(38549,187025);
 INSERT INTO moved (old_id,new_id) VALUES
 (38584,186337),
 (38585,186338),
-(38606,186339);
+(38606,186339),
+(38692,187026);
 INSERT INTO moved (old_id,new_id) VALUES
+(38949,187027),
 (38989,186340);
 INSERT INTO moved (old_id,new_id) VALUES
+(39192,187030),
+(39237,187028),
 (39263,186341);
 INSERT INTO moved (old_id,new_id) VALUES
+(39341,187029);
+INSERT INTO moved (old_id,new_id) VALUES
+(39857,187031);
+INSERT INTO moved (old_id,new_id) VALUES
+(39915,187032),
 (39967,186342);
 INSERT INTO moved (old_id,new_id) VALUES
-(40226,186343);
+(40226,186343),
+(40340,187033);
+INSERT INTO moved (old_id,new_id) VALUES
+(41066,187034);
 INSERT INTO moved (old_id,new_id) VALUES
 (41144,186344);
 INSERT INTO moved (old_id,new_id) VALUES
+(41316,187035),
 (41330,186345),
 (41359,186346),
 (41380,186874);
 INSERT INTO moved (old_id,new_id) VALUES
 (41434,186347),
-(41441,186348);
+(41441,186348),
+(41455,187037),
+(41516,187039),
+(41536,187038);
 INSERT INTO moved (old_id,new_id) VALUES
+(41572,187023);
+INSERT INTO moved (old_id,new_id) VALUES
+(41735,187083);
+INSERT INTO moved (old_id,new_id) VALUES
+(41954,187040),
 (41988,186349);
 INSERT INTO moved (old_id,new_id) VALUES
 (42111,186350);
 INSERT INTO moved (old_id,new_id) VALUES
+(42177,187156);
+INSERT INTO moved (old_id,new_id) VALUES
+(42308,187043),
 (42341,186351),
 (42345,186352),
 (42348,186353),
 (42373,186354),
-(42386,186355);
+(42386,186355),
+(42440,187045);
 INSERT INTO moved (old_id,new_id) VALUES
+(42538,187085),
 (42550,186356),
 (42570,186357),
 (42571,186358);
 INSERT INTO moved (old_id,new_id) VALUES
+(42602,187046),
 (42657,186361),
 (42674,186362);
+INSERT INTO moved (old_id,new_id) VALUES
+(42889,187086);
 INSERT INTO moved (old_id,new_id) VALUES
 (43062,186363);
 INSERT INTO moved (old_id,new_id) VALUES
 (43279,186364);
 INSERT INTO moved (old_id,new_id) VALUES
+(43429,62798),
+(43442,187050);
+INSERT INTO moved (old_id,new_id) VALUES
+(43862,187051);
+INSERT INTO moved (old_id,new_id) VALUES
 (44042,186365);
 INSERT INTO moved (old_id,new_id) VALUES
+(44101,187052);
+INSERT INTO moved (old_id,new_id) VALUES
+(44379,187088),
+(44380,187089);
+INSERT INTO moved (old_id,new_id) VALUES
 (44530,186366);
+INSERT INTO moved (old_id,new_id) VALUES
+(44613,187053);
 INSERT INTO moved (old_id,new_id) VALUES
 (45334,186009);
 INSERT INTO moved (old_id,new_id) VALUES
 (46264,186367),
 (46301,186776);
 INSERT INTO moved (old_id,new_id) VALUES
+(47234,187054);
+INSERT INTO moved (old_id,new_id) VALUES
 (47350,186368),
 (47373,186369);
 INSERT INTO moved (old_id,new_id) VALUES
 (47687,186370);
 INSERT INTO moved (old_id,new_id) VALUES
-(47908,186371);
+(47722,187055);
+INSERT INTO moved (old_id,new_id) VALUES
+(47908,186371),
+(47961,187056);
 INSERT INTO moved (old_id,new_id) VALUES
 (48193,186372);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408443,7 +408631,11 @@ INSERT INTO moved (old_id,new_id) VALUES
 (48745,186374),
 (48746,186375);
 INSERT INTO moved (old_id,new_id) VALUES
+(48926,187057);
+INSERT INTO moved (old_id,new_id) VALUES
 (49587,186376);
+INSERT INTO moved (old_id,new_id) VALUES
+(49908,187058);
 INSERT INTO moved (old_id,new_id) VALUES
 (50126,186377),
 (50152,186777);
@@ -408452,7 +408644,15 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (51410,186778);
 INSERT INTO moved (old_id,new_id) VALUES
-(51860,186379);
+(51860,186379),
+(51863,187059);
+INSERT INTO moved (old_id,new_id) VALUES
+(51940,187062),
+(51991,187060),
+(51992,187061);
+INSERT INTO moved (old_id,new_id) VALUES
+(52335,187063),
+(52336,187064);
 INSERT INTO moved (old_id,new_id) VALUES
 (52517,186380);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408465,6 +408665,9 @@ INSERT INTO moved (old_id,new_id) VALUES
 (53452,186386),
 (53453,186387);
 INSERT INTO moved (old_id,new_id) VALUES
+(54137,187065),
+(54142,187066);
+INSERT INTO moved (old_id,new_id) VALUES
 (54221,186388),
 (54289,186389);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408475,19 +408678,32 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (56328,186393);
 INSERT INTO moved (old_id,new_id) VALUES
+(56517,186985);
+INSERT INTO moved (old_id,new_id) VALUES
+(56575,186986),
+(56627,187067);
+INSERT INTO moved (old_id,new_id) VALUES
 (57265,186394);
 INSERT INTO moved (old_id,new_id) VALUES
 (57772,186779);
+INSERT INTO moved (old_id,new_id) VALUES
+(58049,187068);
 INSERT INTO moved (old_id,new_id) VALUES
 (58286,186395);
 INSERT INTO moved (old_id,new_id) VALUES
 (58511,186396),
 (58516,186397),
-(58552,186398);
+(58552,186398),
+(58619,187073);
 INSERT INTO moved (old_id,new_id) VALUES
 (58786,186875);
 INSERT INTO moved (old_id,new_id) VALUES
+(58905,187074),
 (58913,186399);
+INSERT INTO moved (old_id,new_id) VALUES
+(59011,187070),
+(59012,187071),
+(59016,187072);
 INSERT INTO moved (old_id,new_id) VALUES
 (59778,186876);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408498,7 +408714,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (60480,186403),
 (60481,186404),
 (60482,186405),
-(60557,186782);
+(60557,186782),
+(60558,187079);
 INSERT INTO moved (old_id,new_id) VALUES
 (60679,186877),
 (60680,186878),
@@ -408508,18 +408725,37 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (60965,186408);
 INSERT INTO moved (old_id,new_id) VALUES
-(61110,186409);
+(61087,187007),
+(61110,186409),
+(61111,187036);
+INSERT INTO moved (old_id,new_id) VALUES
+(61637,187082);
+INSERT INTO moved (old_id,new_id) VALUES
+(61888,187041),
+(61913,187042);
+INSERT INTO moved (old_id,new_id) VALUES
+(61996,187044),
+(62016,187084);
+INSERT INTO moved (old_id,new_id) VALUES
+(62176,187087),
+(62182,187047),
+(62207,187048),
+(62221,187049);
 INSERT INTO moved (old_id,new_id) VALUES
 (62294,186410),
 (62383,186411);
 INSERT INTO moved (old_id,new_id) VALUES
 (62614,186412);
 INSERT INTO moved (old_id,new_id) VALUES
+(63020,187080),
+(63022,187081),
 (63089,186413);
 INSERT INTO moved (old_id,new_id) VALUES
 (63484,186414);
 INSERT INTO moved (old_id,new_id) VALUES
 (63621,186415);
+INSERT INTO moved (old_id,new_id) VALUES
+(63756,187090);
 INSERT INTO moved (old_id,new_id) VALUES
 (63957,186879);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408527,26 +408763,52 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (64790,186416);
 INSERT INTO moved (old_id,new_id) VALUES
-(65040,186417);
+(64838,187091);
+INSERT INTO moved (old_id,new_id) VALUES
+(65032,187092),
+(65040,186417),
+(65073,187093);
 INSERT INTO moved (old_id,new_id) VALUES
 (65853,186418);
 INSERT INTO moved (old_id,new_id) VALUES
 (66449,186419);
 INSERT INTO moved (old_id,new_id) VALUES
+(66461,187094),
 (66582,186420);
 INSERT INTO moved (old_id,new_id) VALUES
+(66608,187095),
 (66664,186421);
 INSERT INTO moved (old_id,new_id) VALUES
+(67488,187096);
+INSERT INTO moved (old_id,new_id) VALUES
+(67719,187097),
+(67720,187098);
+INSERT INTO moved (old_id,new_id) VALUES
+(69280,187099);
+INSERT INTO moved (old_id,new_id) VALUES
+(69582,187100),
+(69583,187101);
+INSERT INTO moved (old_id,new_id) VALUES
 (69947,186422);
+INSERT INTO moved (old_id,new_id) VALUES
+(71059,187102);
+INSERT INTO moved (old_id,new_id) VALUES
+(71126,187103);
 INSERT INTO moved (old_id,new_id) VALUES
 (72160,186880),
 (72203,186881);
 INSERT INTO moved (old_id,new_id) VALUES
 (72975,186423);
 INSERT INTO moved (old_id,new_id) VALUES
+(73616,187104);
+INSERT INTO moved (old_id,new_id) VALUES
+(73769,187105);
+INSERT INTO moved (old_id,new_id) VALUES
+(73819,187106),
 (73886,186882);
 INSERT INTO moved (old_id,new_id) VALUES
-(74138,186883);
+(74138,186883),
+(74229,187107);
 INSERT INTO moved (old_id,new_id) VALUES
 (75315,186424);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408554,14 +408816,23 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (76595,186884);
 INSERT INTO moved (old_id,new_id) VALUES
+(76765,187108);
+INSERT INTO moved (old_id,new_id) VALUES
 (76910,186426);
+INSERT INTO moved (old_id,new_id) VALUES
+(77222,187109);
 INSERT INTO moved (old_id,new_id) VALUES
 (77263,186791);
 INSERT INTO moved (old_id,new_id) VALUES
 (77619,186427),
 (77620,186428);
 INSERT INTO moved (old_id,new_id) VALUES
+(77726,187110),
 (77799,186792);
+INSERT INTO moved (old_id,new_id) VALUES
+(77879,186960);
+INSERT INTO moved (old_id,new_id) VALUES
+(78650,187111);
 INSERT INTO moved (old_id,new_id) VALUES
 (80000,186429),
 (80024,186436),
@@ -408580,12 +408851,18 @@ INSERT INTO moved (old_id,new_id) VALUES
 (80496,186885),
 (80497,186886);
 INSERT INTO moved (old_id,new_id) VALUES
+(80769,187112),
+(80841,186969);
+INSERT INTO moved (old_id,new_id) VALUES
 (81290,186795),
 (81291,186796);
 INSERT INTO moved (old_id,new_id) VALUES
 (81491,186440);
 INSERT INTO moved (old_id,new_id) VALUES
 (81631,186441);
+INSERT INTO moved (old_id,new_id) VALUES
+(81781,187113),
+(81805,187114);
 INSERT INTO moved (old_id,new_id) VALUES
 (81945,186887);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408622,11 +408899,16 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (84981,186890);
 INSERT INTO moved (old_id,new_id) VALUES
+(85232,187117);
+INSERT INTO moved (old_id,new_id) VALUES
 (85924,186462);
 INSERT INTO moved (old_id,new_id) VALUES
 (86257,186463),
-(86258,186464);
+(86258,186464),
+(86350,187116),
+(86364,187115);
 INSERT INTO moved (old_id,new_id) VALUES
+(87039,187118),
 (87058,186465),
 (87059,186466);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408643,13 +408925,31 @@ INSERT INTO moved (old_id,new_id) VALUES
 (88514,186471),
 (88515,186472);
 INSERT INTO moved (old_id,new_id) VALUES
+(89476,187119);
+INSERT INTO moved (old_id,new_id) VALUES
+(90093,187120);
+INSERT INTO moved (old_id,new_id) VALUES
+(90153,187121);
+INSERT INTO moved (old_id,new_id) VALUES
+(90567,187219),
+(90569,187220),
+(90584,173118);
+INSERT INTO moved (old_id,new_id) VALUES
+(91434,187124);
+INSERT INTO moved (old_id,new_id) VALUES
 (92258,186473);
 INSERT INTO moved (old_id,new_id) VALUES
+(92539,187125);
+INSERT INTO moved (old_id,new_id) VALUES
 (92690,186474);
+INSERT INTO moved (old_id,new_id) VALUES
+(93279,187126);
 INSERT INTO moved (old_id,new_id) VALUES
 (93337,186011);
 INSERT INTO moved (old_id,new_id) VALUES
 (93681,186475);
+INSERT INTO moved (old_id,new_id) VALUES
+(93764,187127);
 INSERT INTO moved (old_id,new_id) VALUES
 (94588,186476);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408660,14 +408960,21 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (95648,186478);
 INSERT INTO moved (old_id,new_id) VALUES
+(96627,187217);
+INSERT INTO moved (old_id,new_id) VALUES
 (96847,186479);
 INSERT INTO moved (old_id,new_id) VALUES
-(99492,186480);
+(97066,187128);
+INSERT INTO moved (old_id,new_id) VALUES
+(99492,186480),
+(99498,187122);
 INSERT INTO moved (old_id,new_id) VALUES
 (99666,186481),
 (99667,186482);
 INSERT INTO moved (old_id,new_id) VALUES
 (99792,186804);
+INSERT INTO moved (old_id,new_id) VALUES
+(100089,187123);
 INSERT INTO moved (old_id,new_id) VALUES
 (100520,186483),
 (100620,186484),
@@ -408683,6 +408990,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (100887,186491),
 (100894,186492),
 (100936,186494);
+INSERT INTO moved (old_id,new_id) VALUES
+(101105,187129);
 INSERT INTO moved (old_id,new_id) VALUES
 (101549,186500),
 (101550,186501);
@@ -408702,7 +409011,9 @@ INSERT INTO moved (old_id,new_id) VALUES
 (102954,186012),
 (103024,186893);
 INSERT INTO moved (old_id,new_id) VALUES
-(103344,186507);
+(103344,187130);
+INSERT INTO moved (old_id,new_id) VALUES
+(103647,187131);
 INSERT INTO moved (old_id,new_id) VALUES
 (103961,186508),
 (103962,186509),
@@ -408720,6 +409031,7 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (106181,186519);
 INSERT INTO moved (old_id,new_id) VALUES
+(106297,187132),
 (106298,186013);
 INSERT INTO moved (old_id,new_id) VALUES
 (106492,186520);
@@ -408748,6 +409060,7 @@ INSERT INTO moved (old_id,new_id) VALUES
 (108924,186894),
 (108925,186895);
 INSERT INTO moved (old_id,new_id) VALUES
+(109257,187134),
 (109321,186538),
 (109336,186539),
 (109350,186540);
@@ -408764,8 +409077,13 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (110700,186545);
 INSERT INTO moved (old_id,new_id) VALUES
+(110784,187136);
+INSERT INTO moved (old_id,new_id) VALUES
+(111058,187135);
+INSERT INTO moved (old_id,new_id) VALUES
 (111277,186899);
 INSERT INTO moved (old_id,new_id) VALUES
+(111910,187137),
 (111919,186546);
 INSERT INTO moved (old_id,new_id) VALUES
 (112517,186547),
@@ -408775,35 +409093,64 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (112763,186015);
 INSERT INTO moved (old_id,new_id) VALUES
+(112857,187138),
 (112914,186549);
 INSERT INTO moved (old_id,new_id) VALUES
 (113218,186550),
 (113221,186551);
 INSERT INTO moved (old_id,new_id) VALUES
+(114802,187139),
+(114807,187140),
+(114860,187141),
+(114883,187142);
+INSERT INTO moved (old_id,new_id) VALUES
 (114966,186900),
 (114967,186901);
 INSERT INTO moved (old_id,new_id) VALUES
-(115222,186554);
+(115062,187143),
+(115063,187144),
+(115085,187145);
+INSERT INTO moved (old_id,new_id) VALUES
+(115222,186554),
+(115347,187146);
 INSERT INTO moved (old_id,new_id) VALUES
 (115400,186555),
-(115401,186556);
+(115401,186556),
+(115461,187147);
 INSERT INTO moved (old_id,new_id) VALUES
+(115709,187148),
+(115730,187149),
 (115769,186557);
+INSERT INTO moved (old_id,new_id) VALUES
+(115904,187150);
 INSERT INTO moved (old_id,new_id) VALUES
 (116153,186558);
 INSERT INTO moved (old_id,new_id) VALUES
 (116580,186008),
 (116616,186559);
 INSERT INTO moved (old_id,new_id) VALUES
+(117785,187151);
+INSERT INTO moved (old_id,new_id) VALUES
+(118237,187152);
+INSERT INTO moved (old_id,new_id) VALUES
 (118651,186814);
 INSERT INTO moved (old_id,new_id) VALUES
-(119645,186560);
+(119061,187153);
+INSERT INTO moved (old_id,new_id) VALUES
+(119238,187154);
+INSERT INTO moved (old_id,new_id) VALUES
+(119277,187155);
+INSERT INTO moved (old_id,new_id) VALUES
+(119645,186560),
+(119694,187157);
 INSERT INTO moved (old_id,new_id) VALUES
 (119722,186561),
 (119784,186562);
 INSERT INTO moved (old_id,new_id) VALUES
+(119862,187158),
 (119941,186563),
-(119942,186564);
+(119942,186564),
+(119993,187159);
 INSERT INTO moved (old_id,new_id) VALUES
 (120127,186565);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408813,6 +409160,7 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (120954,186815);
 INSERT INTO moved (old_id,new_id) VALUES
+(121365,187162),
 (121378,186568),
 (121382,186569),
 (121383,186570),
@@ -408833,7 +409181,15 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (122015,186582);
 INSERT INTO moved (old_id,new_id) VALUES
+(122519,187160);
+INSERT INTO moved (old_id,new_id) VALUES
 (122820,186583);
+INSERT INTO moved (old_id,new_id) VALUES
+(123151,187161);
+INSERT INTO moved (old_id,new_id) VALUES
+(124114,187163);
+INSERT INTO moved (old_id,new_id) VALUES
+(124436,187164);
 INSERT INTO moved (old_id,new_id) VALUES
 (124742,186584);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408845,6 +409201,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (125521,186588),
 (125523,186589);
 INSERT INTO moved (old_id,new_id) VALUES
+(125619,187165);
+INSERT INTO moved (old_id,new_id) VALUES
 (125801,186590),
 (125802,186591),
 (125804,186819),
@@ -408855,7 +409213,9 @@ INSERT INTO moved (old_id,new_id) VALUES
 (125811,186596);
 INSERT INTO moved (old_id,new_id) VALUES
 (125892,186597),
-(125936,186598);
+(125911,187166),
+(125936,186598),
+(125977,187167);
 INSERT INTO moved (old_id,new_id) VALUES
 (126031,186599),
 (126032,186600),
@@ -408875,11 +409235,15 @@ INSERT INTO moved (old_id,new_id) VALUES
 (127997,186607),
 (128012,186608);
 INSERT INTO moved (old_id,new_id) VALUES
+(128143,187170),
+(128150,187171),
 (128232,186609);
 INSERT INTO moved (old_id,new_id) VALUES
 (128414,186610);
 INSERT INTO moved (old_id,new_id) VALUES
 (128694,186611);
+INSERT INTO moved (old_id,new_id) VALUES
+(128908,187172);
 INSERT INTO moved (old_id,new_id) VALUES
 (129451,186612),
 (129452,186613),
@@ -408895,6 +409259,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (129789,186621),
 (129790,186622);
 INSERT INTO moved (old_id,new_id) VALUES
+(130189,187173);
+INSERT INTO moved (old_id,new_id) VALUES
 (130287,186623);
 INSERT INTO moved (old_id,new_id) VALUES
 (130589,186903);
@@ -408903,6 +409269,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (131378,186625),
 (131379,186626),
 (131380,186627);
+INSERT INTO moved (old_id,new_id) VALUES
+(131498,187174);
 INSERT INTO moved (old_id,new_id) VALUES
 (131767,186628),
 (131768,186629);
@@ -408922,12 +409290,16 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (134644,186636);
 INSERT INTO moved (old_id,new_id) VALUES
+(134780,187175);
+INSERT INTO moved (old_id,new_id) VALUES
 (134906,186637),
 (134931,186638),
-(134958,186639);
+(134958,186639),
+(134961,187176);
 INSERT INTO moved (old_id,new_id) VALUES
 (135019,186640);
 INSERT INTO moved (old_id,new_id) VALUES
+(135187,187177),
 (135226,186641),
 (135242,186642),
 (135249,186643),
@@ -408946,6 +409318,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (135493,186653);
 INSERT INTO moved (old_id,new_id) VALUES
+(135623,187169);
+INSERT INTO moved (old_id,new_id) VALUES
 (136696,186019),
 (136702,186654);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -408959,6 +409333,12 @@ INSERT INTO moved (old_id,new_id) VALUES
 (137368,186660),
 (137373,186661);
 INSERT INTO moved (old_id,new_id) VALUES
+(138220,187178);
+INSERT INTO moved (old_id,new_id) VALUES
+(138720,187179);
+INSERT INTO moved (old_id,new_id) VALUES
+(139064,187180);
+INSERT INTO moved (old_id,new_id) VALUES
 (139854,186662);
 INSERT INTO moved (old_id,new_id) VALUES
 (141612,186663);
@@ -408969,31 +409349,68 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (143841,186664);
 INSERT INTO moved (old_id,new_id) VALUES
+(144370,187133);
+INSERT INTO moved (old_id,new_id) VALUES
+(145121,187181);
+INSERT INTO moved (old_id,new_id) VALUES
 (145473,186665);
 INSERT INTO moved (old_id,new_id) VALUES
+(145774,187182);
+INSERT INTO moved (old_id,new_id) VALUES
 (145940,186666);
+INSERT INTO moved (old_id,new_id) VALUES
+(146468,187183);
 INSERT INTO moved (old_id,new_id) VALUES
 (146844,186020);
 INSERT INTO moved (old_id,new_id) VALUES
 (147180,186907),
-(147181,186908);
+(147181,186908),
+(147189,187184);
 INSERT INTO moved (old_id,new_id) VALUES
-(147709,186670);
+(147455,187185);
 INSERT INTO moved (old_id,new_id) VALUES
+(147709,186670),
+(147724,187186);
+INSERT INTO moved (old_id,new_id) VALUES
+(147814,187199),
 (147862,186671);
 INSERT INTO moved (old_id,new_id) VALUES
 (147901,186672);
+INSERT INTO moved (old_id,new_id) VALUES
+(148477,187187);
 INSERT INTO moved (old_id,new_id) VALUES
 (148797,186673),
 (148798,186674);
 INSERT INTO moved (old_id,new_id) VALUES
 (148875,186909);
 INSERT INTO moved (old_id,new_id) VALUES
+(149282,187188),
+(149356,187189);
+INSERT INTO moved (old_id,new_id) VALUES
 (150553,186675);
 INSERT INTO moved (old_id,new_id) VALUES
-(152818,186910);
+(151879,187192),
+(151927,187190),
+(151949,187191);
+INSERT INTO moved (old_id,new_id) VALUES
+(152545,187193);
+INSERT INTO moved (old_id,new_id) VALUES
+(152818,186910),
+(152824,187194);
+INSERT INTO moved (old_id,new_id) VALUES
+(153203,187209);
+INSERT INTO moved (old_id,new_id) VALUES
+(153317,187195);
+INSERT INTO moved (old_id,new_id) VALUES
+(153617,187202);
 INSERT INTO moved (old_id,new_id) VALUES
 (154641,186676);
+INSERT INTO moved (old_id,new_id) VALUES
+(154909,187196);
+INSERT INTO moved (old_id,new_id) VALUES
+(155063,187198);
+INSERT INTO moved (old_id,new_id) VALUES
+(155199,187197);
 INSERT INTO moved (old_id,new_id) VALUES
 (156825,186677),
 (156829,186678),
@@ -409011,31 +409428,57 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (157125,186688);
 INSERT INTO moved (old_id,new_id) VALUES
+(157439,187200);
+INSERT INTO moved (old_id,new_id) VALUES
 (157941,186911);
 INSERT INTO moved (old_id,new_id) VALUES
-(158164,186689);
+(158164,186689),
+(158238,187201);
 INSERT INTO moved (old_id,new_id) VALUES
 (158455,186690);
+INSERT INTO moved (old_id,new_id) VALUES
+(158661,187203),
+(158662,187204);
 INSERT INTO moved (old_id,new_id) VALUES
 (158941,186912),
 (158942,186913);
 INSERT INTO moved (old_id,new_id) VALUES
+(159504,187205);
+INSERT INTO moved (old_id,new_id) VALUES
 (160049,186691),
 (160050,186692);
 INSERT INTO moved (old_id,new_id) VALUES
+(160059,187206),
 (160068,186693),
 (160091,186694),
 (160094,186695);
 INSERT INTO moved (old_id,new_id) VALUES
+(160476,187207);
+INSERT INTO moved (old_id,new_id) VALUES
+(160762,187208);
+INSERT INTO moved (old_id,new_id) VALUES
 (161756,186021);
+INSERT INTO moved (old_id,new_id) VALUES
+(162126,187210);
+INSERT INTO moved (old_id,new_id) VALUES
+(162221,187211);
+INSERT INTO moved (old_id,new_id) VALUES
+(162310,187212);
 INSERT INTO moved (old_id,new_id) VALUES
 (163665,186836);
 INSERT INTO moved (old_id,new_id) VALUES
 (163939,186696);
 INSERT INTO moved (old_id,new_id) VALUES
+(164609,187213);
+INSERT INTO moved (old_id,new_id) VALUES
 (164892,186697);
 INSERT INTO moved (old_id,new_id) VALUES
+(165010,187214);
+INSERT INTO moved (old_id,new_id) VALUES
 (165174,186698);
+INSERT INTO moved (old_id,new_id) VALUES
+(165864,187216),
+(165871,187215);
 INSERT INTO moved (old_id,new_id) VALUES
 (167191,186914),
 (167242,186699),
@@ -409078,12 +409521,16 @@ INSERT INTO moved (old_id,new_id) VALUES
 (170900,186723),
 (170937,186917);
 INSERT INTO moved (old_id,new_id) VALUES
+(171406,187218);
+INSERT INTO moved (old_id,new_id) VALUES
 (171489,186724);
 INSERT INTO moved (old_id,new_id) VALUES
 (172354,186918);
 INSERT INTO moved (old_id,new_id) VALUES
 (172611,186725),
 (172612,186726);
+INSERT INTO moved (old_id,new_id) VALUES
+(173240,187221);
 INSERT INTO moved (old_id,new_id) VALUES
 (173325,186728);
 INSERT INTO moved (old_id,new_id) VALUES
@@ -409094,6 +409541,8 @@ INSERT INTO moved (old_id,new_id) VALUES
 (173908,186920),
 (173909,186921),
 (173967,186731);
+INSERT INTO moved (old_id,new_id) VALUES
+(174421,187222);
 INSERT INTO moved (old_id,new_id) VALUES
 (175275,186732),
 (175276,186733);
@@ -409116,11 +409565,17 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (178764,186742);
 INSERT INTO moved (old_id,new_id) VALUES
+(179067,187223);
+INSERT INTO moved (old_id,new_id) VALUES
 (181011,186925);
+INSERT INTO moved (old_id,new_id) VALUES
+(181907,187224);
 INSERT INTO moved (old_id,new_id) VALUES
 (182204,186744);
 INSERT INTO moved (old_id,new_id) VALUES
 (182933,186926);
+INSERT INTO moved (old_id,new_id) VALUES
+(183487,187225);
 INSERT INTO moved (old_id,new_id) VALUES
 (183701,186746),
 (183729,186927),
@@ -409135,5 +409590,12 @@ INSERT INTO moved (old_id,new_id) VALUES
 INSERT INTO moved (old_id,new_id) VALUES
 (185655,186750);
 INSERT INTO moved (old_id,new_id) VALUES
+(185792,187226);
+INSERT INTO moved (old_id,new_id) VALUES
 (186190,186669);
-INSERT OR REPLACE INTO meta (key, value) VALUES ('dataVersion', '5fc1b955ff3b');
+INSERT INTO moved (old_id,new_id) VALUES
+(186330,187015),
+(186331,187017);
+INSERT INTO moved (old_id,new_id) VALUES
+(186507,187130);
+INSERT OR REPLACE INTO meta (key, value) VALUES ('dataVersion', '02cd9b60c423');
