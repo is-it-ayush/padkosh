@@ -1,0 +1,25 @@
+name: Mistake in a term
+description: A wrong word, an OCR typo, or a term in the wrong subject.
+title: "Mistake: "
+labels: [data]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The link to the term on padkosh.in. The "Report a mistake" link fills this in.
+      placeholder: https://www.padkosh.in/term/1130
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong
+      placeholder: The Hindi word should be कलन विधि, not कलन विधी.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where you checked (optional)
+      description: The printed glossary and page, or another CSTT source.

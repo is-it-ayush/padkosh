@@ -8,6 +8,16 @@ import { setTitle, takeBootTerm } from "../lib/boot";
 // d3-force and the canvas code load after the term is on screen
 const TermGraph = lazy(() => import("../components/TermGraph").then((m) => ({ default: m.TermGraph })));
 
+/** A prefilled GitHub issue for a wrong term (see .github/ISSUE_TEMPLATE/term-mistake.yml). */
+function reportUrl(id: number, en: string, word?: string) {
+  const q = new URLSearchParams({
+    template: "term-mistake.yml",
+    title: `Mistake: ${en}${word ? ` → ${word}` : ""}`,
+    term: `${location.origin}/term/${id}`,
+  });
+  return `https://github.com/is-it-ayush/padkosh/issues/new?${q}`;
+}
+
 export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
   const [lang] = useLang();
   const [, navigate] = useLocation();
@@ -114,6 +124,12 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
               </div>
             ))}
           </dl>
+          <p className="mt-6 text-sm text-muted">
+            Words read from scans can be wrong.{" "}
+            <a href={reportUrl(term.id, term.en, own[0]?.text)} className="underline decoration-1 underline-offset-2 hover:text-signal">
+              Report a mistake
+            </a>
+          </p>
         </div>
       </div>
 
