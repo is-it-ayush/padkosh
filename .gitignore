@@ -12,5 +12,9 @@ pipeline/out/
 # personal notes and drafts (not part of the project)
 docs/
 
-# vercel build output and project link
+# vercel build output, project link and env files
 .vercel/
+.env*
+
+# built from data/seed.sql
+data/padkosh.db*

@@ -9,9 +9,10 @@
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test && python3 -I -m pytest -q pipeline/tests",
     "data:fetch": "python3 -I pipeline/fetch_archive.py",
-    "data:parse": "python3 -I pipeline/parse_archive.py && python3 -I pipeline/build_sql.py && python3 -I pipeline/build_db.py",
-    "vercel:output": "pnpm build && node scripts/vercel-output.mjs",
-    "deploy": "pnpm vercel:output && vercel deploy --prebuilt --prod"
+    "data:parse": "python3 -I pipeline/parse_archive.py && python3 -I pipeline/build_sql.py && pnpm db",
+    "vercel:output": "pnpm build && pnpm db && node scripts/vercel-output.mjs",
+    "db": "node scripts/build-db.mjs",
+    "predev": "pnpm db"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

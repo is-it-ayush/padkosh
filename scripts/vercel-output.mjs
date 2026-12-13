@@ -1,12 +1,12 @@
 // Writes .vercel/output (Vercel Build Output API v3): the built site as static files,
 // and the API as one Node function with the SQLite database next to it.
-// Run after `pnpm build` and `pnpm data:parse`, then `vercel deploy --prebuilt`.
+// Run after `pnpm build` and `node scripts/build-db.mjs` (see `pnpm vercel:output`).
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 
 const out = ".vercel/output";
 const fn = `${out}/functions/api.func`;
-const db = "pipeline/out/padkosh.db";
+const db = "data/padkosh.db";
 
 for (const f of ["apps/web/dist/index.html", db]) {
   if (!existsSync(f)) throw new Error(`missing ${f}`);
