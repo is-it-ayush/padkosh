@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Source for apps/web/public/og.png (1200×630). Render with: node scripts/og/render.mjs -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Inter; src: url("../../node_modules/.pnpm/@fontsource-variable+inter@5.3.2/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"); font-weight: 100 900; }
+  @font-face { font-family: Noto; src: url("../../node_modules/.pnpm/@fontsource-variable+noto-sans-devanagari@5.3.2/node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2"); font-weight: 100 900; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #f4f2ee; color: #0e0e0e; font-family: Inter, Noto, sans-serif; padding: 64px 72px; display: grid; grid-template-rows: auto 1fr auto; }
+  .hi { font-family: Noto, Inter, sans-serif; }
+  header { display: flex; align-items: center; gap: 24px; border-bottom: 3px solid #0e0e0e; padding-bottom: 28px; }
+  header svg { width: 72px; height: 72px; }
+  .name { font-size: 56px; font-weight: 700; letter-spacing: -0.02em; }
+  .name .hi { color: #e30613; margin-left: 16px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 48px; padding-bottom: 40px; }
+  .label { font-size: 18px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6965; }
+  .en { font-size: 88px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; margin-top: 12px; }
+  .tr { font-size: 92px; font-weight: 600; color: #e30613; line-height: 1.15; margin-top: 4px; }
+  footer { display: flex; justify-content: space-between; border-top: 1px solid #0e0e0e; padding-top: 20px; font-size: 24px; }
+  footer span:last-child { color: #6b6965; }
+</style>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 32 32"><rect width="32" height="32" fill="#E30613"/><path fill="#fff" d="M5 7h22v4H5zM21 11h4v16h-4zM8 11h4v2a3 3 0 0 0 3 3h6v4h-6a7 7 0 0 1-7-7z"/></svg>
+    <div class="name">Padkosh<span class="hi">पदकोश</span></div>
+  </header>
+  <main>
+    <div><p class="label">English</p><p class="en">algorithm</p></div>
+    <div><p class="label">Hindi</p><p class="tr hi">कलन विधि</p></div>
+  </main>
+  <footer><span>Standard technical terms, English to Hindi</span><span>From CSTT glossaries</span></footer>
+</body>
+</html>
