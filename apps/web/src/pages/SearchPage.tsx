@@ -107,7 +107,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
               English → <span lang={lang} className="font-semibold text-ink">{langInfo?.native ?? "हिन्दी"}</span>
             </span>
             {loading && <span className="text-signal">loading index…</span>}
-            {error && <span className="text-signal">Could not load: {error}</span>}
+            {error && <span className="text-signal">Couldn’t load: {error}</span>}
           </div>
           {meta && (
             <div role="group" aria-label="Filter by domain" className="mt-5 flex flex-wrap gap-2">
@@ -149,8 +149,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
             </div>
             {hits.length === 0 && !loading ? (
               <p className="py-10 text-muted">
-                No match for “{query.trim()}”. The current dataset covers {meta?.domains.length ?? 5} domains — try a
-                different spelling or remove domain filters.
+                Nothing for “{query.trim()}”. Try another spelling, or clear the subject filters.
               </p>
             ) : (
               <ol id="results" ref={list} role="listbox" aria-label="Results">
@@ -223,7 +222,7 @@ function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => voi
           <span className="text-signal">k</span>
         </p>
         <p className="mt-4 max-w-sm text-lg leading-snug">
-          standard scientific and technical terms, as fixed by the Commission for Scientific and Technical Terminology.
+          standard scientific and technical terms from CSTT glossaries.
         </p>
         <div className="mt-8">
           <p className="label mb-2">Try</p>

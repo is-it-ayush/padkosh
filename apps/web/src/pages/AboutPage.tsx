@@ -21,45 +21,39 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
   return (
     <div className="pt-10 sm:pt-16">
       <h1 className="mb-12 max-w-4xl text-4xl font-semibold tracking-tight sm:text-6xl">
-        A fast, open index of India’s standard technical terms.
+        India’s standard technical terms, quick to look up.
       </h1>
       <Row n="01" title="What this is">
         <p>
           The <A href="https://cstt.education.gov.in/">Commission for Scientific and Technical Terminology</A> (CSTT)
-          fixes the official Hindi and regional-language equivalents for English technical terms. Padkosh lets you
-          type an English term and see its standard equivalent, by domain, with related terms around it.
+          decides the official Hindi and regional-language words for English technical terms. Type an English term
+          here and you get the standard word, the glossary it comes from, and related terms.
         </p>
       </Row>
       <Row n="02" title="Where the data comes from">
         <p>
-          The current {meta ? meta.totals.terms.toLocaleString("en-IN") : ""} terms are taken from CSTT glossaries
-          digitised on the <A href="https://archive.org/details/cstt-gloassaries">Internet Archive</A>. We rebuild the
-          two-column page layout from the OCR word positions, then clean it up automatically. Nothing is scraped from
-          CSTT’s own servers.
+          The {meta ? meta.totals.terms.toLocaleString("en-IN") + " " : ""}terms come from CSTT glossaries scanned
+          on the <A href="https://archive.org/details/cstt-gloassaries">Internet Archive</A>. Each two-column page is
+          rebuilt from the OCR text and cleaned up with scripts. Nothing is taken from CSTT’s own websites.
         </p>
-        <p>
-          OCR makes mistakes. If a term looks wrong, the printed glossary (linked from each term with its page number)
-          is the authority.
-        </p>
+        <p>OCR gets things wrong sometimes. Every term links to its glossary and page number, so you can check the print.</p>
       </Row>
-      <Row n="03" title="More languages">
+      <Row n="03" title="Other languages">
         <p>
-          CSTT publishes glossaries in all 22 scheduled languages. We have asked CSTT for a structured export. Until we
-          get one, only the English–Hindi glossaries are included; the other languages are listed in the picker as
-          “soon”.
+          CSTT publishes glossaries in all 22 scheduled languages. Only English–Hindi is here for now. The others show
+          as “soon” in the language menu until their data is available.
         </p>
       </Row>
       <Row n="04" title="How search works">
         <p>
-          The index is split into small shards by the first two letters of a term. Your browser downloads a shard the
-          first time you need it, keeps it, and searches it locally with prefix and typo-tolerant matching. Search keeps
-          working without a network round-trip.
+          Terms are split into small files by their first two letters. Your browser downloads a file the first time it
+          needs it, keeps it, and searches it on your device. Results show up as you type, and small typos still match.
         </p>
       </Row>
       <Row n="05" title="Credits">
         <p>
-          Terminology © CSTT, Ministry of Education, Government of India. Scans courtesy of the Internet Archive
-          contributors. Code is MIT-licensed.
+          Terms © CSTT, Ministry of Education, Government of India. Scans from the Internet Archive. The code is MIT
+          licensed.
         </p>
       </Row>
     </div>

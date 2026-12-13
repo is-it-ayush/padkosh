@@ -56,14 +56,14 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
 
       <footer className="grid-swiss rule-t mt-24 gap-y-2 py-6 text-xs text-muted">
         <p className="col-span-12 sm:col-span-6">
-          Terms © Commission for Scientific and Technical Terminology (CSTT), Ministry of Education, Government of India.
+          Terms © CSTT, Ministry of Education, Government of India.
         </p>
         <p className="col-span-12 sm:col-span-4">
-          Text via the{" "}
+          Read from scans on the{" "}
           <a className="underline decoration-1 underline-offset-2 hover:text-signal" href="https://archive.org/details/cstt-gloassaries">
             Internet Archive
           </a>
-          . OCR may contain errors; the printed glossary is authoritative.
+          , so expect the odd OCR mistake. The printed glossary is the reference.
         </p>
         <p className="col-span-12 sm:col-span-2 sm:text-right">
           {meta ? <span className="tabular-nums">v {meta.dataVersion.slice(0, 7)}</span> : null}

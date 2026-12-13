@@ -14,8 +14,7 @@ export function DomainsPage({ meta }: { meta: Meta | null }) {
         <div className="col-span-12 lg:col-span-10">
           <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">Subject areas</h1>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Each glossary covers one discipline. The same English word can carry a different standard term in each
-            domain. CSTT has published many more glossaries; these are the ones currently available as text.
+            One glossary per subject. CSTT has published many more. These are the ones available as text so far.
           </p>
           <ol className="rule-t mt-10">
             {domains.map((d, i) => (

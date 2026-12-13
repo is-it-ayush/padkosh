@@ -36,7 +36,7 @@ export function App() {
     <Layout meta={meta}>
       {error && (
         <p role="alert" className="mt-6 border border-signal px-4 py-2 text-sm text-signal">
-          Could not reach the API ({error}).
+          Couldn't load the data ({error}).
         </p>
       )}
       <Switch>

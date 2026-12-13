@@ -149,9 +149,8 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
             ))}
             {groups.length > 1 && (
               <p className="mt-6 max-w-2xl text-sm text-muted">
-                Each CSTT glossary was compiled separately, so the same English word can have different standard
-                equivalents in different subjects (for example, a coined Hindi word in one and a transliteration in
-                another). Use the one from your subject’s glossary.
+                CSTT made each glossary separately, so one English word can have a different Hindi term in each
+                subject. Go with the one from your subject.
               </p>
             )}
           </div>
