@@ -1,0 +1,9 @@
+{
+  "_doc": "Hand corrections applied by build_sql.py. en: exact OCR headword -> fixed headword. drop: headwords to remove. drop_regex: patterns (on the raw headword) for OCR fragments.",
+  "en": {
+    "ionterrupt signal": "interrupt signal",
+    "iversion notation": "inversion notation"
+  },
+  "drop": [],
+  "drop_regex": ["^al( |$)", "^aL( |$)"]
+}
