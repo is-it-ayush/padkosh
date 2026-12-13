@@ -2,7 +2,7 @@
 
 Outputs:
   out/terms.jsonl   one merged term per line (for inspection / other tools)
-  out/seed.sql      full reload of domains, sources, terms, translations, meta
+  ../data/seed.sql  full reload of domains, sources, terms, translations, meta (committed)
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
+DATA = ROOT.parent / "data"
 BATCH = 150
 
 
@@ -121,8 +122,9 @@ def main() -> None:
     stmts += inserts("translations", ["term_id", "lang_code", "text", "source_id", "page"], tr_rows)
     stmts.append(f"INSERT OR REPLACE INTO meta (key, value) VALUES ('dataVersion', {q(digest)});")
 
-    (OUT / "seed.sql").write_text("\n".join(stmts) + "\n")
-    print(f"{len(term_rows)} terms, {len(tr_rows)} translations, {len(domains)} domains → out/seed.sql (v {digest})")
+    DATA.mkdir(exist_ok=True)
+    (DATA / "seed.sql").write_text("\n".join(stmts) + "\n")
+    print(f"{len(term_rows)} terms, {len(tr_rows)} translations, {len(domains)} domains → data/seed.sql (v {digest})")
 
 
 if __name__ == "__main__":
