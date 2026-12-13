@@ -30,51 +30,28 @@ const builtOn = new Date(__BUILD__.date).toLocaleDateString("en-GB", {
 function Footer({ meta }: { meta: Meta | null }) {
   const sha = __BUILD__.sha;
   return (
-    <footer className="grid-swiss rule-t mt-24 gap-y-8 pt-6 pb-10 text-xs leading-relaxed text-muted">
-      <div className="col-span-12 sm:col-span-6 lg:col-span-4">
-        <p className="label mb-2">Padkosh</p>
-        <p>Standard Hindi words for English scientific and technical terms.</p>
-        <p>Terms © CSTT, Ministry of Education, Government of India.</p>
-        <p className="mt-2">
-          Made by{" "}
-          <a className={link} href="https://x.com/is_it_ayush" rel="me">
-            @is_it_ayush
-          </a>
-        </p>
-      </div>
-      <div className="col-span-12 sm:col-span-6 lg:col-span-3">
-        <p className="label mb-2">Source</p>
-        <p>
-          Read from scans on the{" "}
-          <a className={link} href="https://archive.org/details/cstt-gloassaries">
-            Internet Archive
-          </a>
-          , so expect the odd OCR mistake. The printed glossary is the reference.
-        </p>
-      </div>
-      <div className="col-span-6 lg:col-span-2">
-        <p className="label mb-2">Code</p>
-        <p>
-          <a className={link} href={REPO}>
-            is-it-ayush/padkosh
-          </a>
-        </p>
-        <p>MIT licence</p>
-      </div>
-      <div className="col-span-6 tabular-nums lg:col-span-3 lg:text-right">
-        <p className="label mb-2">Build</p>
-        <p>
-          {sha ? (
-            <a className={`${link} font-mono`} href={`${REPO}/commit/${sha}`}>
+    <footer className="rule-t mt-24 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 text-xs text-muted">
+      <p>
+        Terms © CSTT, Government of India · Made by{" "}
+        <a className={link} href="https://x.com/is_it_ayush" rel="me">
+          @is_it_ayush
+        </a>
+      </p>
+      <p className="tabular-nums">
+        <a className={link} href={REPO}>
+          GitHub
+        </a>
+        {sha ? (
+          <>
+            {" · "}
+            <a className={link} href={`${REPO}/commit/${sha}`} title={`Built ${builtOn}${meta ? `, data ${meta.dataVersion.slice(0, 7)}` : ""}`}>
               {sha.slice(0, 7)}
             </a>
-          ) : (
-            "local"
-          )}{" "}
-          · {builtOn}
-        </p>
-        {meta ? <p>Data {meta.dataVersion.slice(0, 7)}</p> : null}
-      </div>
+          </>
+        ) : null}
+        {" · "}
+        {builtOn}
+      </p>
     </footer>
   );
 }

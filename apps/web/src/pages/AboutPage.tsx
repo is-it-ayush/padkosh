@@ -58,8 +58,16 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
       </Row>
       <Row n="05" title="Credits">
         <p>
-          Terms © CSTT, Ministry of Education, Government of India. Scans from the Internet Archive. The code is MIT
-          licensed.
+          Terms © CSTT, Ministry of Education, Government of India. Scans from the{" "}
+          <A href="https://archive.org/details/cstt-gloassaries">Internet Archive</A>
+          . When in doubt, the printed glossary is the reference.
+        </p>
+        <p>
+          Made by{" "}
+          <A href="https://x.com/is_it_ayush">@is_it_ayush</A>
+          . The code is on{" "}
+          <A href="https://github.com/is-it-ayush/padkosh">GitHub</A>{" "}
+          under the MIT licence, and issues and fixes to the data are welcome.
         </p>
       </Row>
     </div>
