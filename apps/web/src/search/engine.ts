@@ -19,6 +19,18 @@ interface Doc {
 }
 
 /**
+ * British and American spellings compared as one, for matching only: the glossaries print
+ * "magnetisation" and "colour", people often type "magnetization" and "color".
+ */
+export function foldSpelling(s: string): string {
+  return s
+    .replace(/(?<=[a-z]{3})i[sz](?=(?:e|es|ed|er|ers|ing|ation|ations|able)\b)/g, "is")
+    .replace(/(?<=[a-z]{2})y[sz](?=(?:e|es|ed|er|ers|ing)\b)/g, "ys")
+    .replace(/\b(arm|behavi|cand|col|demean|endeav|fav|ferv|flav|harb|hon|hum|lab|neighb|od|rig|rum|sav|splend|tum|val|vap|vig)our/g, "$1or")
+    .replace(/\b(cent|fib|lit|lust|meag|sab|scept|somb|spect|theat)re\b/g, "$1er");
+}
+
+/**
  * "en" matches English headwords; "hi" matches the Hindi terms (searching from Hindi to English);
  * "roman" matches the terms' sound keys, for a term typed in English letters ("bal" → बल).
  */
@@ -48,7 +60,7 @@ export class Engine {
   private norm(s: string, typed: boolean): string {
     if (this.mode === "hi") return normaliseHi(s);
     if (this.mode === "roman") return typed ? romanKeyLatin(s) : romanKey(s, this.lang);
-    return normalise(s);
+    return foldSpelling(normalise(s));
   }
 
   hasShard(prefix: string): boolean {
@@ -62,7 +74,7 @@ export class Engine {
     for (const [id, en, tx, d] of rows) {
       if (this.ids.has(id)) continue;
       this.ids.add(id);
-      docs.push({ id, en, norm: this.mode === "en" ? normalise(en) : tx.map((t) => this.norm(t, false)).join(" "), tx, d });
+      docs.push({ id, en, norm: this.mode === "en" ? foldSpelling(normalise(en)) : tx.map((t) => this.norm(t, false)).join(" "), tx, d });
     }
     this.ms.addAll(docs);
   }

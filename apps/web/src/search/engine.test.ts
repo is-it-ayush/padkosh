@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ShardRow } from "@padkosh/shared";
-import { Engine } from "./engine";
+import { Engine, foldSpelling } from "./engine";
 
 const rows: ShardRow[] = [
   [1, "algorithm theory", ["एल्गोरिथ्म सिद्धांत"], 1],
@@ -39,5 +39,32 @@ describe("Engine", () => {
   it("does not index a shard twice", () => {
     e.addShard("al", rows);
     expect(e.search("alias")).toHaveLength(1);
+  });
+});
+
+describe("foldSpelling", () => {
+  it.each([
+    ["magnetization", "magnetisation"],
+    ["ionized gas", "ionised gas"],
+    ["analyze", "analyse"],
+    ["color filter", "colour filter"],
+    ["behavior", "behaviour"],
+    ["center of mass", "centre of mass"],
+  ])("%s = %s", (a, b) => expect(foldSpelling(a)).toBe(foldSpelling(b)));
+  it.each(["size", "prize", "seize", "four hours", "flour", "metre", "wise"])("leaves %s alone", (w) =>
+    expect(foldSpelling(w)).toBe(w),
+  );
+});
+
+describe("Engine spellings", () => {
+  const e = new Engine();
+  e.addShard("ma", [
+    [10, "martitization", ["मार्टाइटी भवन"], 1],
+    [11, "magnetisation", ["चुंबकन"], 1],
+  ]);
+  it("finds the British spelling from the American one", () => {
+    const hits = e.search("magnetization");
+    expect(hits[0]!.id).toBe(11);
+    expect(hits[0]!.exact).toBe(true);
   });
 });
