@@ -18,12 +18,12 @@ cpSync("apps/web/dist", `${out}/static`, { recursive: true });
 cpSync(db, `${fn}/padkosh.db`);
 
 await build({
-  entryPoints: ["api/src/vercel.ts"],
+  entryPoints: ["server/src/vercel.ts"],
   outfile: `${fn}/index.mjs`,
   bundle: true,
   platform: "node",
   format: "esm",
-  target: "node22",
+  target: "node24",
   external: ["node:*"],
   logLevel: "warning",
 });
@@ -31,11 +31,12 @@ await build({
 const json = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
 
 json(`${fn}/.vc-config.json`, {
-  runtime: "nodejs22.x",
+  runtime: "nodejs24.x",
   handler: "index.mjs",
   launcherType: "Nodejs",
   shouldAddHelpers: false,
   maxDuration: 10,
+  regions: ["bom1"], // Mumbai, close to most users
 });
 
 json(`${out}/config.json`, {

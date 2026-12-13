@@ -34,7 +34,7 @@ Terms © CSTT, Ministry of Education, Government of India.
 - `pipeline/` (Python, stdlib only) downloads the scans, parses the two-column pages and writes
   `data/seed.sql`, which is committed. `scripts/build-db.mjs` turns it into `data/padkosh.db`, a
   small read-only SQLite file.
-- `api/` is a Hono app that reads that file: `/api/meta`, `/api/shard/:lang/:prefix`, `/api/term/:id`.
+- `server/` is a Hono app that reads that file: `/api/meta`, `/api/shard/:lang/:prefix`, `/api/term/:id`.
 - `apps/web/` is the React site. Search runs in the browser: terms are split into shards by their
   first two letters, each shard is fetched once, kept in IndexedDB and searched with MiniSearch.
 - `packages/shared/` has the types and `normalise()`, which must match `norm_en()` in
@@ -42,7 +42,7 @@ Terms © CSTT, Ministry of Education, Government of India.
 
 ## Develop
 
-Needs Node 22.13+ (for `node:sqlite`), pnpm and Python 3.
+Needs Node 24 (for `node:sqlite`), pnpm and Python 3.
 
 ```sh
 pnpm install
