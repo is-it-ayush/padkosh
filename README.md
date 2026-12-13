@@ -1,5 +1,7 @@
 # Padkosh · पदकोश
 
+**[padkosh.in](https://www.padkosh.in)**
+
 Look up the standard Hindi word for an English scientific or technical term. The terms come from
 glossaries published by India's [Commission for Scientific and Technical Terminology](https://cstt.education.gov.in/)
 (CSTT). Each term shows its glossary, page number and a graph of related terms.
@@ -35,7 +37,7 @@ Terms © CSTT, Ministry of Education, Government of India.
   `data/seed.sql`, which is committed. `scripts/build-db.mjs` turns it into `data/padkosh.db`, a
   small read-only SQLite file.
 - `server/` is a Hono app that reads that file: `/api/meta`, `/api/shard/:lang/:prefix`, `/api/term/:id`.
-- `apps/web/` is the React site. Search runs in the browser: terms are split into shards by their
+- `apps/web/` is the Preact site. Search runs in the browser: terms are split into shards by their
   first two letters, each shard is fetched once, kept in IndexedDB and searched with MiniSearch.
 - `packages/shared/` has the types and `normalise()`, which must match `norm_en()` in
   `pipeline/build_sql.py`. Both are tested.
@@ -61,7 +63,15 @@ pnpm data:parse     # parse, write data/seed.sql, rebuild the database
 
 Vercel builds every push to `main`. `pnpm vercel:output` builds the site and the database, then
 `scripts/vercel-output.mjs` writes `.vercel/output`: the static site plus the API as one Node
-function with the database next to it.
+function with the database next to it. The fixed pages are prerendered with their title, Open
+Graph tags and data, and `/term/:id` pages are filled in by the function, so every term has its
+own title, description and link preview. The build also writes `sitemap.xml`, `robots.txt` and
+`llms.txt`.
+
+## Contributing
+
+`main` is protected: changes go through a pull request with one approval, and CI (typecheck,
+tests, pipeline tests and a full build, run in parallel) has to pass.
 
 ## Licence
 
