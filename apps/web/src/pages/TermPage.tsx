@@ -78,6 +78,17 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
   const groups = [...byDomain].sort(([a], [b]) => (a === term.domain.id ? -1 : b === term.domain.id ? 1 : a - b));
   const own = term.translations.filter((t) => t.lang === lang);
   const [primary, ...rest] = own;
+  // One card per place in the print: equivalents from the same page share it.
+  const sources: { key: string; texts: string[]; source: (typeof own)[number]["source"]; page: string | null; scan: string | null; doubt: Doubt | null; noisy: boolean }[] = [];
+  for (const t of own) {
+    const key = `${t.source.url}|${t.page ?? ""}|${t.scan ?? ""}`;
+    const g = sources.find((x) => x.key === key);
+    if (g) {
+      g.texts.push(t.text);
+      g.doubt ??= t.doubt;
+      g.noisy ||= !!t.noisy;
+    } else sources.push({ key, texts: [t.text], source: t.source, page: t.page, scan: t.scan, doubt: t.doubt, noisy: !!t.noisy });
+  }
 
   return (
     <article className="rise pt-10 sm:pt-16">
@@ -147,17 +158,22 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
           </div>
 
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-4">
-            {own.map((t, i) => (
-              <div key={i} className="rule-t pt-2">
-                <dt className="label">Source{own.length > 1 ? ` ${i + 1}` : ""}</dt>
+            {sources.map((g, i) => (
+              <div key={g.key} className="rule-t pt-2">
+                <dt className="label">Source{sources.length > 1 ? ` ${i + 1}` : ""}</dt>
                 <dd className="mt-1">
-                  <a href={t.source.url} className="underline decoration-1 underline-offset-2 hover:text-signal">
-                    {t.source.title}
+                  {sources.length > 1 && (
+                    <span lang={lang} className="mb-1 block text-base">
+                      {g.texts.join(" · ")}
+                    </span>
+                  )}
+                  <a href={g.source.url} className="underline decoration-1 underline-offset-2 hover:text-signal">
+                    {g.source.title}
                   </a>
-                  {t.page && <span className="text-muted"> · p. {t.page}</span>}
-                  {t.scan && (
+                  {g.page && <span className="text-muted"> · p. {g.page}</span>}
+                  {g.scan && (
                     <a
-                      href={t.scan}
+                      href={g.scan}
                       target="_blank"
                       rel="noopener"
                       className="mt-1 block font-medium text-signal underline decoration-1 underline-offset-2"
@@ -165,7 +181,12 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
                       See it in the print ↗
                     </a>
                   )}
-                  {t.noisy && (
+                  {g.doubt && (
+                    <span className="label mt-1 mr-1 inline-block border border-signal px-1.5 py-0.5 text-signal" title={DOUBT[g.doubt]}>
+                      May be misread
+                    </span>
+                  )}
+                  {g.noisy && (
                     <span
                       className="label mt-1 inline-block border border-rule px-1.5 py-0.5"
                       title="This volume's scan is hard to read, so the OCR has more mistakes. Check the print."
