@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import react from "@vitejs/plugin-react";
+import preact from "@preact/preset-vite";
 import { defineConfig, type Plugin } from "vite";
 
 // Fonts the first screen always uses: Inter (Latin) and Noto Sans Devanagari (the header's पदकोश).
@@ -30,7 +30,7 @@ function firstPaint(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), firstPaint()],
+  plugins: [preact(), tailwindcss(), firstPaint()],
   server: {
     port: 5173,
     proxy: { "/api": "http://localhost:8787" },
