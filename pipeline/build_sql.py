@@ -75,6 +75,15 @@ def inserts(table: str, cols: list[str], rows: list[tuple]) -> list[str]:
     return out
 
 
+# A lowercase "a" before a word is a mark from the margin or the next column that the OCR
+# read as a letter. No CSTT headword starts with the article; these Latin phrases are the exceptions.
+_STRAY_A = re.compile(r"^a[.,:)]? (?=[A-Za-z]{2})(?!(?:priori|posteriori|fortiori|parte|cappella|capella|la|mensa|vinculo|tergo|minori|maiori|majori|verbis)\b)")
+
+
+def strip_stray(en: str) -> str:
+    return _STRAY_A.sub("", en)
+
+
 def fix_words(en: str, words: dict[str, str]) -> str:
     """Replace OCR-misspelt words (corrections.json en_words), keeping everything around them."""
     if not words:
@@ -135,7 +144,7 @@ def main() -> None:
             r = json.loads(line)
             if any(rx.search(r["en"]) for rx in drop_re):
                 continue
-            en = fix_words(en_fix.get(r["en"], r["en"]), en_words)
+            en = fix_words(strip_stray(en_fix.get(r["en"], r["en"])), en_words)
             n = norm_en(en)
             if not n or n in drop:
                 continue
