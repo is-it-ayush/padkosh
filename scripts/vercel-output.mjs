@@ -82,6 +82,8 @@ json(`${fn}/.vc-config.json`, {
   regions: ["bom1"], // Mumbai, close to most users
 });
 
+const { merge } = JSON.parse(readFileSync("pipeline/sources.json", "utf8"));
+
 json(`${out}/config.json`, {
   version: 3,
   routes: [
@@ -92,6 +94,12 @@ json(`${out}/config.json`, {
       continue: true,
     },
     { handle: "filesystem" },
+    // Small subjects folded into bigger ones (pipeline/sources.json "merge"): old links still work.
+    ...Object.entries(merge).map(([from, to]) => ({
+      src: `^/domains/${from}/?$`,
+      headers: { location: `/domains/${to}` },
+      status: 308,
+    })),
     { src: "^/api/(.*)$", dest: "/api" },
     { src: "^/term/[0-9]+$", dest: "/api" },
     { src: "^/domains/[a-z0-9-]+$", dest: "/api" },

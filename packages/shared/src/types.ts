@@ -13,7 +13,16 @@ export interface Domain {
   nameEn: string;
   nameHi: string;
   terms: number;
+  /** Science and technology come first in lists and ranking. */
+  field: Field;
 }
+
+export type Field = "science" | "technology" | "humanities";
+export const FIELDS: { id: Field; name: string }[] = [
+  { id: "science", name: "Science" },
+  { id: "technology", name: "Technology" },
+  { id: "humanities", name: "Humanities and administration" },
+];
 
 export interface Meta {
   dataVersion: string;

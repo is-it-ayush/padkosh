@@ -122,6 +122,8 @@ def main() -> None:
         domains.setdefault(g["domain"], {"slug": g["domain"], "name_en": g["domain_en"], "name_hi": g["domain_hi"]})
     for sub in (x for group in sources.get("subjects", {}).values() for x in group.values()):
         domains.setdefault(sub["slug"], {"slug": sub["slug"], "name_en": sub["name_en"], "name_hi": sub["name_hi"]})
+    merge: dict[str, str] = sources.get("merge", {})
+    fields: dict[str, str] = sources.get("fields", {})
     source_ids = {g["id"]: i + 1 for i, g in enumerate(sources["glossaries"])}
 
     terms: dict[tuple[str, str], dict] = {}
@@ -137,8 +139,9 @@ def main() -> None:
             n = norm_en(en)
             if not n or n in drop:
                 continue
-            key = (n, r["domain"])
-            t = terms.setdefault(key, {"en": en, "en_norm": n, "domain": r["domain"], "tr": []})
+            dom = merge.get(r["domain"], r["domain"])
+            key = (n, dom)
+            t = terms.setdefault(key, {"en": en, "en_norm": n, "domain": dom, "tr": []})
             seen = {x["text"] for x in t["tr"]}
             for hi in r["hi"]:
                 hi = fix_hi_words(unicodedata.normalize("NFC", hi), hi_words)
@@ -167,8 +170,8 @@ def main() -> None:
     ]
     stmts += inserts(
         "domains",
-        ["id", "slug", "name_en", "name_hi"],
-        [(domain_ids[s], s, d["name_en"], d["name_hi"]) for s, d in sorted(domains.items())],
+        ["id", "slug", "name_en", "name_hi", "field"],
+        [(domain_ids[s], s, d["name_en"], d["name_hi"], fields.get(s, "humanities")) for s, d in sorted(domains.items())],
     )
     stmts += inserts(
         "sources",
