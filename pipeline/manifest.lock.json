@@ -1,0 +1,62 @@
+{
+  "glossary-computer-science-eng-hin_hocr.html": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-computer-science-eng-hin_hocr.html",
+    "sha256": "522594b3ee51b97afc086f8941d49d4d9498a722486a956a8ab952e157582eba",
+    "bytes": 9399311
+  },
+  "glossary-computer-science-eng-hin_page_numbers.json": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-computer-science-eng-hin_page_numbers.json",
+    "sha256": "d850654398de7778a1b210bb86599aba2c5ba584e9e8e7c44c4a584d3680b9d1",
+    "bytes": 27696
+  },
+  "glossary-information-technology_hocr.html": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-information-technology_hocr.html",
+    "sha256": "68fab59cc5b2f22538a1b43de157924bc75a0809b200efa6990dc6d48d389063",
+    "bytes": 9489337
+  },
+  "glossary-information-technology_page_numbers.json": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-information-technology_page_numbers.json",
+    "sha256": "852dd5a3791fba787c4611dc4a87353573145aead346fd8ca187ac42b0bc77a8",
+    "bytes": 71108
+  },
+  "glossary-linguistics-enlarged-edition_hocr.html": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-linguistics-enlarged-edition_hocr.html",
+    "sha256": "2269f999805c06c46207b4877f4f4f3c6f3c7061c8920354d4d5a2cd6f9cdc0f",
+    "bytes": 12467204
+  },
+  "glossary-linguistics-enlarged-edition_page_numbers.json": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-linguistics-enlarged-edition_page_numbers.json",
+    "sha256": "fcbc1b4123a61a6f5efe4e293d484817e3c2551c7df4d20e4a05597b2d49397d",
+    "bytes": 45502
+  },
+  "glossary-linguisticseng-hin_hocr.html": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-linguisticseng-hin_hocr.html",
+    "sha256": "fe9153776882b24085cead078d1e0245b531c60bc8245bf931f7372097d40399",
+    "bytes": 7649041
+  },
+  "glossary-linguisticseng-hin_page_numbers.json": {
+    "url": "https://archive.org/download/cstt-gloassaries/glossary-linguisticseng-hin_page_numbers.json",
+    "sha256": "03a2b5a0492b49b177a39e22511f61003bf0802bca29ffb3916e140189eea677",
+    "bytes": 46043
+  },
+  "learners-glossary-historyeng-hin_1_hocr.html": {
+    "url": "https://archive.org/download/cstt-gloassaries/learners-glossary-historyeng-hin_1_hocr.html",
+    "sha256": "73cdb20da82344e06a65f5dfc91a4203eb0cdd9da7cb6f45f0f4ecf9fd77430b",
+    "bytes": 1646095
+  },
+  "learners-glossary-historyeng-hin_1_page_numbers.json": {
+    "url": "https://archive.org/download/cstt-gloassaries/learners-glossary-historyeng-hin_1_page_numbers.json",
+    "sha256": "e614a0062a2e5c8c4afe8c95a8ce7c6cf57e70a3124df85971fcbd990b587ced",
+    "bytes": 11352
+  },
+  "space-science-glossary_hocr.html": {
+    "url": "https://archive.org/download/cstt-gloassaries/space-science-glossary_hocr.html",
+    "sha256": "7f3a72c8394bf743672704a6d20887c506ee0fd01768649655ff4282f7923ab4",
+    "bytes": 8142547
+  },
+  "space-science-glossary_page_numbers.json": {
+    "url": "https://archive.org/download/cstt-gloassaries/space-science-glossary_page_numbers.json",
+    "sha256": "b97a165c2d20eab2df61fd8947af29c7712a64f4e7c665c9056823abec925112",
+    "bytes": 25524
+  }
+}

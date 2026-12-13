@@ -1,0 +1,65 @@
+{
+  "item": "cstt-gloassaries",
+  "item_url": "https://archive.org/details/cstt-gloassaries",
+  "publisher": "Commission for Scientific and Technical Terminology (CSTT), Ministry of Education, Government of India",
+  "glossaries": [
+    {
+      "id": "cs",
+      "title": "Glossary of Computer Science (English–Hindi)",
+      "domain": "computer-science",
+      "domain_en": "Computer Science",
+      "domain_hi": "कंप्यूटर विज्ञान",
+      "lang_pair": "en-hi",
+      "base": "glossary-computer-science-eng-hin"
+    },
+    {
+      "id": "it",
+      "title": "Glossary of Information Technology (English–Hindi)",
+      "domain": "information-technology",
+      "domain_en": "Information Technology",
+      "domain_hi": "सूचना प्रौद्योगिकी",
+      "lang_pair": "en-hi",
+      "base": "glossary-information-technology"
+    },
+    {
+      "id": "ling-enl",
+      "title": "Glossary of Linguistics, Enlarged Edition (English–Hindi)",
+      "domain": "linguistics",
+      "domain_en": "Linguistics",
+      "domain_hi": "भाषाविज्ञान",
+      "lang_pair": "en-hi",
+      "base": "glossary-linguistics-enlarged-edition"
+    },
+    {
+      "id": "ling",
+      "title": "Glossary of Linguistics (English–Hindi)",
+      "domain": "linguistics",
+      "domain_en": "Linguistics",
+      "domain_hi": "भाषाविज्ञान",
+      "lang_pair": "en-hi",
+      "base": "glossary-linguisticseng-hin"
+    },
+    {
+      "id": "hist",
+      "title": "Learner's Glossary of History (English–Hindi)",
+      "domain": "history",
+      "domain_en": "History",
+      "domain_hi": "इतिहास",
+      "lang_pair": "en-hi",
+      "base": "learners-glossary-historyeng-hin_1"
+    },
+    {
+      "id": "space",
+      "title": "Glossary of Space Science (English–Hindi)",
+      "domain": "space-science",
+      "domain_en": "Space Science",
+      "domain_hi": "अंतरिक्ष विज्ञान",
+      "lang_pair": "en-hi",
+      "base": "space-science-glossary"
+    }
+  ],
+  "files_per_glossary": [
+    "_hocr.html",
+    "_page_numbers.json"
+  ]
+}
