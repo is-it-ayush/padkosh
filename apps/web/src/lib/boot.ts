@@ -9,13 +9,17 @@ export interface Boot {
   browse?: Browse;
 }
 
-declare global {
-  interface Window {
-    __PK__?: Boot;
+/** A JSON block, not a script, so the Content-Security-Policy can forbid inline scripts. */
+function readBoot(): Boot {
+  try {
+    const el = typeof document !== "undefined" ? document.getElementById("pk-data") : null;
+    return el?.textContent ? (JSON.parse(el.textContent) as Boot) : {};
+  } catch {
+    return {};
   }
 }
 
-export const boot: Boot = (typeof window !== "undefined" && window.__PK__) || {};
+export const boot: Boot = readBoot();
 
 /** The inlined term, once: later visits to the same page fetch normally. */
 export function takeBootTerm(id: number, lang: string): TermResponse | null {

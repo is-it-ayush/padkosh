@@ -17,7 +17,10 @@ let list: Bookmark[] = read();
 function read(): Bookmark[] {
   try {
     const v = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem(KEY)) || "[]");
-    return Array.isArray(v) ? v : [];
+    // drop anything malformed (hand-edited storage, an older format)
+    return Array.isArray(v)
+      ? v.filter((b): b is Bookmark => Number.isInteger(b?.id) && typeof b.en === "string" && typeof b.domain === "string")
+      : [];
   } catch {
     return [];
   }
@@ -59,7 +62,12 @@ export function useBookmarks() {
   };
 }
 
-const cell = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+/** One CSV field. A leading = + - @ or tab would make Excel or Sheets run it as a formula,
+ * so those get a ' in front (some terms really do start with "-"). */
+const cell = (raw: string) => {
+  const s = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
 
 /** CSV with a BOM, so Excel opens the Devanagari correctly. */
 export function toCsv(items: Bookmark[], origin: string): string {

@@ -9,6 +9,13 @@ import { gzipSync } from "node:zlib";
 const root = resolve(".vercel/output");
 const port = Number(process.argv[2] ?? 8800);
 const fn = (await import(join(root, "functions/api.func/index.mjs"))).default;
+// headers from config.json routes that apply to everything (the security headers)
+const always = Object.assign(
+  {},
+  ...JSON.parse(readFileSync(join(root, "config.json"), "utf8")).routes
+    .filter((r) => r.src === "^/(.*)$" && r.headers)
+    .map((r) => r.headers),
+);
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -39,6 +46,7 @@ function send(req, res, file, status = 200) {
 
 http
   .createServer((req, res) => {
+    for (const [k, v] of Object.entries(always)) res.setHeader(k, v);
     const path = decodeURIComponent(new URL(`http://x${req.url}`).pathname);
     const file = join(root, "static", path === "/" ? "index.html" : path);
     if (file.startsWith(join(root, "static")) && existsSync(file) && statSync(file).isFile()) return send(req, res, file);

@@ -22,6 +22,7 @@ const SHORT = "public, max-age=300, s-maxage=86400";
 const STOP = new Set(["of", "the", "and", "for", "in", "on", "to", "a", "an", "by", "with", "or"]);
 const STOP_HI = new Set(["का", "की", "के", "और", "में", "से", "को", "या", "एवं", "तथा", "पर", "है", "लिए", "द्वारा"]);
 const PAGE = 200;
+const LANG = /^[a-z]{2,3}$/;
 
 /** FNV-1a, so the same seed (a date) always picks the same term. */
 function hash(s: string): number {
@@ -82,7 +83,7 @@ export function createApp(db: Db) {
   app.get("/api/shard/:lang/:prefix", async (c) => {
     const lang = c.req.param("lang");
     const prefix = normalise(c.req.param("prefix")).replace(/ /g, "").slice(0, 2);
-    if (!/^[a-z]{2,3}$/.test(lang) || prefix.length !== 2) return c.json({ error: "bad shard" }, 400);
+    if (!LANG.test(lang) || prefix.length !== 2) return c.json({ error: "bad shard" }, 400);
     const { results } = await db
       .prepare(
         `SELECT t.id, t.en, t.domain_id AS d, group_concat(tr.text, ?3) AS tx
@@ -101,7 +102,7 @@ export function createApp(db: Db) {
   app.get("/api/hshard/:lang/:key", async (c) => {
     const lang = c.req.param("lang");
     const key = c.req.param("key");
-    if (!/^[a-z]{2,3}$/.test(lang) || !key || hiKey(normaliseHi(key)) !== key) return c.json({ error: "bad shard" }, 400);
+    if (!LANG.test(lang) || !key || hiKey(normaliseHi(key)) !== key) return c.json({ error: "bad shard" }, 400);
     const { results } = await db
       .prepare(
         `SELECT t.id, t.en, t.domain_id AS d, group_concat(tr.text, ?3) AS tx
@@ -121,6 +122,7 @@ export function createApp(db: Db) {
     const page = Math.max(1, Number(c.req.query("p") ?? 1) | 0);
     const lang = c.req.query("lang") ?? "hi";
     if (asked !== undefined && !/^[a-z#]$/.test(asked)) return c.json({ error: "bad letter" }, 400);
+    if (!LANG.test(lang)) return c.json({ error: "bad lang" }, 400);
     const d = await db
       .prepare(
         `SELECT d.id, d.slug, d.name_en AS nameEn, d.name_hi AS nameHi,
@@ -136,6 +138,10 @@ export function createApp(db: Db) {
       .bind(d.id)
       .all<{ l: string; n: number }>();
     const letter = asked ?? letters.find((x) => x.l !== "#")?.l ?? letters[0]?.l ?? "a";
+    const count = letters.find((x) => x.l === letter)?.n ?? 0;
+    const pages = Math.max(1, Math.ceil(count / PAGE));
+    // past the last page is a 404, so endless ?p= values don't each become a cached page
+    if (page > pages) return c.json({ error: "not found" }, 404);
     const { results: rows } = await db
       .prepare(
         `SELECT t.id, t.en,
@@ -145,12 +151,11 @@ export function createApp(db: Db) {
       )
       .bind(d.id, letter, lang, (page - 1) * PAGE)
       .all<{ id: number; en: string; text: string | null }>();
-    const count = letters.find((x) => x.l === letter)?.n ?? 0;
     const body: Browse = {
       domain: d,
       letter,
       page,
-      pages: Math.max(1, Math.ceil(count / PAGE)),
+      pages,
       letters: letters.map((x) => [x.l, x.n]),
       rows: rows.map((r) => [r.id, r.en, r.text]),
     };
@@ -160,7 +165,7 @@ export function createApp(db: Db) {
   // One term from the cleaner volumes: the same seed (e.g. today's date) gives the same term.
   let clean: Promise<number> | null = null;
   app.get("/api/pick", async (c) => {
-    const seed = c.req.query("seed") ?? String(Math.random());
+    const seed = (c.req.query("seed") ?? String(Math.random())).slice(0, 64);
     clean ??= db
       .prepare(
         `SELECT COUNT(*) AS n FROM translations tr JOIN sources s ON s.id = tr.source_id
@@ -188,7 +193,8 @@ export function createApp(db: Db) {
   app.get("/api/term/:id", async (c) => {
     const id = Number(c.req.param("id"));
     const lang = c.req.query("lang") ?? "hi";
-    if (!Number.isInteger(id) || id <= 0) return c.json({ error: "bad id" }, 400);
+    if (!Number.isInteger(id) || id <= 0 || id > 2 ** 31) return c.json({ error: "bad id" }, 400);
+    if (!LANG.test(lang)) return c.json({ error: "bad lang" }, 400);
     const term = await db
       .prepare(
         `SELECT t.id, t.en, t.en_norm, d.id AS did, d.slug, d.name_en, d.name_hi,

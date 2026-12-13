@@ -1,5 +1,5 @@
 // Fills the built index.html with per-page title, description, Open Graph tags,
-// JSON-LD and the data the page needs on first render (window.__PK__).
+// JSON-LD and the data the page needs on first render (#pk-data).
 // Used at build time for the fixed pages and at request time for /term/:id.
 import type { Browse, Meta, TermResponse } from "@padkosh/shared";
 
@@ -20,8 +20,9 @@ export interface Page {
 const attr = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Safe inside <script>: no "</script>", no HTML comment openers, no line separators.
+// "&" too, so the text reads the same if a parser ever treats it as HTML.
 const scriptJson = (v: unknown) =>
-  JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  JSON.stringify(v).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 
 export function renderHtml(template: string, site: string, p: Page): string {
   const url = site + p.path;
@@ -46,7 +47,7 @@ export function renderHtml(template: string, site: string, p: Page): string {
     `<meta name="twitter:description" content="${attr(p.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     ...(p.jsonLd ? [`<script type="application/ld+json">${scriptJson(p.jsonLd)}</script>`] : []),
-    `<script>window.__PK__=${scriptJson(p.data)}</script>`,
+    `<script type="application/json" id="pk-data">${scriptJson(p.data)}</script>`,
   ].join("\n    ");
 
   return template

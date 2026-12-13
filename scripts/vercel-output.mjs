@@ -3,7 +3,8 @@
 // database next to it that serves /api/* and the HTML for /term/:id.
 // Run after `pnpm build` and `node scripts/build-db.mjs` (see `pnpm vercel:output`).
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 
 const out = ".vercel/output";
@@ -44,6 +45,32 @@ execFileSync(process.execPath, [".vercel/prerender.mjs", db, "apps/web/dist/inde
 });
 rmSync(".vercel/prerender.mjs");
 
+// Security headers for every response. The only inline script that runs is the theme switch in
+// index.html; the CSP allows it by hash. Page data sits in a JSON block, which never runs.
+const inline = [...readFileSync("apps/web/dist/index.html", "utf8").matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+  (m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`,
+);
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' ${inline.join(" ")}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+const security = {
+  "content-security-policy": csp,
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "cross-origin-opener-policy": "same-origin",
+};
+
 const json = (path, value) => writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
 
 json(`${fn}/.vc-config.json`, {
@@ -58,6 +85,7 @@ json(`${fn}/.vc-config.json`, {
 json(`${out}/config.json`, {
   version: 3,
   routes: [
+    { src: "^/(.*)$", headers: security, continue: true },
     {
       src: "^/assets/(.*)$",
       headers: { "cache-control": "public, max-age=31536000, immutable" },

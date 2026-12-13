@@ -5,3 +5,6 @@ packages:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+overrides:
+  # build-time only (Preact prerender plugin); older css-what has advisories
+  css-what: ">=8.1.0"
