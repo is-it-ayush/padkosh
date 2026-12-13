@@ -10,52 +10,35 @@ import type {
   Translation,
 } from "@padkosh/shared";
 import { normalise } from "@padkosh/shared";
-
-type Env = { DB: D1Database; ASSETS: Fetcher };
-type C = Context<{ Bindings: Env }>;
-
-const app = new Hono<{ Bindings: Env }>();
+import type { Db } from "./db";
 
 const SEP = "\u001f";
-const IMMUTABLE = "public, max-age=31536000, immutable";
-const SHORT = "public, max-age=300";
+// s-maxage lets the CDN keep responses; each deployment starts with an empty CDN cache.
+const IMMUTABLE = "public, max-age=31536000, s-maxage=31536000, immutable";
+const SHORT = "public, max-age=300, s-maxage=86400";
 const STOP = new Set(["of", "the", "and", "for", "in", "on", "to", "a", "an", "by", "with", "or"]);
 
-/**
- * Serve from the edge cache when possible; store successful JSON responses.
- * `policy` may be a function resolved on a miss; returning null skips caching.
- */
-async function cached(
-  c: C,
-  policy: string | (() => Promise<string | null>),
-  build: () => Promise<unknown>,
-): Promise<Response> {
-  const cache = (caches as unknown as { default: Cache }).default;
-  const key = new Request(c.req.url, { method: "GET" });
-  const hit = await cache.match(key);
-  if (hit) return hit;
-  const body = await build();
-  const cacheControl = typeof policy === "string" ? policy : await policy();
-  const res = new Response(JSON.stringify(body), {
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": cacheControl ?? "no-store" },
+const json = (body: unknown, cacheControl: string) =>
+  new Response(JSON.stringify(body), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": cacheControl },
   });
-  if (cacheControl) c.executionCtx.waitUntil(cache.put(key, res.clone()));
-  return res;
-}
 
-/** Immutable only when the client asked for the live data version, so a stale `?v=` never pins new rows. */
-const versioned = (c: C) => async () =>
-  c.req.query("v") === (await dataVersion(c.env.DB)) ? IMMUTABLE : null;
+export function createApp(db: Db) {
+  const app = new Hono();
 
-async function dataVersion(db: D1Database): Promise<string> {
-  const row = await db.prepare("SELECT value FROM meta WHERE key = 'dataVersion'").first<{ value: string }>();
-  return row?.value ?? "0";
-}
+  // The database is read-only, so its version can't change while the process runs.
+  let version: Promise<string> | null = null;
+  const dataVersion = () =>
+    (version ??= db
+      .prepare("SELECT value FROM meta WHERE key = 'dataVersion'")
+      .first<{ value: string }>()
+      .then((r) => r?.value ?? "0"));
 
-app.get("/api/meta", (c) =>
-  cached(c, SHORT, async () => {
-    const db = c.env.DB;
-    const [langs, doms, totals, version] = await Promise.all([
+  /** Immutable only when the client asked for the live data version, so a stale `?v=` never pins old rows. */
+  const versioned = async (c: Context) => (c.req.query("v") === (await dataVersion()) ? IMMUTABLE : "no-store");
+
+  app.get("/api/meta", async () => {
+    const [langs, doms, totals, v] = await Promise.all([
       db
         .prepare(
           `SELECT l.code, l.name, l.native_name AS native, l.script,
@@ -73,53 +56,49 @@ app.get("/api/meta", (c) =>
       db
         .prepare("SELECT (SELECT COUNT(*) FROM terms) AS terms, (SELECT COUNT(*) FROM translations) AS translations")
         .first<{ terms: number; translations: number }>(),
-      dataVersion(db),
+      dataVersion(),
     ]);
     const meta: Meta = {
-      dataVersion: version,
+      dataVersion: v,
       languages: langs.results,
       domains: doms.results,
       totals: totals ?? { terms: 0, translations: 0 },
     };
-    return meta;
-  }),
-);
+    return json(meta, SHORT);
+  });
 
-app.get("/api/shard/:lang/:prefix", async (c) => {
-  const lang = c.req.param("lang");
-  const prefix = normalise(c.req.param("prefix")).replace(/ /g, "").slice(0, 2);
-  if (!/^[a-z]{2,3}$/.test(lang) || prefix.length !== 2) return c.json({ error: "bad shard" }, 400);
-  return cached(c, versioned(c), async () => {
-    const { results } = await c.env.DB.prepare(
-      `SELECT t.id, t.en, t.domain_id AS d, group_concat(tr.text, ?3) AS tx
-       FROM terms t JOIN translations tr ON tr.term_id = t.id AND tr.lang_code = ?1
-       WHERE t.prefix2 = ?2
-       GROUP BY t.id ORDER BY t.en_norm`,
-    )
+  app.get("/api/shard/:lang/:prefix", async (c) => {
+    const lang = c.req.param("lang");
+    const prefix = normalise(c.req.param("prefix")).replace(/ /g, "").slice(0, 2);
+    if (!/^[a-z]{2,3}$/.test(lang) || prefix.length !== 2) return c.json({ error: "bad shard" }, 400);
+    const { results } = await db
+      .prepare(
+        `SELECT t.id, t.en, t.domain_id AS d, group_concat(tr.text, ?3) AS tx
+         FROM terms t JOIN translations tr ON tr.term_id = t.id AND tr.lang_code = ?1
+         WHERE t.prefix2 = ?2
+         GROUP BY t.id ORDER BY t.en_norm`,
+      )
       .bind(lang, prefix, SEP)
       .all<{ id: number; en: string; d: number; tx: string }>();
     const rows: ShardRow[] = results.map((r) => [r.id, r.en, r.tx.split(SEP), r.d]);
     const shard: Shard = { lang, prefix, rows };
-    return shard;
+    return json(shard, await versioned(c));
   });
-});
 
-app.get("/api/term/:id", async (c) => {
-  const id = Number(c.req.param("id"));
-  const lang = c.req.query("lang") ?? "hi";
-  if (!Number.isInteger(id) || id <= 0) return c.json({ error: "bad id" }, 400);
-  const db = c.env.DB;
-  const term = await db
-    .prepare(
-      `SELECT t.id, t.en, t.en_norm, d.id AS did, d.slug, d.name_en, d.name_hi,
-              (SELECT COUNT(*) FROM terms x WHERE x.domain_id = d.id) AS dterms
-       FROM terms t JOIN domains d ON d.id = t.domain_id WHERE t.id = ?`,
-    )
-    .bind(id)
-    .first<{ id: number; en: string; en_norm: string; did: number; slug: string; name_en: string; name_hi: string; dterms: number }>();
-  if (!term) return c.json({ error: "not found" }, 404);
+  app.get("/api/term/:id", async (c) => {
+    const id = Number(c.req.param("id"));
+    const lang = c.req.query("lang") ?? "hi";
+    if (!Number.isInteger(id) || id <= 0) return c.json({ error: "bad id" }, 400);
+    const term = await db
+      .prepare(
+        `SELECT t.id, t.en, t.en_norm, d.id AS did, d.slug, d.name_en, d.name_hi,
+                (SELECT COUNT(*) FROM terms x WHERE x.domain_id = d.id) AS dterms
+         FROM terms t JOIN domains d ON d.id = t.domain_id WHERE t.id = ?`,
+      )
+      .bind(id)
+      .first<{ id: number; en: string; en_norm: string; did: number; slug: string; name_en: string; name_hi: string; dterms: number }>();
+    if (!term) return c.json({ error: "not found" }, 404);
 
-  return cached(c, SHORT, async () => {
     const tr = await db
       .prepare(
         `SELECT tr.lang_code AS lang, tr.text, tr.page, s.slug, s.title, s.url
@@ -172,10 +151,10 @@ app.get("/api/term/:id", async (c) => {
       },
       neighbours,
     };
-    return body;
+    return json(body, SHORT);
   });
-});
 
-app.notFound((c) => (c.req.path.startsWith("/api/") ? c.json({ error: "not found" }, 404) : c.env.ASSETS.fetch(c.req.raw)));
+  app.notFound((c) => c.json({ error: "not found" }, 404));
 
-export default app;
+  return app;
+}

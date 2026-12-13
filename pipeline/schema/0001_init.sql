@@ -1,4 +1,4 @@
--- Padkosh core schema
+-- Padkosh schema (SQLite)
 CREATE TABLE languages (
   code        TEXT PRIMARY KEY,
   name        TEXT NOT NULL,

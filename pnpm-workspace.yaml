@@ -1,8 +1,7 @@
 packages:
   - apps/*
   - packages/*
-  - worker
+  - api
 onlyBuiltDependencies:
   - esbuild
-  - workerd
   - sharp

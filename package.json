@@ -4,16 +4,19 @@
   "type": "module",
   "packageManager": "pnpm@10.14.0",
   "scripts": {
-    "dev": "pnpm --parallel --filter @padkosh/web --filter @padkosh/worker dev",
-    "build": "pnpm -r build",
+    "dev": "pnpm --parallel --filter @padkosh/web --filter @padkosh/api dev",
+    "build": "pnpm --filter @padkosh/web build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test && python3 -I -m pytest -q pipeline/tests",
     "data:fetch": "python3 -I pipeline/fetch_archive.py",
-    "data:parse": "python3 -I pipeline/parse_archive.py && python3 -I pipeline/build_sql.py",
-    "db:migrate:local": "pnpm --filter @padkosh/worker exec wrangler d1 migrations apply padkosh --local",
-    "db:seed:local": "pnpm --filter @padkosh/worker exec wrangler d1 execute padkosh --local --file ../pipeline/out/seed.sql",
-    "db:migrate:remote": "pnpm --filter @padkosh/worker exec wrangler d1 migrations apply padkosh --remote",
-    "db:seed:remote": "pnpm --filter @padkosh/worker exec wrangler d1 execute padkosh --remote --file ../pipeline/out/seed.sql",
-    "deploy": "pnpm --filter @padkosh/web build && pnpm --filter @padkosh/worker exec wrangler deploy"
+    "data:parse": "python3 -I pipeline/parse_archive.py && python3 -I pipeline/build_sql.py && python3 -I pipeline/build_db.py",
+    "vercel:output": "pnpm build && node scripts/vercel-output.mjs",
+    "deploy": "pnpm vercel:output && vercel deploy --prebuilt --prod"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }
