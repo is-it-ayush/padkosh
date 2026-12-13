@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link, useRoute } from "wouter";
 import type { Meta } from "@padkosh/shared";
 import { useTheme } from "../lib/prefs";
+import { HANDLE, REPO, tweetMe, tweetShare } from "../lib/social";
 import { LangPicker } from "./LangPicker";
 
 function NavLink({ href, children }: { href: string; children: ReactNode }) {
@@ -18,7 +19,6 @@ function NavLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-const REPO = "https://github.com/is-it-ayush/padkosh";
 const link = "underline decoration-1 underline-offset-2 transition-colors duration-150 hover:text-signal";
 const builtOn = new Date(__BUILD__.date).toLocaleDateString("en-GB", {
   day: "numeric",
@@ -37,8 +37,16 @@ function Footer({ meta }: { meta: Meta | null }) {
           CSTT, Government of India
         </a>{" "}
         · Made by{" "}
-        <a className={link} href="https://x.com/is_it_ayush" rel="me">
-          @is_it_ayush
+        <a className={link} href={`https://x.com/${HANDLE}`} rel="me">
+          @{HANDLE}
+        </a>
+        {" · "}
+        <a className={link} href={tweetMe} target="_blank" rel="noopener noreferrer">
+          Say hi
+        </a>
+        {" · "}
+        <a className={link} href={tweetShare} target="_blank" rel="noopener noreferrer">
+          Share
         </a>
       </p>
       <p className="tabular-nums">
