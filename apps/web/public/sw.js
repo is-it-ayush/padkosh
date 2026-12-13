@@ -1,5 +1,5 @@
 // Offline support. Pages and the API go to the network first and fall back to the last copy, so
-// a new deploy is never hidden behind the cache. Hashed /assets/ files never change, so they are
+// a new deploy is never hidden behind the cache; a slow network gets the saved copy after 3 s. Hashed /assets/ files never change, so they are
 // served from the cache. Search slices are already kept in IndexedDB by the app.
 const SHELL = "/";
 
@@ -44,14 +44,28 @@ async function current() {
   return caches.open(names[names.length - 1] ?? "padkosh");
 }
 
+// How long to wait for the network before showing the saved copy. The request carries on, and its
+// answer replaces the saved copy for next time, so an updated term never stays stale for long.
+const PATIENCE = 3000;
+
 async function networkFirst(request, fallback) {
   const cache = await current();
-  try {
-    const response = await fetch(request);
+  const fresh = fetch(request).then((response) => {
     if (response.ok) cache.put(request, response.clone());
     return response;
+  });
+  fresh.catch(() => undefined); // a late failure after the saved copy was shown is not an error
+  const saved = () =>
+    cache
+      .match(request, { ignoreSearch: request.mode === "navigate" })
+      .then((hit) => hit ?? (fallback ? cache.match(fallback) : undefined));
+  const slow = new Promise((resolve) => setTimeout(resolve, PATIENCE)).then(saved);
+  try {
+    // Whichever comes first: the network, or (after PATIENCE) a saved copy if there is one.
+    const first = await Promise.race([fresh, slow.then((hit) => hit ?? fresh)]);
+    return first;
   } catch (err) {
-    const hit = (await cache.match(request, { ignoreSearch: request.mode === "navigate" })) ?? (fallback && (await cache.match(fallback)));
+    const hit = await saved();
     if (hit) return hit;
     throw err;
   }
@@ -75,7 +89,7 @@ self.addEventListener("fetch", (event) => {
         return response;
       })(),
     );
-  } else if (url.pathname.startsWith("/api/term/") || url.pathname === "/api/meta") {
+  } else if (url.pathname.startsWith("/api/term/") || url.pathname.startsWith("/api/browse/") || url.pathname === "/api/meta") {
     event.respondWith(networkFirst(request));
   }
 });
