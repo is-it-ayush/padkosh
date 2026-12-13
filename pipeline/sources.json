@@ -56,10 +56,505 @@
       "domain_hi": "अंतरिक्ष विज्ञान",
       "lang_pair": "en-hi",
       "base": "space-science-glossary"
+    },
+    {
+      "id": "sci-1",
+      "title": "Comprehensive Glossary of Technical Terms: Sciences, Vol. 1 (A–K), 1994",
+      "domain": "sciences",
+      "domain_en": "Sciences",
+      "domain_hi": "विज्ञान",
+      "lang_pair": "en-hi",
+      "item": "ahms_bruhad-paribhashika-shabda-sangrah-vigyan-comprehensive-glossary-of-technical-te",
+      "base": "Bruhad Paribhashika Shabda Sangrah Vigyan (Comprehensive Glossary Of Technical Terms Sciences) Vol 1 A-K 1994 New Delhi - Commision For Scientific And Technical Terminology",
+      "subject_codes": "sciences",
+      "strip_specks": true,
+      "strict": true
+    },
+    {
+      "id": "hum-1",
+      "title": "Comprehensive Glossary of Technical Terms: Humanities and Social Sciences, Vol. 1 (A–K), 1973",
+      "domain": "humanities",
+      "domain_en": "Humanities and Social Sciences",
+      "domain_hi": "मानविकी और सामाजिक विज्ञान",
+      "lang_pair": "en-hi",
+      "item": "hejq_bruhad-paribhashika-shabda-sangrah-manaviki-comprehensive-glossary-of-technical-",
+      "base": "Bruhad Paribhashika Shabda Sangrah Manaviki (Comprehensive Glossary Of Technical Terms) Vol 1 A-K 1973 New Delhi - Commision For Scientific And Technical Terminology",
+      "subject_codes": "humanities",
+      "strict": true
+    },
+    {
+      "id": "hum-2",
+      "title": "Comprehensive Glossary of Technical Terms: Humanities and Social Sciences, Vol. 2 (L–Z), 1973",
+      "domain": "humanities",
+      "domain_en": "Humanities and Social Sciences",
+      "domain_hi": "मानविकी और सामाजिक विज्ञान",
+      "lang_pair": "en-hi",
+      "item": "wzwl_bruhad-paribhashika-shabda-sangrah-manaviki-comprehensive-glossary-of-technical-",
+      "base": "Bruhad Paribhashika Shabda Sangrah Manaviki (Comprehensive Glossary Of Technical Terms) Vol 2 L-Z 1973 New Delhi - Commision For Scientific And Technical Terminology",
+      "subject_codes": "humanities",
+      "strict": true
+    },
+    {
+      "id": "admin",
+      "title": "Consolidated Glossary of Administrative Terms (English–Hindi)",
+      "domain": "administration",
+      "domain_en": "Administration",
+      "domain_hi": "प्रशासन",
+      "lang_pair": "en-hi",
+      "item": "DsWS_consolidated-gloassary-of-administrative-terms-english-hindi-commission-for-scie",
+      "base": "Consolidated Gloassary of Administrative Terms English Hindi - Commission for Scientific and Technical Terminology",
+      "subentries": true,
+      "slash_separates": true,
+      "capitalised": true,
+      "hold": true
+    },
+    {
+      "id": "desig",
+      "title": "Glossary of Designational Terms (English–Hindi)",
+      "domain": "administration",
+      "domain_en": "Administration",
+      "domain_hi": "प्रशासन",
+      "lang_pair": "en-hi",
+      "item": "LHyY_glossary-of-designational-terms-english-hindi-the-standing-commission-for-scient",
+      "base": "Glossary Of Designational Terms English - Hindi -The Standing Commission For Scientific And Technical Terminology ",
+      "subentries": true,
+      "slash_separates": true,
+      "capitalised": true
     }
   ],
   "files_per_glossary": [
     "_hocr.html",
     "_page_numbers.json"
-  ]
+  ],
+  "_doc": "Each glossary comes from the Internet Archive item `item` (default: the top-level item), files `base` + files_per_glossary.",
+  "subjects": {
+    "sciences": {
+      "Bot": {
+        "slug": "botany",
+        "name_en": "Botany",
+        "name_hi": "वनस्पति विज्ञान",
+        "ocr": [
+          "Bol",
+          "B01",
+          "Boi",
+          "B0",
+          "Bolt",
+          "Bor",
+          "But",
+          "Bo1",
+          "BoL"
+        ]
+      },
+      "Ch": {
+        "slug": "chemistry",
+        "name_en": "Chemistry",
+        "name_hi": "रसायन विज्ञान",
+        "ocr": [
+          "Ci",
+          "C1",
+          "Cl",
+          "CI",
+          "Chi",
+          "Cn",
+          "CN",
+          "Cr",
+          "Cf",
+          "Clh",
+          "Cli"
+        ]
+      },
+      "Gg": {
+        "slug": "geography",
+        "name_en": "Geography",
+        "name_hi": "भूगोल",
+        "ocr": [
+          "Cg",
+          "Gq",
+          "Og",
+          "Gy",
+          "Ge"
+        ]
+      },
+      "Gl": {
+        "slug": "geology",
+        "name_en": "Geology",
+        "name_hi": "भूविज्ञान",
+        "ocr": [
+          "Gi",
+          "G1",
+          "Gt",
+          "Gil",
+          "GL",
+          "GI",
+          "Gll"
+        ]
+      },
+      "HS": {
+        "slug": "home-science",
+        "name_en": "Home Science",
+        "name_hi": "गृह विज्ञान",
+        "ocr": [
+          "H5",
+          "Hs",
+          "HSs",
+          "IIS",
+          "HIS"
+        ]
+      },
+      "Mth": {
+        "slug": "mathematics",
+        "name_en": "Mathematics",
+        "name_hi": "गणित",
+        "ocr": [
+          "Mih",
+          "Mh",
+          "Mii",
+          "Ath",
+          "Nth",
+          "Mi",
+          "Mt",
+          "M1",
+          "Mil",
+          "Mihi",
+          "Milt",
+          "Min",
+          "Mtl",
+          "Mili",
+          "Mit",
+          "Mtb",
+          "Mrh",
+          "Mtli",
+          "Mth1"
+        ]
+      },
+      "Phy": {
+        "slug": "physics",
+        "name_en": "Physics",
+        "name_hi": "भौतिकी",
+        "ocr": [
+          "Ply",
+          "Py",
+          "Ph",
+          "Pi",
+          "PI",
+          "Pl",
+          "Phv",
+          "Pity",
+          "Piy",
+          "Fhy",
+          "Fly",
+          "Pliy",
+          "Phys",
+          "Pky",
+          "Plhy"
+        ]
+      },
+      "Zl": {
+        "slug": "zoology",
+        "name_en": "Zoology",
+        "name_hi": "प्राणि विज्ञान",
+        "ocr": [
+          "Zi",
+          "ZI",
+          "Z1",
+          "Zil",
+          "ZL"
+        ]
+      }
+    },
+    "humanities": {
+      "Acct": {
+        "slug": "accountancy",
+        "name_en": "Accountancy and Auditing",
+        "name_hi": "लेखाकर्म और लेखापरीक्षा",
+        "ocr": [
+          "Acctcy",
+          "Accicy",
+          "Acctey",
+          "Accty"
+        ]
+      },
+      "Admn": {
+        "slug": "administration",
+        "name_en": "Administration",
+        "name_hi": "प्रशासन",
+        "ocr": [
+          "Adinn",
+          "Adm",
+          "Adnn",
+          "Admin",
+          "Admm"
+        ]
+      },
+      "Aesth": {
+        "slug": "aesthetics",
+        "name_en": "Aesthetics",
+        "name_hi": "सौंदर्यशास्त्र",
+        "ocr": [
+          "Aesih"
+        ]
+      },
+      "Archeol": {
+        "slug": "archaeology",
+        "name_en": "Archaeology",
+        "name_hi": "पुरातत्व",
+        "ocr": [
+          "Archaeol",
+          "Archeo"
+        ]
+      },
+      "Archit": {
+        "slug": "architecture",
+        "name_en": "Architecture",
+        "name_hi": "वास्तुकला",
+        "ocr": [
+          "Archil",
+          "Archt"
+        ]
+      },
+      "Archiv": {
+        "slug": "archives",
+        "name_en": "Archives",
+        "name_hi": "अभिलेख विज्ञान",
+        "ocr": [
+          "Archiy",
+          "Archív"
+        ]
+      },
+      "Cinema": {
+        "slug": "cinema",
+        "name_en": "Cinematography",
+        "name_hi": "छायांकन",
+        "ocr": [
+          "Cinemat"
+        ]
+      },
+      "Com": {
+        "slug": "commerce",
+        "name_en": "Commerce",
+        "name_hi": "वाणिज्य",
+        "ocr": [
+          "Corn",
+          "Coin"
+        ]
+      },
+      "Commun": {
+        "slug": "communications",
+        "name_en": "Communications",
+        "name_hi": "संचार",
+        "ocr": [
+          "Commu",
+          "Comm"
+        ]
+      },
+      "C Anthrop": {
+        "slug": "anthropology",
+        "name_en": "Cultural Anthropology",
+        "name_hi": "सांस्कृतिक नृविज्ञान",
+        "ocr": [
+          "Anthrop",
+          "C.Anthrop"
+        ]
+      },
+      "Econ": {
+        "slug": "economics",
+        "name_en": "Economics",
+        "name_hi": "अर्थशास्त्र",
+        "ocr": [
+          "Ecan",
+          "Ecom",
+          "Econ"
+        ]
+      },
+      "Educ": {
+        "slug": "education",
+        "name_en": "Education",
+        "name_hi": "शिक्षा",
+        "ocr": [
+          "Edue",
+          "Edu"
+        ]
+      },
+      "Epist": {
+        "slug": "epistemology",
+        "name_en": "Epistemology",
+        "name_hi": "ज्ञानमीमांसा",
+        "ocr": []
+      },
+      "Ethics": {
+        "slug": "ethics",
+        "name_en": "Ethics",
+        "name_hi": "नीतिशास्त्र",
+        "ocr": []
+      },
+      "F A": {
+        "slug": "fine-arts",
+        "name_en": "Fine Arts",
+        "name_hi": "ललित कला",
+        "ocr": [
+          "F.A",
+          "FA"
+        ]
+      },
+      "Folk": {
+        "slug": "folklore",
+        "name_en": "Folklore",
+        "name_hi": "लोक साहित्य",
+        "ocr": []
+      },
+      "Hist": {
+        "slug": "history",
+        "name_en": "History",
+        "name_hi": "इतिहास",
+        "ocr": [
+          "Hiss",
+          "Hit",
+          "Hisl"
+        ]
+      },
+      "Journ": {
+        "slug": "journalism",
+        "name_en": "Journalism",
+        "name_hi": "पत्रकारिता",
+        "ocr": [
+          "Jour",
+          "Journ"
+        ]
+      },
+      "Lib Sc": {
+        "slug": "library-science",
+        "name_en": "Library Science",
+        "name_hi": "पुस्तकालय विज्ञान",
+        "ocr": [
+          "Lib"
+        ]
+      },
+      "Lings": {
+        "slug": "linguistics",
+        "name_en": "Linguistics",
+        "name_hi": "भाषाविज्ञान",
+        "ocr": [
+          "Ling",
+          "Lings"
+        ]
+      },
+      "Lit Crit": {
+        "slug": "literary-criticism",
+        "name_en": "Literary Criticism",
+        "name_hi": "साहित्यिक आलोचना",
+        "ocr": [
+          "Lit",
+          "Lit.Crit"
+        ]
+      },
+      "Log": {
+        "slug": "logic",
+        "name_en": "Logic",
+        "name_hi": "तर्कशास्त्र",
+        "ocr": []
+      },
+      "Metaph": {
+        "slug": "metaphysics",
+        "name_en": "Metaphysics",
+        "name_hi": "तत्वमीमांसा",
+        "ocr": []
+      },
+      "Music": {
+        "slug": "music",
+        "name_en": "Music",
+        "name_hi": "संगीत",
+        "ocr": []
+      },
+      "Paper": {
+        "slug": "paper-technology",
+        "name_en": "Paper Technology",
+        "name_hi": "कागज़ प्रौद्योगिकी",
+        "ocr": []
+      },
+      "Phil": {
+        "slug": "philosophy",
+        "name_en": "Philosophy",
+        "name_hi": "दर्शनशास्त्र",
+        "ocr": [
+          "Phi"
+        ]
+      },
+      "Pol Sc": {
+        "slug": "political-science",
+        "name_en": "Political Science",
+        "name_hi": "राजनीति विज्ञान",
+        "ocr": [
+          "Pol",
+          "Pol.Sc"
+        ]
+      },
+      "Print": {
+        "slug": "printing",
+        "name_en": "Printing",
+        "name_hi": "मुद्रण",
+        "ocr": []
+      },
+      "Psy": {
+        "slug": "psychology",
+        "name_en": "Psychology",
+        "name_hi": "मनोविज्ञान",
+        "ocr": [
+          "Psv",
+          "Pay"
+        ]
+      },
+      "S W": {
+        "slug": "social-work",
+        "name_en": "Social Work",
+        "name_hi": "समाज कार्य",
+        "ocr": [
+          "S.W",
+          "SW"
+        ]
+      },
+      "Soc": {
+        "slug": "sociology",
+        "name_en": "Sociology",
+        "name_hi": "समाजशास्त्र",
+        "ocr": [
+          "SOC",
+          "SOc",
+          "Soe"
+        ]
+      },
+      "Theat": {
+        "slug": "theatre",
+        "name_en": "Theatre",
+        "name_hi": "रंगमंच",
+        "ocr": []
+      },
+      "Theol": {
+        "slug": "theology",
+        "name_en": "Theology",
+        "name_hi": "धर्मशास्त्र",
+        "ocr": []
+      },
+      "Transp": {
+        "slug": "transport",
+        "name_en": "Transport",
+        "name_hi": "परिवहन",
+        "ocr": [
+          "Transpt"
+        ]
+      }
+    }
+  },
+  "subject_fragments": {
+    "humanities": [
+      "Sc",
+      "SC",
+      "Se",
+      "Crit",
+      "Grit",
+      "Cris",
+      "C",
+      "CG",
+      "GC"
+    ]
+  }
 }

@@ -10,24 +10,35 @@ glossaries published by India's [Commission for Scientific and Technical Termino
 
 | CSTT glossary (English–Hindi) | Entries |
 |---|---:|
-| Computer Science | 7,841 |
-| Information Technology | 7,938 |
-| Linguistics (enlarged edition) | 6,757 |
-| Linguistics | 6,969 |
+| Computer Science | 7,840 |
+| Information Technology | 7,937 |
+| Linguistics (enlarged edition) | 6,763 |
+| Linguistics | 6,976 |
 | Learner's Glossary of History | 923 |
-| Space Science | 8,282 |
+| Space Science | 8,297 |
+| Comprehensive Glossary: Sciences, Vol. 1 (A–K), 1994 | 52,840 |
+| Comprehensive Glossary: Humanities and Social Sciences, Vol. 1 (A–K), 1973 | 24,977 |
+| Comprehensive Glossary: Humanities and Social Sciences, Vol. 2 (L–Z), 1973 | 16,924 |
+| Glossary of Designational Terms | 1,543 |
 
-After merging duplicates within each subject: 32,427 terms and 39,375 Hindi equivalents.
+After merging duplicates within each subject: 126,096 terms and 151,591 Hindi equivalents. The
+comprehensive glossaries tag each term with a subject code, so their terms are filed under physics,
+economics, psychology and so on.
 
-The only source is the Internet Archive item
-[`cstt-gloassaries`](https://archive.org/details/cstt-gloassaries). Nothing is scraped from CSTT or
-the Shabd portal. The fetcher downloads one file at a time, waits between requests and never
-downloads the same file twice.
+The only source is the Internet Archive; each glossary's item is listed in
+[`pipeline/sources.json`](pipeline/sources.json). Nothing is scraped from CSTT or the Shabd portal.
+The fetcher downloads each file once, straight from the server that holds the item.
 
-The pages are rebuilt from OCR word positions, so there are mistakes. In a check of 90 random pairs,
-about 87 were right. Around 7% of English headwords have OCR typos ("tranfer"), and a few entries
-swallowed a neighbour. Lines the parser couldn't handle go to `pipeline/out/*.review.jsonl`, and
-fixes go in `pipeline/corrections.json`. When in doubt, the printed glossary is the reference.
+Not here yet:
+- **Sciences Vol. 2 (L–Z):** the only scan has its Hindi read as Cyrillic, so it can't be used.
+- **Consolidated Glossary of Administrative Terms:** parsed, but too many entries come out wrong
+  (about one in three), so it is held back for now.
+
+The pages are rebuilt from OCR word positions, so there are mistakes. In a check of 90 random pairs
+from the first six glossaries, about 87 were right. The older comprehensive volumes are noisier
+scans: about 4 in 5 entries are fully right, and entries with garbled English are held back rather
+than published. Lines the parser couldn't handle go to `pipeline/out/*.review.jsonl`, and fixes go
+in `pipeline/corrections.json`. When in doubt, the printed glossary is the reference.
 
 Terms © CSTT, Ministry of Education, Government of India.
 

@@ -38,9 +38,10 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
       </Row>
       <Row n="02" title="Where the data comes from">
         <p>
-          The {meta ? meta.totals.terms.toLocaleString("en-IN") + " " : ""}terms come from CSTT glossaries scanned
-          on the <A href="https://archive.org/details/cstt-gloassaries">Internet Archive</A>. Each two-column page is
-          rebuilt from the OCR text and cleaned up with scripts. Nothing is taken from CSTT’s own websites.
+          The {meta ? meta.totals.terms.toLocaleString("en-IN") + " " : ""}terms come from ten CSTT glossaries
+          scanned on the <A href="https://archive.org/">Internet Archive</A>, from computer science to the humanities.
+          Each page is rebuilt from the OCR text and cleaned up with scripts. Nothing is taken from CSTT’s own
+          websites. The <A href="https://github.com/is-it-ayush/padkosh#data">full list</A> is on GitHub.
         </p>
         <p>OCR gets things wrong sometimes. Every term links to its glossary and page number, so you can check the print.</p>
       </Row>
@@ -61,7 +62,7 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
           Terms ©{" "}
           <A href="https://cstt.education.gov.in/">CSTT, Ministry of Education, Government of India</A>. Scans from
           the{" "}
-          <A href="https://archive.org/details/cstt-gloassaries">Internet Archive</A>
+          <A href="https://archive.org/">Internet Archive</A>
           . When in doubt, the printed glossary is the reference.
         </p>
         <p>

@@ -58,5 +58,65 @@
     "url": "https://archive.org/download/cstt-gloassaries/space-science-glossary_page_numbers.json",
     "sha256": "b97a165c2d20eab2df61fd8947af29c7712a64f4e7c665c9056823abec925112",
     "bytes": 25524
+  },
+  "Consolidated Gloassary of Administrative Terms English Hindi - Commission for Scientific and Technical Terminology_hocr.html": {
+    "url": "https://archive.org/download/DsWS_consolidated-gloassary-of-administrative-terms-english-hindi-commission-for-scie/Consolidated%20Gloassary%20of%20Administrative%20Terms%20English%20Hindi%20-%20Commission%20for%20Scientific%20and%20Technical%20Terminology_hocr.html",
+    "sha256": "2b6f47bb862df3a5ead7db9bb985ab31556e6757d0fbb6620d8553bf78db0bdc",
+    "bytes": 7514735
+  },
+  "Consolidated Gloassary of Administrative Terms English Hindi - Commission for Scientific and Technical Terminology_page_numbers.json": {
+    "url": "https://archive.org/download/DsWS_consolidated-gloassary-of-administrative-terms-english-hindi-commission-for-scie/Consolidated%20Gloassary%20of%20Administrative%20Terms%20English%20Hindi%20-%20Commission%20for%20Scientific%20and%20Technical%20Terminology_page_numbers.json",
+    "sha256": "9ca2e916fa065b957e0f430a7c2fde8a73e94c4a3e368de0675fed60854347c1",
+    "bytes": 26709
+  },
+  "Glossary Of Designational Terms English - Hindi -The Standing Commission For Scientific And Technical Terminology _hocr.html": {
+    "url": "https://archive.org/download/LHyY_glossary-of-designational-terms-english-hindi-the-standing-commission-for-scient/Glossary%20Of%20Designational%20Terms%20English%20-%20Hindi%20-The%20Standing%20Commission%20For%20Scientific%20And%20Technical%20Terminology%20_hocr.html",
+    "sha256": "8481751877ea8532fce3d1ffa1884352651b56fc7f5f98d08b089fb155074c25",
+    "bytes": 2507999
+  },
+  "Glossary Of Designational Terms English - Hindi -The Standing Commission For Scientific And Technical Terminology _page_numbers.json": {
+    "url": "https://archive.org/download/LHyY_glossary-of-designational-terms-english-hindi-the-standing-commission-for-scient/Glossary%20Of%20Designational%20Terms%20English%20-%20Hindi%20-The%20Standing%20Commission%20For%20Scientific%20And%20Technical%20Terminology%20_page_numbers.json",
+    "sha256": "a59b3dc7ece3c6ee3b2d3b609ba810fc0262a56fc08bb6cca0b9ac28aca8e0dc",
+    "bytes": 13742
+  },
+  "Bruhad Paribhashika Shabda Sangrah Vigyan (Comprehensive Glossary Of Technical Terms Sciences) Vol 1 A-K 1994 New Delhi - Commision For Scientific And Technical Terminology_hocr.html": {
+    "url": "https://archive.org/download/ahms_bruhad-paribhashika-shabda-sangrah-vigyan-comprehensive-glossary-of-technical-te/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Vigyan%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%20Sciences%29%20Vol%201%20A-K%201994%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_hocr.html",
+    "sha256": "bfa6421953997c424d403d8d397c28013fb84d2e8ae61d4890c9b0a985c735a9",
+    "bytes": 78727207
+  },
+  "Bruhad Paribhashika Shabda Sangrah Vigyan (Comprehensive Glossary Of Technical Terms Sciences) Vol 1 A-K 1994 New Delhi - Commision For Scientific And Technical Terminology_page_numbers.json": {
+    "url": "https://archive.org/download/ahms_bruhad-paribhashika-shabda-sangrah-vigyan-comprehensive-glossary-of-technical-te/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Vigyan%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%20Sciences%29%20Vol%201%20A-K%201994%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_page_numbers.json",
+    "sha256": "d30c88f98acac8e2840392ec9ae17cb17dcf3626f6dcd6a90a3bcabba01dcc79",
+    "bytes": 180892
+  },
+  "Bruhad Paribhashika Shabda Sangrah Vigyan (Comprehensive Glossary Of Technical Terms Sciences) Vol 2 L-Z 1994 New Delhi - Commision For Scientific And Technical Terminology_hocr.html": {
+    "url": "https://archive.org/download/cmwb_bruhad-paribhashika-shabda-sangrah-vigyan-comprehensive-glossary-of-technical-te/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Vigyan%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%20Sciences%29%20Vol%202%20L-Z%201994%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_hocr.html",
+    "sha256": "601fe5e63df58ebd302c57696c275b41cccf1a7e33e3d253c7e65cb4eeb69f80",
+    "bytes": 66369485
+  },
+  "Bruhad Paribhashika Shabda Sangrah Vigyan (Comprehensive Glossary Of Technical Terms Sciences) Vol 2 L-Z 1994 New Delhi - Commision For Scientific And Technical Terminology_page_numbers.json": {
+    "url": "https://archive.org/download/cmwb_bruhad-paribhashika-shabda-sangrah-vigyan-comprehensive-glossary-of-technical-te/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Vigyan%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%20Sciences%29%20Vol%202%20L-Z%201994%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_page_numbers.json",
+    "sha256": "4a81a9182a138811783c4177e3fd5b5bd34fd9e6ef96e98e90552c251eb20daa",
+    "bytes": 181181
+  },
+  "Bruhad Paribhashika Shabda Sangrah Manaviki (Comprehensive Glossary Of Technical Terms) Vol 1 A-K 1973 New Delhi - Commision For Scientific And Technical Terminology_hocr.html": {
+    "url": "https://archive.org/download/hejq_bruhad-paribhashika-shabda-sangrah-manaviki-comprehensive-glossary-of-technical-/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Manaviki%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%29%20Vol%201%20A-K%201973%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_hocr.html",
+    "sha256": "e9fdb6425aa839b6c910a53d0cade69a5368fefd696e53544cbc6e31aeecfbed",
+    "bytes": 53747451
+  },
+  "Bruhad Paribhashika Shabda Sangrah Manaviki (Comprehensive Glossary Of Technical Terms) Vol 1 A-K 1973 New Delhi - Commision For Scientific And Technical Terminology_page_numbers.json": {
+    "url": "https://archive.org/download/hejq_bruhad-paribhashika-shabda-sangrah-manaviki-comprehensive-glossary-of-technical-/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Manaviki%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%29%20Vol%201%20A-K%201973%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_page_numbers.json",
+    "sha256": "4fae3147d5a3085ec566e2fec83a55678bc230ec5fa569ef9969248f79063404",
+    "bytes": 136544
+  },
+  "Bruhad Paribhashika Shabda Sangrah Manaviki (Comprehensive Glossary Of Technical Terms) Vol 2 L-Z 1973 New Delhi - Commision For Scientific And Technical Terminology_hocr.html": {
+    "url": "https://archive.org/download/wzwl_bruhad-paribhashika-shabda-sangrah-manaviki-comprehensive-glossary-of-technical-/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Manaviki%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%29%20Vol%202%20L-Z%201973%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_hocr.html",
+    "sha256": "9669ff97f667ebd79448d1820b3bb1b16bfcee220d95b01076eb1350c1cd4aaa",
+    "bytes": 48167640
+  },
+  "Bruhad Paribhashika Shabda Sangrah Manaviki (Comprehensive Glossary Of Technical Terms) Vol 2 L-Z 1973 New Delhi - Commision For Scientific And Technical Terminology_page_numbers.json": {
+    "url": "https://archive.org/download/wzwl_bruhad-paribhashika-shabda-sangrah-manaviki-comprehensive-glossary-of-technical-/Bruhad%20Paribhashika%20Shabda%20Sangrah%20Manaviki%20%28Comprehensive%20Glossary%20Of%20Technical%20Terms%29%20Vol%202%20L-Z%201973%20New%20Delhi%20-%20Commision%20For%20Scientific%20And%20Technical%20Terminology_page_numbers.json",
+    "sha256": "694423d827cfc6a120bc7184b66df55aea729e5b2ed7e16423839c17ea779d21",
+    "bytes": 121054
   }
 }
