@@ -27,6 +27,29 @@ def norm_en(s: str) -> str:
     return s.strip()
 
 
+_SQL_ROW = re.compile(r"^\((\d+),'((?:[^']|'')*)'")
+_TERM_ROW = re.compile(r"^\((\d+),'(?:[^']|'')*','((?:[^']|'')*)','(?:[^']|'')*',(\d+)\)")
+
+
+def previous_ids() -> dict[tuple[str, str], int]:
+    """(en_norm, domain slug) -> term id from the last data/seed.sql, so /term/{id} links keep
+    pointing at the same term when the data is rebuilt. Terms that are new get ids after the last."""
+    seed = DATA / "seed.sql"
+    if not seed.exists():
+        return {}
+    slugs: dict[str, str] = {}
+    ids: dict[tuple[str, str], int] = {}
+    table = ""
+    for line in seed.read_text().splitlines():
+        if line.startswith("INSERT INTO "):
+            table = line.split()[2]
+        elif table == "domains" and (m := _SQL_ROW.match(line)):
+            slugs[m.group(1)] = m.group(2).replace("''", "'")
+        elif table == "terms" and (m := _TERM_ROW.match(line)):
+            ids[(m.group(2).replace("''", "'"), slugs[m.group(3)])] = int(m.group(1))
+    return ids
+
+
 def prefix2(n: str) -> str:
     return n.replace(" ", "")[:2]
 
@@ -66,10 +89,19 @@ def q(v: object) -> str:
     return "'" + str(v).replace("'", "''") + "'"
 
 
-def inserts(table: str, cols: list[str], rows: list[tuple]) -> list[str]:
+def inserts(table: str, cols: list[str], rows: list[tuple], by_id: bool = False) -> list[str]:
+    """Batches of BATCH rows. With by_id, rows go in order of their first column (a term id) and a
+    batch holds one block of ids, so changing a term only touches its own batch in seed.sql."""
+    if by_id:
+        rows = sorted(rows, key=lambda r: r[0])
+        chunks: dict[int, list[tuple]] = {}
+        for r in rows:
+            chunks.setdefault((r[0] - 1) // BATCH, []).append(r)
+        groups = list(chunks.values())
+    else:
+        groups = [rows[i : i + BATCH] for i in range(0, len(rows), BATCH)]
     out = []
-    for i in range(0, len(rows), BATCH):
-        chunk = rows[i : i + BATCH]
+    for chunk in groups:
         vals = ",\n".join("(" + ",".join(q(v) for v in r) + ")" for r in chunk)
         out.append(f"INSERT INTO {table} ({','.join(cols)}) VALUES\n{vals};")
     return out
@@ -200,13 +232,18 @@ def main() -> None:
         ],
     )
     term_rows, tr_rows = [], []
-    for i, t in enumerate(ordered, start=1):
+    known = previous_ids()
+    next_id = max(known.values(), default=0) + 1
+    for t in ordered:
+        i = known.get((t["en_norm"], t["domain"]))
+        if i is None:
+            i, next_id = next_id, next_id + 1
         term_rows.append((i, t["en"], t["en_norm"], prefix2(t["en_norm"]), domain_ids[t["domain"]]))
         for x in t["tr"]:
             hkey = hi_key(norm_hi(x["text"])) if x["lang"] == "hi" else ""
             tr_rows.append((i, x["lang"], x["text"], source_ids[x["source"]], x["page"], x["leaf"], hkey or None))
-    stmts += inserts("terms", ["id", "en", "en_norm", "prefix2", "domain_id"], term_rows)
-    stmts += inserts("translations", ["term_id", "lang_code", "text", "source_id", "page", "leaf", "hkey"], tr_rows)
+    stmts += inserts("terms", ["id", "en", "en_norm", "prefix2", "domain_id"], term_rows, by_id=True)
+    stmts += inserts("translations", ["term_id", "lang_code", "text", "source_id", "page", "leaf", "hkey"], tr_rows, by_id=True)
     stmts.append(f"INSERT OR REPLACE INTO meta (key, value) VALUES ('dataVersion', {q(digest)});")
 
     DATA.mkdir(exist_ok=True)
