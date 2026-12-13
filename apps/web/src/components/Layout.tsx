@@ -76,28 +76,28 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:bg-signal focus:px-3 focus:py-1 focus:text-paper">
         Skip to content
       </a>
-      <header className="grid-swiss rule-b items-end gap-y-3 pt-6 pb-3">
-        <Link href="/" className="col-span-7 flex items-baseline gap-3 sm:col-span-4">
+      <header className="rule-b flex flex-wrap items-center gap-x-3 gap-y-3 pt-6 pb-3 sm:grid sm:grid-cols-12 sm:items-end sm:gap-x-6">
+        <Link href="/" className="flex items-baseline gap-3 sm:col-span-4">
           <span className="text-xl font-bold tracking-tight">Padkosh</span>
           <span lang="hi" className="text-xl font-bold text-signal">
             पदकोश
           </span>
         </Link>
-        <nav aria-label="Primary" className="order-last col-span-12 flex gap-6 sm:order-none sm:col-span-4">
+        <nav aria-label="Primary" className="order-last flex w-full justify-between gap-3 sm:order-none sm:col-span-4 sm:w-auto sm:justify-start sm:gap-6">
           <NavLink href="/">Search</NavLink>
           <NavLink href="/check">Check</NavLink>
           <NavLink href="/domains">Subjects</NavLink>
           <NavLink href="/saved">Saved</NavLink>
           <NavLink href="/about">About</NavLink>
         </nav>
-        <div className="col-span-5 flex items-center justify-end gap-3 sm:col-span-4">
+        <div className="ml-auto flex items-center justify-end gap-2 sm:col-span-4 sm:gap-3">
           <LangPicker meta={meta} />
           <button
             type="button"
             onClick={toggleColour}
             aria-label={colour === "plain" ? "Switch to full colours" : "Switch to simple colours"}
             title={colour === "plain" ? "Full colours" : "Simple colours"}
-            className="grid size-8 place-items-center border border-rule transition-colors duration-150 hover:bg-wash"
+            className="grid size-8 shrink-0 place-items-center border border-rule transition-colors duration-150 hover:bg-wash"
           >
             {colour === "plain" ? (
               <span aria-hidden className="grid size-3.5 grid-cols-2">
@@ -112,7 +112,7 @@ export function Layout({ meta, children }: { meta: Meta | null; children: ReactN
             type="button"
             onClick={toggle}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            className="grid size-8 place-items-center border border-rule text-xs transition-colors duration-150 hover:bg-ink hover:text-paper"
+            className="grid size-8 shrink-0 place-items-center border border-rule text-xs transition-colors duration-150 hover:bg-ink hover:text-paper"
           >
             {theme === "dark" ? "☀" : "●"}
           </button>

@@ -36,7 +36,7 @@ export function LangPicker({ meta }: { meta: Meta | null }) {
         onClick={() => setOpen((o) => !o)}
         className="flex h-8 items-center gap-1.5 border border-rule px-2.5 text-sm whitespace-nowrap sm:gap-2 sm:px-3 transition-colors duration-150 hover:bg-ink hover:text-paper"
       >
-        <span className="label !text-current">EN →</span>
+        <span className="label !text-current max-[400px]:sr-only">EN →</span>
         <span lang={lang} className="font-semibold">
           {current?.native ?? "हिन्दी"}
         </span>
