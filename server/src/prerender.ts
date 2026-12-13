@@ -53,13 +53,13 @@ writeFileSync(
   `${out}/llms.txt`,
   `# Padkosh
 
-> Standard Hindi equivalents of English scientific and technical terms, taken from glossaries published by India's Commission for Scientific and Technical Terminology (CSTT). ${fmt(meta.totals.terms)} terms across ${meta.domains.length} subjects.
+> The real Hindi term, not a transliteration. Standard Hindi equivalents of English scientific and technical terms (algorithm → कलन विधि, not एल्गोरिदम), taken from glossaries published by India's Commission for Scientific and Technical Terminology (CSTT). ${fmt(meta.totals.terms)} terms across ${meta.domains.length} subjects.
 
 The terms were read from scans on the Internet Archive, so some have OCR mistakes. The printed glossary is the reference. Terms © CSTT, Ministry of Education, Government of India.
 
 ## Pages
 
-- [Search](${site}/?q=algorithm): search by English term with \`?q=\`, or by Hindi term (\`?q=कलन\`)
+- [Search](${site}/?q=algorithm): search by English term with \`?q=\`, by Hindi term (\`?q=कलन\`), or by a Hindi term typed in English letters (\`?q=kalan\`)
 - [Term page](${site}/term/1): one term, its Hindi equivalents, source glossary and page, and related terms
 - [Subject areas](${site}/domains): the glossaries included
 - [Subject A–Z](${site}/domains/computer-science?l=a): \`/domains/{subject}?l={letter}&p={page}\`, a subject's terms by first letter
@@ -71,6 +71,7 @@ The terms were read from scans on the Internet Archive, so some have OCR mistake
 - [Term](${site}/api/term/1?lang=hi): \`/api/term/{id}?lang=hi\`, one term with translations, sources and related terms
 - [Shard](${site}/api/shard/hi/al): \`/api/shard/{lang}/{first two letters}\`, every term starting with those letters
 - [Hindi shard](${site}/api/hshard/hi/%E0%A4%95%E0%A4%B2): \`/api/hshard/{lang}/{first two Hindi letters}\`, every term with a Hindi equivalent starting with them (कल here)
+- [Sound shard](${site}/api/rshard/hi/kl): \`/api/rshard/{lang}/{first two letters of the sound key}\`, for Hindi typed in English letters. The key drops vowel length, aspiration and the short "a", so "kalan" and कलन both key to "kln"
 - [Subject A–Z](${site}/api/browse/computer-science/a?p=1): \`/api/browse/{subject}/{letter}?p=\`, 200 terms a page
 - [Pick](${site}/api/pick?seed=2026-01-01): \`/api/pick?seed=\`, one term; the same seed gives the same term
 

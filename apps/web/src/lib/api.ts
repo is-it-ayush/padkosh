@@ -1,5 +1,5 @@
 import type { Browse, Meta, PickedTerm, Shard, TermResponse } from "@padkosh/shared";
-import { createStore, get, set } from "idb-keyval";
+import { createStore, delMany, get, keys, set } from "idb-keyval";
 import { boot } from "./boot";
 
 const idb = typeof indexedDB !== "undefined" ? createStore("padkosh", "shards") : null;
@@ -21,16 +21,28 @@ export function fetchMeta(): Promise<Meta> {
 
 const shardMemo = new Map<string, Promise<Shard>>();
 
+/** English headwords, Hindi terms, or terms typed in English letters (see server/src/app.ts). */
+export type ShardKind = "shard" | "hshard" | "rshard";
+
+let purged = false;
+/** Shards of older data versions are never read again; drop them once per visit. */
+function purgeOld(version: string) {
+  if (purged || !idb) return;
+  purged = true;
+  void keys(idb)
+    .then((all) => delMany(all.filter((k) => !String(k).startsWith(`${version}:`)), idb))
+    .catch(() => undefined);
+}
+
 /**
- * Fetch one shard (all terms whose normalised headword starts with `prefix`).
- * Cached in memory and in IndexedDB, keyed by data version, so each shard is
- * downloaded once per dataset release.
+ * Fetch one shard (the terms for one two-letter key). Cached in memory and in IndexedDB, keyed by
+ * data version: a new release has a new version, so updated terms are always fetched fresh.
  */
-export function fetchShard(version: string, lang: string, prefix: string, hindi = false): Promise<Shard> {
-  const kind = hindi ? "hshard" : "shard";
+export function fetchShard(version: string, lang: string, prefix: string, kind: ShardKind): Promise<Shard> {
   const key = `${version}:${kind}:${lang}:${prefix}`;
   let p = shardMemo.get(key);
   if (!p) {
+    purgeOld(version);
     p = (async () => {
       if (idb) {
         const hit = await get<Shard>(key, idb).catch(() => undefined);

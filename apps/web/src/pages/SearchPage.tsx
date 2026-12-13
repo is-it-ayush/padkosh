@@ -1,11 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch as useQueryString } from "wouter";
-import type { Meta, PickedTerm } from "@padkosh/shared";
+import { FIELDS, type Meta, type PickedTerm } from "@padkosh/shared";
 import { fetchPick } from "../lib/api";
 import { useLang } from "../lib/prefs";
+import type { Hit } from "../search/engine";
 import { useSearch } from "../search/useSearch";
 
-const EXAMPLES = ["algorithm", "satellite", "phoneme", "dynasty", "bandwidth", "orbit"];
+/**
+ * What a translate app or chatbot tends to give (the English word spelled in Devanagari) next to
+ * the standard CSTT term. The left column is illustrative; the right is from the glossaries.
+ */
+const EXAMPLES: [en: string, spelled: string, term: string][] = [
+  ["algorithm", "एल्गोरिदम", "कलन विधि"],
+  ["catalyst", "कैटलिस्ट", "उत्प्रेरक"],
+  ["compiler", "कंपाइलर", "संकलक"],
+  ["hypothesis", "हाइपोथीसिस", "परिकल्पना"],
+  ["satellite", "सैटेलाइट", "उपग्रह"],
+];
+
+/** Science and technology first: they are what translate apps most often get wrong. */
+const preferred = (meta: Meta | null) => new Set((meta?.domains ?? []).filter((d) => d.field !== "humanities").map((d) => d.id));
 
 export function SearchPage({ meta }: { meta: Meta | null }) {
   const [, navigate] = useLocation();
@@ -22,7 +36,8 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
     [meta, domainSlugs],
   );
   const domainById = useMemo(() => new Map((meta?.domains ?? []).map((d) => [d.id, d])), [meta]);
-  const { hits, loading, error, normalised, mode } = useSearch(query, lang, meta?.dataVersion, domainIds);
+  const prefer = useMemo(() => preferred(meta), [meta]);
+  const { hits, sounds, loading, error, normalised, mode } = useSearch(query, lang, meta?.dataVersion, domainIds, prefer);
   const langInfo = meta?.languages.find((l) => l.code === lang);
 
   // keep ?q= and ?d= in the URL so searches are shareable
@@ -75,6 +90,9 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
           <p className="label">01 — Search</p>
         </div>
         <div className="col-span-12 lg:col-span-10">
+          <h1 className="mb-6 max-w-3xl text-xl leading-snug font-semibold tracking-tight text-balance sm:text-2xl">
+            The real {langInfo?.name ?? "Hindi"} term, <span className="text-signal">not a transliteration.</span>
+          </h1>
           <label htmlFor="q" className="sr-only">
             English or Hindi term
           </label>
@@ -116,7 +134,7 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
             </span>
             {mode === "en" && !query && (
               <span>
-                or type in <span lang="hi">हिन्दी</span>
+                or type <span lang="hi">हिन्दी</span>, even as “bal”
               </span>
             )}
             {meta && (
@@ -130,10 +148,16 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
                   }`}
                 >
                   <option value="" className="bg-paper text-ink">All subjects</option>
-                  {meta.domains.map((d) => (
-                    <option key={d.slug} value={d.slug} className="bg-paper text-ink">
-                      {d.nameEn} ({d.terms.toLocaleString("en-IN")})
-                    </option>
+                  {FIELDS.map((f) => (
+                    <optgroup key={f.id} label={f.name} className="bg-paper text-ink">
+                      {meta.domains
+                        .filter((d) => d.field === f.id)
+                        .map((d) => (
+                          <option key={d.slug} value={d.slug} className="bg-paper text-ink">
+                            {d.nameEn} ({d.terms.toLocaleString("en-IN")})
+                          </option>
+                        ))}
+                    </optgroup>
                   ))}
                 </select>
               </label>
@@ -148,10 +172,14 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
         <section aria-live="polite" className="grid-swiss mt-12">
           <div className="col-span-12 lg:col-span-2">
             <p className="label">02 — Results</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums">{hits.length}</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums">{hits.length || sounds.length}</p>
           </div>
           <div className="col-span-12 mt-4 lg:col-span-10 lg:mt-0">
-            <div className="rule-b label grid grid-cols-[2rem_1fr] gap-x-3 pb-2 sm:grid-cols-12 sm:gap-x-6">
+            <div
+              className={`rule-b label grid grid-cols-[2rem_1fr] gap-x-3 pb-2 sm:grid-cols-12 sm:gap-x-6 ${
+                !hits.length && !loading && sounds.length ? "hidden" : ""
+              }`}
+            >
               <span className="sm:col-span-1">No.</span>
               <span className="sm:col-span-4">English</span>
               <span lang={lang} className="hidden sm:col-span-5 sm:block">
@@ -163,9 +191,11 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
               // Holds the page height while the first shard loads, so the footer doesn't jump.
               <div aria-hidden className="min-h-[100svh]" />
             ) : hits.length === 0 ? (
-              <p className="py-10 text-muted">
-                Nothing for “{query.trim()}”. Try another spelling, or clear the subject filters.
-              </p>
+              !sounds.length && (
+                <p className="py-10 text-muted">
+                  Nothing for “{query.trim()}”. Try another spelling, or clear the subject filter.
+                </p>
+              )
             ) : (
               <ol id="results" ref={list} role="listbox" aria-label="Results">
                 {hits.map((h, i) => (
@@ -203,11 +233,38 @@ export function SearchPage({ meta }: { meta: Meta | null }) {
                 ))}
               </ol>
             )}
+            {sounds.length > 0 && (
+              <Sounds hits={sounds} query={query.trim()} lang={lang} native={langInfo?.native ?? "हिन्दी"} domainName={(id) => domainById.get(id)?.nameEn} />
+            )}
           </div>
         </section>
       ) : (
         <Intro meta={meta} onPick={(w) => { setQuery(w); input.current?.focus(); }} />
       )}
+    </div>
+  );
+}
+
+/** Terms whose words sound like what was typed in English letters ("bal" → बल). */
+function Sounds({ hits, query, lang, native, domainName }: { hits: Hit[]; query: string; lang: string; native: string; domainName: (id: number) => string | undefined }) {
+  return (
+    <div className="mt-10">
+      <p className="label rule-b pb-2">
+        <span lang={lang}>{native}</span> words that sound like “{query}”
+      </p>
+      <ul>
+        {hits.map((h) => (
+          <li key={h.id} className="border-b border-rule/15">
+            <Link href={`/term/${h.id}`} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-3 sm:grid-cols-12">
+              <span lang={lang} className="text-lg group-hover:text-signal sm:col-span-5">
+                {h.tx.join(", ")}
+              </span>
+              <span className="font-medium sm:col-span-5">{h.en}</span>
+              <span className="hidden text-xs text-muted sm:col-span-2 sm:block">{domainName(h.domainId)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -271,29 +328,41 @@ function Intro({ meta, onPick }: { meta: Meta | null; onPick: (w: string) => voi
           <span className="text-signal">k</span>
         </p>
         <p className="mt-4 max-w-sm text-lg leading-snug">
-          standard scientific and technical terms from CSTT glossaries.
+          standard scientific and technical terms, as set by the Government of India’s CSTT.
         </p>
         <Daily />
         <div className="mt-8">
-          <p className="label mb-2">Try</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {EXAMPLES.map((w) => (
-              <button
-                key={w}
-                type="button"
-                onClick={() => onPick(w)}
-                className="text-lg font-medium underline decoration-1 underline-offset-4 transition-colors hover:text-signal"
-              >
-                {w}
-              </button>
-            ))}
+          <div className="rule-b label grid grid-cols-3 gap-x-4 pb-2">
+            <span>Try</span>
+            <span>Spelled out</span>
+            <span>The real term</span>
           </div>
+          <ul>
+            {EXAMPLES.map(([en, spelled, term]) => (
+              <li key={en} className="border-b border-rule/15">
+                <button
+                  type="button"
+                  onClick={() => onPick(en)}
+                  className="group grid w-full grid-cols-3 items-baseline gap-x-4 py-2 text-left"
+                >
+                  <span className="font-medium underline decoration-1 underline-offset-4 group-hover:text-signal">{en}</span>
+                  <s lang="hi" className="text-muted decoration-signal/70">
+                    {spelled}
+                  </s>
+                  <span lang="hi" className="text-lg font-semibold text-signal">
+                    {term}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="col-span-12 sm:col-span-6 lg:col-span-5">
-        <p className="label rule-b pb-2">Largest subjects</p>
+        <p className="label rule-b pb-2">Science and technology</p>
         <ol>
-          {[...(meta?.domains ?? [])]
+          {(meta?.domains ?? [])
+            .filter((d) => d.field !== "humanities")
             .sort((a, b) => b.terms - a.terms)
             .slice(0, 6)
             .map((d) => (

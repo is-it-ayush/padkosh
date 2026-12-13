@@ -1,5 +1,5 @@
 import MiniSearch from "minisearch";
-import { normalise, normaliseHi, prefix2, type ShardRow } from "@padkosh/shared";
+import { normalise, normaliseHi, prefix2, romanKey, romanKeyLatin, romanShard, type ShardRow } from "@padkosh/shared";
 
 export interface Hit {
   id: number;
@@ -18,9 +18,11 @@ interface Doc {
   d: number;
 }
 
-/** "en" matches English headwords; "hi" matches the Hindi terms (searching from Hindi to English). */
-export type Mode = "en" | "hi";
-const norm = (mode: Mode, s: string) => (mode === "hi" ? normaliseHi(s) : normalise(s));
+/**
+ * "en" matches English headwords; "hi" matches the Hindi terms (searching from Hindi to English);
+ * "roman" matches the terms' sound keys, for a term typed in English letters ("bal" → बल).
+ */
+export type Mode = "en" | "hi" | "roman";
 
 /**
  * Client-side index over the shards loaded so far for one language.
@@ -37,7 +39,17 @@ export class Engine {
   private loaded = new Set<string>();
   private ids = new Set<number>(); // a term can sit in several Hindi shards, once per translation
 
-  constructor(private mode: Mode = "en") {}
+  constructor(
+    private mode: Mode = "en",
+    private lang = "hi",
+  ) {}
+
+  /** How a query or a term is compared in this mode. */
+  private norm(s: string, typed: boolean): string {
+    if (this.mode === "hi") return normaliseHi(s);
+    if (this.mode === "roman") return typed ? romanKeyLatin(s) : romanKey(s, this.lang);
+    return normalise(s);
+  }
 
   hasShard(prefix: string): boolean {
     return this.loaded.has(prefix);
@@ -50,14 +62,18 @@ export class Engine {
     for (const [id, en, tx, d] of rows) {
       if (this.ids.has(id)) continue;
       this.ids.add(id);
-      docs.push({ id, en, norm: this.mode === "hi" ? tx.map(normaliseHi).join(" ") : normalise(en), tx, d });
+      docs.push({ id, en, norm: this.mode === "en" ? normalise(en) : tx.map((t) => this.norm(t, false)).join(" "), tx, d });
     }
     this.ms.addAll(docs);
   }
 
-  search(query: string, opts: { domains?: Set<number>; limit?: number } = {}): Hit[] {
-    const q = norm(this.mode, query);
-    if (prefix2(q).length < 2) return [];
+  /**
+   * `prefer`: subjects ranked a little higher when the match is otherwise as good
+   * (science and technology, the terms translate apps get wrong).
+   */
+  search(query: string, opts: { domains?: Set<number>; prefer?: Set<number>; limit?: number } = {}): Hit[] {
+    const q = this.norm(query, true);
+    if ((this.mode === "roman" ? romanShard(q) : prefix2(q)).length < 2) return [];
     const words = q.split(" ");
     const results = this.ms.search(q, {
       prefix: true,
@@ -68,10 +84,11 @@ export class Engine {
     const hits: Hit[] = [];
     for (const r of results) {
       if (opts.domains?.size && !opts.domains.has(r.d as number)) continue;
-      // English: the headword; Hindi: each translation on its own
-      const forms = this.mode === "hi" ? (r.tx as string[]).map(normaliseHi) : [r.norm as string];
-      let score = r.score;
-      const exact = forms.includes(q);
+      // English: the headword; otherwise each translation on its own
+      const forms = this.mode === "en" ? [r.norm as string] : (r.tx as string[]).map((t) => this.norm(t, false));
+      let score = r.score + (opts.prefer?.has(r.d as number) ? 30 : 0);
+      // A typed sound matches a whole word of the term: "vidhi" is exact for कलन विधि.
+      const exact = forms.includes(q) || (this.mode === "roman" && forms.some((f) => f.split(" ").includes(q)));
       const starts = forms.filter((f) => f.startsWith(q));
       if (exact) score += 1000;
       else if (starts.length) score += 200 - Math.min(...starts.map((f) => f.length));

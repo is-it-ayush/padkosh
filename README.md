@@ -2,9 +2,11 @@
 
 **[padkosh.in](https://www.padkosh.in)**
 
-Look up the standard Hindi word for an English scientific or technical term. The terms come from
+**The real Hindi term, not a transliteration.** Translate apps and chatbots often give you the English
+word spelled in Devanagari (एल्गोरिदम). India already has a standard term (कलन विधि). Padkosh looks it up
+for English scientific and technical terms. The terms come from
 glossaries published by India's [Commission for Scientific and Technical Terminology](https://cstt.education.gov.in/)
-(CSTT). You can also search in Hindi to find the English term.
+(CSTT). You can also search in Hindi to find the English term, even typed in English letters (`kalan`).
 
 Each term shows its glossary and page, with a link to that page in the scan. It also shows the same
 English word in other subjects, and a graph of related terms, including ones that share a Hindi word.
@@ -52,7 +54,7 @@ Terms © CSTT, Ministry of Education, Government of India.
   `data/seed.sql`, which is committed. `scripts/build-db.mjs` turns it into `data/padkosh.db`, a
   small read-only SQLite file.
 - `server/` is a Hono app that reads that file: `/api/meta`, `/api/shard/:lang/:prefix`,
-  `/api/hshard/:lang/:key` (Hindi), `/api/term/:id`, `/api/browse/:subject/:letter` and `/api/pick`.
+  `/api/hshard/:lang/:key` (Hindi), `/api/rshard/:lang/:key` (Hindi typed in English letters, keyed by sound), `/api/term/:id`, `/api/browse/:subject/:letter` and `/api/pick`.
 - `apps/web/` is the Preact site. Search runs in the browser: terms are split into shards by their
   first two letters, each shard is fetched once, kept in IndexedDB and searched with MiniSearch.
 - `packages/shared/` has the types, `normalise()` and `normaliseHi()`/`hiKey()`, which must match

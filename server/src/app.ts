@@ -12,7 +12,7 @@ import type {
   TermResponse,
   Translation,
 } from "@padkosh/shared";
-import { hiKey, normalise, normaliseHi } from "@padkosh/shared";
+import { hiKey, normalise, normaliseHi, romanisable } from "@padkosh/shared";
 import type { Db } from "./db";
 
 const SEP = "\u001f";
@@ -61,7 +61,7 @@ export function createApp(db: Db) {
         .all<Language>(),
       db
         .prepare(
-          `SELECT d.id, d.slug, d.name_en AS nameEn, d.name_hi AS nameHi,
+          `SELECT d.id, d.slug, d.name_en AS nameEn, d.name_hi AS nameHi, d.field,
                   (SELECT COUNT(*) FROM terms t WHERE t.domain_id = d.id) AS terms
            FROM domains d ORDER BY d.name_en`,
         )
@@ -116,6 +116,24 @@ export function createApp(db: Db) {
     return json(shard, await versioned(c));
   });
 
+  // Typing in English letters: terms with a word whose sound key starts with `key` (see roman.ts).
+  app.get("/api/rshard/:lang/:key", async (c) => {
+    const lang = c.req.param("lang");
+    const key = c.req.param("key");
+    if (!LANG.test(lang) || !romanisable(lang) || !/^[a-z0-9]{2}$/.test(key)) return c.json({ error: "bad shard" }, 400);
+    const { results } = await db
+      .prepare(
+        `SELECT t.id, t.en, t.domain_id AS d, group_concat(tr.text, ?3) AS tx
+         FROM terms t JOIN translations tr ON tr.term_id = t.id AND tr.lang_code = ?1
+         WHERE t.id IN (SELECT term_id FROM rkeys WHERE lang_code = ?1 AND k = ?2)
+         GROUP BY t.id ORDER BY t.en_norm`,
+      )
+      .bind(lang, key, SEP)
+      .all<{ id: number; en: string; d: number; tx: string }>();
+    const shard: Shard = { lang, prefix: key, rows: results.map((r) => [r.id, r.en, r.tx.split(SEP), r.d]) };
+    return json(shard, await versioned(c));
+  });
+
   // A subject's terms by first letter, a page at a time. No letter: the subject's first one.
   app.get("/api/browse/:slug/:letter?", async (c) => {
     const asked = c.req.param("letter");
@@ -125,7 +143,7 @@ export function createApp(db: Db) {
     if (!LANG.test(lang)) return c.json({ error: "bad lang" }, 400);
     const d = await db
       .prepare(
-        `SELECT d.id, d.slug, d.name_en AS nameEn, d.name_hi AS nameHi,
+        `SELECT d.id, d.slug, d.name_en AS nameEn, d.name_hi AS nameHi, d.field,
                 (SELECT COUNT(*) FROM terms t WHERE t.domain_id = d.id) AS terms
          FROM domains d WHERE d.slug = ?`,
       )
@@ -197,12 +215,12 @@ export function createApp(db: Db) {
     if (!LANG.test(lang)) return c.json({ error: "bad lang" }, 400);
     const term = await db
       .prepare(
-        `SELECT t.id, t.en, t.en_norm, d.id AS did, d.slug, d.name_en, d.name_hi,
+        `SELECT t.id, t.en, t.en_norm, d.id AS did, d.slug, d.name_en, d.name_hi, d.field,
                 (SELECT COUNT(*) FROM terms x WHERE x.domain_id = d.id) AS dterms
          FROM terms t JOIN domains d ON d.id = t.domain_id WHERE t.id = ?`,
       )
       .bind(id)
-      .first<{ id: number; en: string; en_norm: string; did: number; slug: string; name_en: string; name_hi: string; dterms: number }>();
+      .first<{ id: number; en: string; en_norm: string; did: number; slug: string; name_en: string; name_hi: string; field: Domain["field"]; dterms: number }>();
     if (!term) return c.json({ error: "not found" }, 404);
 
     const tr = await db
@@ -325,7 +343,7 @@ export function createApp(db: Db) {
       term: {
         id: term.id,
         en: term.en,
-        domain: { id: term.did, slug: term.slug, nameEn: term.name_en, nameHi: term.name_hi, terms: term.dterms },
+        domain: { id: term.did, slug: term.slug, nameEn: term.name_en, nameHi: term.name_hi, terms: term.dterms, field: term.field },
         translations,
       },
       senses,
