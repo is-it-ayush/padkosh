@@ -1,7 +1,7 @@
 // Fills the built index.html with per-page title, description, Open Graph tags,
 // JSON-LD and the data the page needs on first render (window.__PK__).
 // Used at build time for the fixed pages and at request time for /term/:id.
-import type { Meta, TermResponse } from "@padkosh/shared";
+import type { Browse, Meta, TermResponse } from "@padkosh/shared";
 
 export const SITE_NAME = "Padkosh";
 const TAGLINE = "Padkosh · पदकोश";
@@ -14,7 +14,7 @@ export interface Page {
   description: string;
   jsonLd?: object | object[];
   noindex?: boolean;
-  data: { meta: Meta; term?: TermResponse; termLang?: string };
+  data: { meta: Meta; term?: TermResponse; termLang?: string; browse?: Browse };
 }
 
 const attr = (s: string) =>
@@ -95,6 +95,45 @@ export function aboutPage(meta: Meta): Page {
     description:
       "Where Padkosh's terms come from, how they were read from CSTT glossary scans, and how accurate they are.",
     data: { meta },
+  };
+}
+
+export function savedPage(meta: Meta): Page {
+  return { path: "/saved", title: `Saved terms · ${SITE_NAME}`, description: DESCRIPTION, noindex: true, data: { meta } };
+}
+
+/** The URL of one A–Z page; the first page of the subject's first letter is the plain subject URL. */
+export function browsePath(b: Pick<Browse, "domain" | "letter" | "page" | "letters">): string {
+  const first = b.letters.find(([l]) => l !== "#")?.[0] ?? b.letters[0]?.[0];
+  if (b.letter === first && b.page === 1) return `/domains/${b.domain.slug}`;
+  return `/domains/${b.domain.slug}?l=${encodeURIComponent(b.letter)}${b.page > 1 ? `&p=${b.page}` : ""}`;
+}
+
+export function browsePage(site: string, meta: Meta, b: Browse): Page {
+  const L = b.letter === "#" ? "numbers" : b.letter.toUpperCase();
+  const sample = b.rows.slice(0, 3).map(([, en, text]) => (text ? `${en} (${text})` : en));
+  const path = browsePath(b);
+  const title = `${b.domain.nameEn} terms in Hindi: ${L}${b.page > 1 ? `, page ${b.page}` : ""} · ${SITE_NAME}`;
+  const description =
+    `English–Hindi ${b.domain.nameEn} (${b.domain.nameHi}) terms starting with ${L}, from CSTT glossaries` +
+    (sample.length ? `: ${sample.join(", ")}…` : ".");
+  return {
+    path,
+    title,
+    description,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "DefinedTermSet",
+      name: `${b.domain.nameEn} · ${b.domain.nameHi}`,
+      url: site + path,
+      hasDefinedTerm: b.rows.slice(0, 50).map(([id, en, text]) => ({
+        "@type": "DefinedTerm",
+        name: en,
+        ...(text ? { alternateName: text } : {}),
+        url: `${site}/term/${id}`,
+      })),
+    },
+    data: { meta, browse: b },
   };
 }
 

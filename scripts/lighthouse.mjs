@@ -8,7 +8,7 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 const PORT = 8801;
 const BASE = `http://127.0.0.1:${PORT}`;
-const PAGES = ["/", "/?q=algorithm", "/term/1", "/domains", "/about"];
+const PAGES = ["/", "/?q=algorithm", "/term/1", "/domains", "/domains/computer-science", "/about"];
 // Performance on shared CI machines is noisy, so it gets some room. The rest should stay perfect.
 const BUDGET = { performance: 85, accessibility: 100, "best-practices": 100, seo: 100 };
 const OUT = ".lighthouse";

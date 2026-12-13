@@ -2,27 +2,48 @@
 // robots.txt and llms.txt. Usage (bundled by scripts/vercel-output.mjs):
 //   node prerender.mjs <db> <template.html> <static dir> <site>
 import { readFileSync, writeFileSync } from "node:fs";
-import type { Meta } from "@padkosh/shared";
+import type { Browse, Meta } from "@padkosh/shared";
 import { createApp } from "./app";
 import { openDb } from "./db";
-import { aboutPage, domainsPage, homePage, notFoundPage, renderHtml } from "./html";
+import { aboutPage, browsePath, domainsPage, homePage, notFoundPage, renderHtml, savedPage } from "./html";
 
 const [dbPath, templatePath, out, site] = process.argv.slice(2) as [string, string, string, string];
 if (!site) throw new Error("usage: prerender <db> <template> <out> <site>");
 const db = openDb(dbPath);
 const template = readFileSync(templatePath, "utf8");
-const meta = (await (await createApp(db).request("/api/meta")).json()) as Meta;
+const app = createApp(db);
+const meta = (await (await app.request("/api/meta")).json()) as Meta;
 
-const pages = { "index.html": homePage(site, meta), "domains.html": domainsPage(meta), "about.html": aboutPage(meta), "404.html": notFoundPage(meta) };
+const pages = { "index.html": homePage(site, meta), "domains.html": domainsPage(meta), "about.html": aboutPage(meta), "saved.html": savedPage(meta), "404.html": notFoundPage(meta) };
 for (const [file, page] of Object.entries(pages)) writeFileSync(`${out}/${file}`, renderHtml(template, site, page));
 
 const { results: ids } = await db.prepare("SELECT id FROM terms ORDER BY id").all<{ id: number }>();
-const urls = ["/", "/domains", "/about", ...ids.map((r) => `/term/${r.id}`)];
+// every A–Z page of every subject
+const browse: string[] = [];
+for (const d of meta.domains) {
+  const b = (await (await app.request(`/api/browse/${d.slug}`)).json()) as Browse;
+  for (const [letter, n] of b.letters) {
+    for (let page = 1; page <= Math.ceil(n / 200); page++) browse.push(browsePath({ ...b, letter, page }));
+  }
+}
+const urls = ["/", "/domains", "/about", ...browse, ...ids.map((r) => `/term/${r.id}`)];
+// Sitemaps hold at most 50,000 URLs each, so split them behind an index.
+const loc = (u: string) => `<loc>${(site + u).replace(/&/g, "&amp;")}</loc>`;
+const PER = 45000;
+const parts = Math.ceil(urls.length / PER);
+for (let i = 0; i < parts; i++) {
+  writeFileSync(
+    `${out}/sitemap-${i + 1}.xml`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      urls.slice(i * PER, (i + 1) * PER).map((u) => `<url>${loc(u)}</url>`).join("\n") +
+      "\n</urlset>\n",
+  );
+}
 writeFileSync(
   `${out}/sitemap.xml`,
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `<url><loc>${site}${u}</loc></url>`).join("\n") +
-    "\n</urlset>\n",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    Array.from({ length: parts }, (_, i) => `<sitemap>${loc(`/sitemap-${i + 1}.xml`)}</sitemap>`).join("\n") +
+    "\n</sitemapindex>\n",
 );
 
 writeFileSync(`${out}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
@@ -38,9 +59,10 @@ The terms were read from scans on the Internet Archive, so some have OCR mistake
 
 ## Pages
 
-- [Search](${site}/?q=algorithm): search by English term with \`?q=\`
+- [Search](${site}/?q=algorithm): search by English term with \`?q=\`, or by Hindi term (\`?q=कलन\`)
 - [Term page](${site}/term/1): one term, its Hindi equivalents, source glossary and page, and related terms
 - [Subject areas](${site}/domains): the glossaries included
+- [Subject A–Z](${site}/domains/computer-science?l=a): \`/domains/{subject}?l={letter}&p={page}\`, a subject's terms by first letter
 - [About](${site}/about): sources and accuracy
 
 ## JSON API
@@ -48,6 +70,9 @@ The terms were read from scans on the Internet Archive, so some have OCR mistake
 - [Metadata](${site}/api/meta): languages, subjects, counts and the data version
 - [Term](${site}/api/term/1?lang=hi): \`/api/term/{id}?lang=hi\`, one term with translations, sources and related terms
 - [Shard](${site}/api/shard/hi/al): \`/api/shard/{lang}/{first two letters}\`, every term starting with those letters
+- [Hindi shard](${site}/api/hshard/hi/%E0%A4%95%E0%A4%B2): \`/api/hshard/{lang}/{first two Hindi letters}\`, every term with a Hindi equivalent starting with them (कल here)
+- [Subject A–Z](${site}/api/browse/computer-science/a?p=1): \`/api/browse/{subject}/{letter}?p=\`, 200 terms a page
+- [Pick](${site}/api/pick?seed=2026-01-01): \`/api/pick?seed=\`, one term; the same seed gives the same term
 
 ## Subjects
 

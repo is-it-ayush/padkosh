@@ -66,7 +66,8 @@ json(`${out}/config.json`, {
     { handle: "filesystem" },
     { src: "^/api/(.*)$", dest: "/api" },
     { src: "^/term/[0-9]+$", dest: "/api" },
-    { src: "^/(domains|about)/?$", dest: "/$1.html" },
+    { src: "^/domains/[a-z0-9-]+$", dest: "/api" },
+    { src: "^/(domains|about|saved)/?$", dest: "/$1.html" },
     { src: "^/.*$", dest: "/404.html", status: 404 },
   ],
 });

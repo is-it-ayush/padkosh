@@ -2,10 +2,10 @@
 // The database and the built index.html sit next to the bundle.
 import { readFileSync } from "node:fs";
 import { getRequestListener } from "@hono/node-server";
-import type { Meta, TermResponse } from "@padkosh/shared";
+import type { Browse, Meta, TermResponse } from "@padkosh/shared";
 import { createApp } from "./app";
 import { openDb } from "./db";
-import { notFoundPage, renderHtml, termPage } from "./html";
+import { browsePage, notFoundPage, renderHtml, termPage } from "./html";
 
 declare const __SITE__: string;
 
@@ -25,6 +25,19 @@ api.get("/term/:id{[0-9]+}", async (c) => {
   if (!res.ok) return html(renderHtml(template, __SITE__, notFoundPage(m)), 404, "public, max-age=300");
   const t = (await res.json()) as TermResponse;
   return html(renderHtml(template, __SITE__, termPage(__SITE__, m, t, lang)), 200, "public, max-age=300, s-maxage=31536000");
+});
+
+api.get("/domains/:slug{[a-z0-9-]+}", async (c) => {
+  const l = c.req.query("l");
+  const p = c.req.query("p");
+  const qs = new URLSearchParams({ lang: "hi", ...(p ? { p } : {}) });
+  const [m, res] = await Promise.all([
+    getMeta(),
+    api.request(`/api/browse/${c.req.param("slug")}${l ? `/${encodeURIComponent(l)}` : ""}?${qs}`),
+  ]);
+  if (!res.ok) return html(renderHtml(template, __SITE__, notFoundPage(m)), 404, "public, max-age=300");
+  const b = (await res.json()) as Browse;
+  return html(renderHtml(template, __SITE__, browsePage(__SITE__, m, b)), 200, "public, max-age=300, s-maxage=31536000");
 });
 
 export default getRequestListener(api.fetch);

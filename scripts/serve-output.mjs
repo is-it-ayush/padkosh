@@ -1,5 +1,5 @@
 // Serves .vercel/output locally the way Vercel's router does, closely enough for testing and
-// Lighthouse: static files (gzipped), /api/* and /term/:id through the function, the 404 page.
+// Lighthouse: static files (gzipped), /api/*, /term/:id and /domains/:slug through the function, the 404 page.
 // Usage: node scripts/serve-output.mjs [port]   (after `pnpm vercel:output`)
 import http from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -42,8 +42,8 @@ http
     const path = decodeURIComponent(new URL(`http://x${req.url}`).pathname);
     const file = join(root, "static", path === "/" ? "index.html" : path);
     if (file.startsWith(join(root, "static")) && existsSync(file) && statSync(file).isFile()) return send(req, res, file);
-    if (/^\/api\//.test(path) || /^\/term\/[0-9]+$/.test(path)) return fn(req, res);
-    const page = path.match(/^\/(domains|about)\/?$/);
+    if (/^\/api\//.test(path) || /^\/(term\/[0-9]+|domains\/[a-z0-9-]+)$/.test(path)) return fn(req, res);
+    const page = path.match(/^\/(domains|about|saved)\/?$/);
     if (page) return send(req, res, join(root, "static", `${page[1]}.html`));
     send(req, res, join(root, "static/404.html"), 404);
   })
