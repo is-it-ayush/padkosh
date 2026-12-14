@@ -281,6 +281,35 @@ _MIXED_JUNK = re.compile(r"CC-0|[A-Za-z][\u0900-\u097f]|[\u0900-\u097f][A-Za-z]|
 _LONE_LETTER = re.compile(r"^[\u0915-\u0939\u0958-\u095f][|.]?$")
 
 
+_GRAMMAR = re.compile(r"^\((?:vb|adj|adv|n|v|vi|vt|a)\.?\)$")
+_LATIN = re.compile(r"[A-Za-z\u00c0-\u024f]")
+
+
+def _drop_latin_specks(toks: list[str]) -> list[str]:
+    """Tokens with Latin letters and no Devanagari that _LATIN_TOKEN misses because of a digit or
+    sign ("G!", "Ph)", "C1", "were:"). The printed grammar labels "(vb.)", "(n.)" stay, and a
+    dropped token's bracket stays: "(afer मे)" → "(मे)", "मानक ae)" → "मानक)"."""
+    out: list[str] = []
+    depth = 0
+    for t in toks:
+        if _LATIN.search(t) and not re.search(r"[\u0900-\u097f]", t) and not _GRAMMAR.match(t):
+            sep = t[-1] if t[-1] in ",;" else ""
+            core = t.rstrip(",;")
+            if core.startswith("(") and ")" not in core:
+                out.append("(")
+                depth += 1
+            elif core.endswith(")") and "(" not in core and depth > 0:
+                out.append(")")
+                depth -= 1
+            if sep and out:
+                out[-1] += sep  # the comma that splits two equivalents
+            continue
+        depth = max(0, depth + t.count("(") - t.count(")"))
+        out.append(t)
+    text = " ".join(out).replace("( ", "(").replace(" )", ")").replace(" ,", ",")
+    return re.sub(r"\(\)|\($", "", text).split()
+
+
 def split_hi(lines: list[Line], specks: bool = False, slash: bool = False) -> list[str]:
     """Split the Hindi column into equivalents. specks: drop lone letters at the ends. slash: "/" and
     "|" (how OCR reads a slash) also separate equivalents, as in the administrative glossaries."""
@@ -288,7 +317,7 @@ def split_hi(lines: list[Line], specks: bool = False, slash: bool = False) -> li
     raw = unicodedata.normalize("NFC", raw)
     # drop OCR junk: Latin-only tokens inside the Hindi column
     toks = [t for t in raw.split() if not _LATIN_TOKEN.match(t) and not _MIXED_JUNK.search(t)]
-    raw = " ".join(toks)
+    raw = " ".join(_drop_latin_specks(toks))
     parts: list[str] = []
     for sense in _SENSE.split(raw):
         depth, cur = 0, ""

@@ -91,6 +91,22 @@ def test_fix_digits(en: str, want: str) -> None:
     assert fix_digits(en) == want
 
 
+@pytest.mark.parametrize(
+    ("words", "want"),
+    [
+        (["G!", "हिमभित्ति"], ["हिमभित्ति"]),
+        (["Pi)", "घर्षणी", "कर्षण"], ["घर्षणी कर्षण"]),
+        (["मानक", "(सूचना", "ae)"], ["मानक (सूचना)"]),
+        (["वर्ग", "(afer", "मे)"], ["वर्ग (मे)"]),
+        (["मंदामंद", "(vb.)", "करना"], ["मंदामंद (vb.) करना"]),
+        (["2-अतुल्यकाली", "संक्रिया"], ["2-अतुल्यकाली संक्रिया"]),
+        (["शोषक", "a4,", "अवशोषक", "गर्त"], ["शोषक", "अवशोषक गर्त"]),
+    ],
+)
+def test_split_hi_drops_latin_specks(words: list[str], want: list[str]) -> None:
+    assert split_hi([line(*words)]) == want
+
+
 def test_strip_codes_drops_quote_left_behind() -> None:
     assert strip_codes("Canis lupus’ Zl", {"Zl": "zoology"}) == ("Canis lupus", ["zoology"])
 
