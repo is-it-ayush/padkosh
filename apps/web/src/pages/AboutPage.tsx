@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import type { Meta } from "@padkosh/shared";
 import { setTitle } from "../lib/boot";
 import { HANDLE, REPO, tweetMe, tweetShare } from "../lib/social";
+import { CHANGES } from "../data/changes";
 
 function Row({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
@@ -73,6 +74,10 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
             keyboard? Type it in English letters: “kalan” finds <span lang="hi">कलन</span>. Small typos still match.
           </li>
           <li>
+            <strong className="font-semibold">Check your text.</strong> Paste Hindi from a translate app or a chatbot and{" "}
+            <L href="/check">Check</L> marks the English spelled out in it, with the real term for each.
+          </li>
+          <li>
             <strong className="font-semibold">Check the print.</strong> Every term links to its page in the scanned
             glossary.
           </li>
@@ -89,8 +94,8 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
             Hindi voice, if it has one.
           </li>
           <li>
-            <strong className="font-semibold">Use it offline.</strong> Pages and searches you’ve opened keep working
-            without a connection, and update when you’re back online.
+            <strong className="font-semibold">Use it offline.</strong> Pages and searches you’ve opened, and every
+            term you’ve saved, keep working without a connection, and update when you’re back online.
           </li>
           <li>
             <strong className="font-semibold">Save</strong> terms and download them as CSV from{" "}
@@ -120,7 +125,29 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
         </p>
       </Row>
 
-      <Row n="04" title="Say hi">
+      <Row n="04" title="Data changes">
+        <ol className="space-y-5">
+          {CHANGES.map((c, i) => (
+            <li key={i}>
+              <p className="label">
+                <time dateTime={c.date}>
+                  {new Date(c.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                </time>
+              </p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-base marker:text-signal">
+                {c.items.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <p className="text-base text-muted">
+          Every change is in the <A href={`${REPO}/commits/main`}>history on GitHub</A>.
+        </p>
+      </Row>
+
+      <Row n="05" title="Say hi">
         <p>Found a wrong word, want a glossary added, or just like it? Tell me on X, or share it with someone who’d use it.</p>
         <div className="flex flex-wrap gap-3">
           <a

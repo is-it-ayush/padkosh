@@ -1,0 +1,20 @@
+/** What changed in the data, newest first. Add a line when the seed changes in a way people would notice. */
+export const CHANGES: { date: string; items: string[] }[] = [
+  {
+    date: "2026-12-14",
+    items: [
+      "Fixed about 300 English headwords the scan misread letter for letter (“complex” read as “cornplex”, “effect” as “cffect”).",
+      "Put back the first word of 9 headwords the parser dropped (“letter of credit” had become “of credit”).",
+      "Search now treats चन्द्र and चंद्र, and British and American spellings (colour, color), as the same.",
+      "Check my text now spots phrases like ऑपरेटिंग सिस्टम, not only single words.",
+      "Links to a term whose headword was corrected now lead to the corrected one.",
+      "Added Sciences Vol. 2, read from the scan, and the sciences, humanities and designations glossaries.",
+      "Joined words the print split across two lines.",
+      "Each term links to its page in the scanned glossary.",
+    ],
+  },
+  {
+    date: "2026-12-13",
+    items: ["First data: CSTT glossaries from the Internet Archive, rebuilt from the scans."],
+  },
+];
