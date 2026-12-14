@@ -19,7 +19,8 @@
   "drop": [],
   "drop_regex": [
     "^al( |$)",
-    "^aL( |$)"
+    "^aL( |$)",
+    "(?i)deoband|public domai|vipin kumar"
   ],
   "en_words": {
     "aberrantion": "aberration",

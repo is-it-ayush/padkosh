@@ -140,6 +140,9 @@ def assign(page: Page, cols: list[Column], h: float) -> None:
         for i, c in enumerate(cols):
             if w.x0 + h >= c.start:
                 idx = i
+        # a headword set out left of the column on a skewed scan ("capitalistic" 39px out)
+        if idx < 0 and cols and w.x0 + 2 * h >= cols[0].start and HEADWORD.match(w.text):
+            idx = 0
         if idx >= 0:
             cols[idx].words.append(w)
 
@@ -161,7 +164,21 @@ def indented_flags(lines: list[Line], thr: float) -> list[bool]:
     return out
 
 
+HEADWORD = re.compile(r"^[a-z][a-z-]{3,}$")
 DASH = re.compile(r"^[—–\-_~]+$")
+
+
+ORPHANS: list = []
+GAP = 2.5  # line heights of clear space before a Hindi line that has lost its English
+_LATIN_WORD = re.compile("[A-Za-z]{2,}")
+
+
+def first_word(ln: Line) -> str:
+    """The line's first real word, past scan specks ("_ capitalistic")."""
+    for w in ln.words:
+        if _LATIN_WORD.search(w.text):
+            return w.text.lower()
+    return ""
 
 
 def parse_page(page: Page, subentries: bool = False) -> list[Entry]:
@@ -204,22 +221,30 @@ def parse_page(page: Page, subentries: bool = False) -> list[Entry]:
                     continue
             # In an alphabetical list a line that repeats the entry's first word is the next entry
             # ("civil liberty" / "civil list"), however indented it looks on a skewed scan.
-            repeats = bool(col_entries) and ln.words[0].text.lower() == col_entries[-1].en_lines[0].words[0].text.lower()
+            repeats = bool(col_entries) and first_word(ln) == first_word(col_entries[-1].en_lines[0]) != ""
             if col_entries and not repeats and ((indented and first.islower()) or first == "("):
                 col_entries[-1].en_lines.append(ln)
             else:
                 col_entries.append(Entry([ln], page=page.leaf))
                 head = col_entries[-1]
         tol = h * 0.6
-        for hl in hi_lines:
+        hi_indented = indented_flags(hi_lines, max(INDENT_PX, 0.4 * h))
+        for hl, ind in zip(hi_lines, hi_indented):
             owner = None
             for e in col_entries:
                 if e.y0 - tol <= hl.yc:
                     owner = e
                 else:
                     break
-            if owner is not None:
-                owner.hi_lines.append(hl)
+            if owner is None:
+                continue
+            # A Hindi line that starts at the margin below all of the entry's English, when the entry
+            # already has its Hindi, begins an entry whose English the scan reading lost
+            # ("capitalistic farming" → पूंजीवादी खेती). Leave it out rather than give it to the one above.
+            if owner.hi_lines and not ind and hl.y0 > max(owner.en_lines[-1].y1, owner.hi_lines[-1].y1) + GAP * h:
+                ORPHANS.append((page.leaf, owner, hl))
+                continue
+            owner.hi_lines.append(hl)
         entries.extend(col_entries)
     return entries
 
