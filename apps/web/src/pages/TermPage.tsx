@@ -6,9 +6,10 @@ import { useLang } from "../lib/prefs";
 import { useBookmarks } from "../lib/bookmarks";
 import { setTitle, takeBootTerm } from "../lib/boot";
 import { WordActions } from "../components/WordActions";
+import { loadChunk } from "../lib/chunk";
 
 // d3-force and the canvas code load after the term is on screen
-const TermGraph = lazy(() => import("../components/TermGraph").then((m) => ({ default: m.TermGraph })));
+const TermGraph = lazy(() => loadChunk(() => import("../components/TermGraph")).then((m) => ({ default: m.TermGraph })));
 
 /** Why a reading is flagged (scripts/build-db.mjs). The text is shown exactly as read. */
 const DOUBT: Record<Doubt, string> = {

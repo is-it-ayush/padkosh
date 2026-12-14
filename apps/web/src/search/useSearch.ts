@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { hiKey, isDevanagari, normalise, normaliseHi, prefix2, romanisable, romanKeyLatin, romanShard } from "@padkosh/shared";
 import { fetchShard, type ShardKind } from "../lib/api";
 import type { Engine, Hit, Mode } from "./engine";
+import { loadChunk } from "../lib/chunk";
 
 // MiniSearch loads with the first search, not with the page.
 let engineModule: Promise<typeof import("./engine")> | null = null;
@@ -10,7 +11,10 @@ async function engineFor(version: string, lang: string, mode: Mode): Promise<Eng
   const key = `${version}:${lang}:${mode}`;
   let e = engines.get(key);
   if (!e) {
-    const { Engine } = await (engineModule ??= import("./engine"));
+    const { Engine } = await (engineModule ??= loadChunk(() => import("./engine")).catch((err: unknown) => {
+      engineModule = null; // try again on the next search
+      throw err;
+    }));
     e = engines.get(key) ?? new Engine(mode, lang);
     engines.set(key, e);
   }
