@@ -238,7 +238,24 @@
           "Mtb",
           "Mrh",
           "Mtli",
-          "Mth1"
+          "Mth1",
+          "Afth",
+          "Minh",
+          "Nith",
+          "Aith",
+          "NIth",
+          "Adth",
+          "MIth",
+          "NMith",
+          "AMih",
+          "Alth",
+          "AIth",
+          "NMIth",
+          "AJth",
+          "Athy",
+          "NMih",
+          "Mths",
+          "Aili"
         ]
       },
       "Phy": {
@@ -260,7 +277,21 @@
           "Pliy",
           "Phys",
           "Pky",
-          "Plhy"
+          "Plhy",
+          "Pliv",
+          "Piiy",
+          "Plly",
+          "Plty",
+          "Phiy",
+          "Pily",
+          "Phiv",
+          "Pilly",
+          "Plry",
+          "Phyv",
+          "Fliy",
+          "Phtv",
+          "Piry",
+          "FPliy"
         ]
       },
       "Zl": {
@@ -285,7 +316,13 @@
           "Acctcy",
           "Accicy",
           "Acctey",
-          "Accty"
+          "Accty",
+          "Acetcy",
+          "Accticy",
+          "Aceicy",
+          "Acetey",
+          "Acelcy",
+          "Acclcy"
         ]
       },
       "Admn": {
@@ -297,7 +334,13 @@
           "Adm",
           "Adnn",
           "Admin",
-          "Admm"
+          "Admm",
+          "Adin",
+          "Amn",
+          "Adma",
+          "Admi",
+          "Adnin",
+          "Adnmn"
         ]
       },
       "Aesth": {
@@ -314,7 +357,8 @@
         "name_hi": "पुरातत्व",
         "ocr": [
           "Archaeol",
-          "Archeo"
+          "Archeo",
+          "Archieol"
         ]
       },
       "Archit": {
@@ -332,7 +376,9 @@
         "name_hi": "अभिलेख विज्ञान",
         "ocr": [
           "Archiy",
-          "Archív"
+          "Archív",
+          "Archivy",
+          "Archi"
         ]
       },
       "Cinema": {
@@ -349,7 +395,8 @@
         "name_hi": "वाणिज्य",
         "ocr": [
           "Corn",
-          "Coin"
+          "Coin",
+          "Conm"
         ]
       },
       "Commun": {
@@ -358,7 +405,11 @@
         "name_hi": "संचार",
         "ocr": [
           "Commu",
-          "Comm"
+          "Comm",
+          "Gommun",
+          "Comniun",
+          "Cominun",
+          "Commi"
         ]
       },
       "C Anthrop": {
@@ -367,7 +418,15 @@
         "name_hi": "सांस्कृतिक नृविज्ञान",
         "ocr": [
           "Anthrop",
-          "C.Anthrop"
+          "C.Anthrop",
+          "Anthirop",
+          "Anihrop",
+          "Antlirop",
+          "Anthro",
+          "Authrop",
+          "Anth",
+          "Anihirop",
+          "Anthrop.s"
         ]
       },
       "Econ": {
@@ -423,7 +482,8 @@
         "ocr": [
           "Hiss",
           "Hit",
-          "Hisl"
+          "Hisl",
+          "Hisi"
         ]
       },
       "Journ": {
@@ -440,7 +500,8 @@
         "name_en": "Library Science",
         "name_hi": "पुस्तकालय विज्ञान",
         "ocr": [
-          "Lib"
+          "Lib",
+          "ZLib"
         ]
       },
       "Lings": {
@@ -458,7 +519,8 @@
         "name_hi": "साहित्यिक आलोचना",
         "ocr": [
           "Lit",
-          "Lit.Crit"
+          "Lit.Crit",
+          "Cri"
         ]
       },
       "Log": {

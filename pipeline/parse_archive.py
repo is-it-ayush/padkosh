@@ -488,8 +488,8 @@ def parse_glossary(g: dict, sources: dict) -> tuple[list[dict], list[dict], Coun
                 stats["fragment"] += 1
                 review.append(rec | {"reason": "fragment"})
                 continue
-            if all(t.lower().strip(".,") in _STOP for t in en.split()):
-                stats["bad_en"] += 1  # "in", "of the": a cut-off scrap, never a headword
+            if all(t.lower().strip(".,") in _STOP | {"it"} for t in en.split()):
+                stats["bad_en"] += 1  # "in", "of the", "it" (Lit. Crit. cut short): a scrap, never a headword
                 review.append(rec | {"reason": "bad_en"})
                 continue
             if g.get("strict") and looks_garbled(en):
