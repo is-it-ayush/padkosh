@@ -24,6 +24,7 @@ from parse_archive import (  # noqa: E402
     parse_page,
     script,
     split_hi,
+    fix_digits,
     strip_codes,
 )
 
@@ -69,6 +70,25 @@ def test_script() -> None:
 
 def test_clean_en_drops_cross_reference() -> None:
     assert clean_en([line("abacus"), line("(=", "counting", "frame)")]) == "abacus"
+
+
+@pytest.mark.parametrize(
+    ("en", "want"),
+    [
+        ("g0ssypinus", "gossypinus"),
+        ("go0se-neck", "goose-neck"),
+        ("cosmic ray P19 telescope", "cosmic ray telescope"),
+        ("work 4nthr0p", "work"),
+        ("helical B0/", "helical"),
+        ("subscribed capital C0m", "subscribed capital Com"),
+        ("carbon-14 dating", "carbon-14 dating"),
+        ("tetracosane 1-ol", "tetracosane 1-ol"),
+        ("S.0.S. message", "S.O.S. message"),
+        ("data 1/O instruction", "data I/O instruction"),
+    ],
+)
+def test_fix_digits(en: str, want: str) -> None:
+    assert fix_digits(en) == want
 
 
 def test_strip_codes_drops_quote_left_behind() -> None:

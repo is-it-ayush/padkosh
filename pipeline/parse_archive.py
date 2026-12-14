@@ -339,6 +339,33 @@ def code_table(subjects: dict, fragments: list[str]) -> dict[str, str]:
     return out
 
 
+_ABBR = re.compile(r"^\(?(?:[A-Z01]\.){2,}[A-Z01]?\)?$")
+_PUNCT = ",.;:()"
+
+
+def fix_digits(en: str) -> str:
+    """The sciences and humanities scans read o as 0 ("g0ssypinus", "C0m") and garble subject codes
+    into letters and digits ("4nthr0p", "P19", "B0/"). Read the 0 back as o; a token that still
+    mixes letters with digits or "/" is a garbled code and is dropped. Hyphenated tokens
+    ("carbon-14", "1-ol") are left alone, and "S.0.S." reads as S.O.S."""
+    out = []
+    for tok in en.split():
+        core = tok.strip(_PUNCT)
+        if not re.search(r"\d", core) or not re.search(r"[A-Za-z]", core):
+            out.append(tok)
+        elif "-" in core:
+            out.append(re.sub(r"(?<=[A-Za-z])0(?=[A-Za-z])|(?<=-)0(?=[a-z])", "o", tok))
+        elif core == "1/O":
+            out.append(tok.replace("1/O", "I/O"))
+        elif _ABBR.match(core):
+            out.append(tok.replace("0", "O").replace("1", "I"))
+        else:
+            fixed = re.sub(r"(?<=[A-Za-z])0|0(?=[A-Za-z])", "o", tok)
+            if not re.search(r"[\d/]", fixed):
+                out.append(fixed)
+    return " ".join(out)
+
+
 def strip_codes(en: str, codes: dict[str, str]) -> tuple[str, list[str]]:
     """Take subject codes out of a headword: "horizontal control Gl, Gg survey" →
     ("horizontal control survey", ["geology", "geography"]). OCR often puts the code mid-line."""
@@ -412,6 +439,9 @@ def parse_glossary(g: dict, sources: dict) -> tuple[list[dict], list[dict], Coun
             found: list[str] = []
             if codes:
                 en, found = strip_codes(en, codes)
+                # then the codes that read right only once 0 is o ("C0m"), and drop the rest
+                en, more = strip_codes(fix_digits(en), codes)
+                found += [f for f in more if f not in found]
             rec = {
                 "en": en,
                 "hi": hi,
