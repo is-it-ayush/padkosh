@@ -16,6 +16,11 @@ const template = readFileSync(here("template.html"), "utf8");
 let meta: Promise<Meta> | null = null;
 const getMeta = () => (meta ??= Promise.resolve(api.request("/api/meta")).then((r) => r.json() as Promise<Meta>));
 
+// Browsers revalidate the HTML every time: it names this deployment's hashed scripts, which are
+// gone after the next deploy, so a copy kept for minutes would load as a blank page. The CDN may
+// keep it, since each deployment starts with an empty CDN cache.
+const PAGE = "public, max-age=0, must-revalidate, s-maxage=31536000";
+const MISSING = "public, max-age=0, must-revalidate";
 const html = (body: string, status: number, cache: string) =>
   new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": cache } });
 
@@ -24,9 +29,9 @@ api.get("/term/:id{[0-9]+}", async (c) => {
   const [m, res] = await Promise.all([getMeta(), api.request(`/api/term/${c.req.param("id")}?lang=${lang}`)]);
   const moved = res.status === 301 && res.headers.get("location")?.match(/^\/api\/term\/(\d+)/);
   if (moved) return c.redirect(`/term/${moved[1]}`, 301);
-  if (!res.ok) return html(renderHtml(template, __SITE__, notFoundPage(m)), 404, "public, max-age=300");
+  if (!res.ok) return html(renderHtml(template, __SITE__, notFoundPage(m)), 404, MISSING);
   const t = (await res.json()) as TermResponse;
-  return html(renderHtml(template, __SITE__, termPage(__SITE__, m, t, lang)), 200, "public, max-age=300, s-maxage=31536000");
+  return html(renderHtml(template, __SITE__, termPage(__SITE__, m, t, lang)), 200, PAGE);
 });
 
 api.get("/domains/:slug{[a-z0-9-]+}", async (c) => {
@@ -37,9 +42,9 @@ api.get("/domains/:slug{[a-z0-9-]+}", async (c) => {
     getMeta(),
     api.request(`/api/browse/${c.req.param("slug")}${l ? `/${encodeURIComponent(l)}` : ""}?${qs}`),
   ]);
-  if (!res.ok) return html(renderHtml(template, __SITE__, notFoundPage(m)), 404, "public, max-age=300");
+  if (!res.ok) return html(renderHtml(template, __SITE__, notFoundPage(m)), 404, MISSING);
   const b = (await res.json()) as Browse;
-  return html(renderHtml(template, __SITE__, browsePage(__SITE__, m, b)), 200, "public, max-age=300, s-maxage=31536000");
+  return html(renderHtml(template, __SITE__, browsePage(__SITE__, m, b)), 200, PAGE);
 });
 
 export default getRequestListener(api.fetch);
