@@ -3,6 +3,7 @@ export const CHANGES: { date: string; items: string[] }[] = [
   {
     date: "2026-12-14",
     items: [
+      "Read about 6,600 Hindi lines in Sciences Vol. 2 again from the scan. Many terms had lost their first word (“positive lens” showed only लेन्स, now धनात्मक लेन्स), and about 1,200 terms are back.",
       "Fixed about 300 English headwords the scan misread letter for letter (“complex” read as “cornplex”, “effect” as “cffect”).",
       "Put back the first word of 9 headwords the parser dropped (“letter of credit” had become “of credit”).",
       "Search now treats चन्द्र and चंद्र, and British and American spellings (colour, color), as the same.",

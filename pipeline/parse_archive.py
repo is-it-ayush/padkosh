@@ -224,6 +224,36 @@ def parse_page(page: Page, subentries: bool = False) -> list[Entry]:
     return entries
 
 
+def line_box(ln: Line) -> tuple[int, int, int, int]:
+    return (min(w.x0 for w in ln.words), min(w.y0 for w in ln.words), max(w.x1 for w in ln.words), max(w.y1 for w in ln.words))
+
+
+# Devanagari letters and signs (no digits, no danda) and the punctuation the glossary prints
+_CLEAN_LINE = re.compile(r"^[\u0900-\u0963\u0970-\u097f\u200c\u200d ,;.()\-]+$")
+
+
+def apply_relines(entries: list[Entry], boxes: list[list]) -> int:
+    """Swap in a Hindi-only re-reading of a Hindi line (see ocr/relines.py) when it is plainly
+    better: no Latin or digits left, and it keeps every Devanagari word of the first reading.
+    Applied after parsing, to the very line the box was cut from, so the layout cannot shift."""
+    by_box = {tuple(b[:4]): b[4] for b in boxes}
+    n = 0
+    for e in entries:
+        for ln in e.hi_lines:
+            text = unicodedata.normalize("NFC", by_box.get(line_box(ln)) or "").replace("'", "").replace('"', "")
+            if not _CLEAN_LINE.match(text) or text.count("(") != text.count(")"):
+                continue
+            new = text.split()
+            if any(unicodedata.category(t[0]).startswith("M") for t in new):
+                continue  # a word starting with a vowel sign: the crop cut a letter off
+            old = {unicodedata.normalize("NFC", w.text).strip(",;.") for w in ln.words if DEVANAGARI.search(w.text)}
+            if not new or not old <= {t.strip(",;.") for t in new}:
+                continue
+            w0 = ln.words[0]
+            ln.words = [Word(w0.x0, w0.y0, w0.x1, w0.y1, 90, t, w0.line) for t in new if t]
+            n += 1
+    return n
+
 # ---------- text cleanup ----------
 
 _SENSE = re.compile(r"(?:^|\s)\d+\s*[.)]\s*")
@@ -362,8 +392,13 @@ def parse_glossary(g: dict, sources: dict) -> tuple[list[dict], list[dict], Coun
     codes = code_table(sources["subjects"][group], sources.get("subject_fragments", {}).get(group, [])) if group else {}
     stats: Counter = Counter()
     good, review = [], []
+    relines_file = RAW / g["id"] / "relines.json"
+    relines = json.loads(relines_file.read_text(encoding="utf-8")) if relines_file.exists() else {}
     for page in pages:
-        for e in parse_page(page, subentries=g.get("subentries", False)):
+        entries = parse_page(page, subentries=g.get("subentries", False))
+        if str(page.leaf) in relines:
+            stats["relined"] += apply_relines(entries, relines[str(page.leaf)])
+        for e in entries:
             stats["entries"] += 1
             en = clean_en(e.en_lines)
             if e.parent is not None:

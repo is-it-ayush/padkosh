@@ -13,7 +13,10 @@ import json  # noqa: E402
 from build_sql import hi_key, norm_en, norm_hi, prefix2  # noqa: E402
 from hocr import Page, Word  # noqa: E402
 from parse_archive import (  # noqa: E402
+    Entry,
     Line,
+    apply_relines,
+    line_box,
     clean_en,
     code_table,
     indented_flags,
@@ -217,3 +220,22 @@ HI_FIXTURES = json.loads((Path(__file__).resolve().parents[2] / "packages/shared
 def test_hindi_matches_the_web_app(raw: str, norm: str, key: str) -> None:
     assert norm_hi(raw) == norm
     assert hi_key(norm) == key
+
+
+def test_relines_fill_a_cut_off_term():
+    # "rough firing": eng+hin OCR read रूक्ष as "Fa"; the Hindi-only re-reading has it
+    hi = line("Fa", "तापन")
+    e = Entry([line("rough", "firing")], [hi])
+    assert apply_relines([e], [[*line_box(hi), "रूक्ष तापन"]]) == 1
+    assert split_hi(e.hi_lines) == ["रूक्ष तापन"]
+
+
+@pytest.mark.parametrize("text", ["स्थूल-चित्र", "(४, छपाई, मुद्रण", "रूक्ष ta", "्रिविम तापन", "तापन"])
+def test_relines_kept_out_when_unsure(text):
+    # drops a word the first reading had, digits or Latin, a broken bracket, a cut-off letter
+    hi = line("Fa", "तापन")
+    e = Entry([line("rough", "firing")], [hi])
+    if text == "तापन":
+        hi = line("Fa", "तापन", "लोहा")
+        e = Entry([line("x")], [hi])
+    assert apply_relines([e], [[*line_box(hi), text]]) == 0
