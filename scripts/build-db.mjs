@@ -41,6 +41,13 @@ for (const { id, en } of db.prepare("SELECT id, en_norm AS en FROM terms WHERE e
 }
 // Readings that may be wrong (see pipeline/schema/0005_check_text.sql). Only flagged, never edited.
 db.exec(`UPDATE translations SET doubt = 'letters' WHERE text GLOB '*[A-Za-z0-9]*'`);
+// A spelling no print could hold, left as read when nothing showed the right one (pipeline/hi_fix.py BROKEN).
+const VS = "\u093e-\u094c\u0962\u0963";
+const broken = new RegExp(
+  `[\u0951-\u0954]|\u094d[${VS}\u0901\u0902\u093c]|[\u0905-\u0914][\u094d${VS}]|[${VS}][${VS}]|(?:^|[^\u0900-\u097f])[${VS}\u0901-\u0903\u093c\u094d]`,
+);
+db.function("broken", { deterministic: true }, (t) => (broken.test(t) ? 1 : 0));
+db.exec(`UPDATE translations SET doubt = 'signs' WHERE doubt IS NULL AND lang_code = 'hi' AND broken(text)`);
 db.exec(`CREATE TEMP TABLE one AS SELECT tr.id, t.en_norm AS en, tr.text FROM terms t JOIN translations tr ON tr.term_id = t.id WHERE t.en_norm NOT LIKE '% %'`);
 db.exec(`CREATE INDEX temp.one_en ON one (en)`);
 db.exec(`UPDATE translations SET doubt = 'longer' WHERE doubt IS NULL AND id IN (

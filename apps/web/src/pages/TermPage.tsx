@@ -14,6 +14,7 @@ const TermGraph = lazy(() => loadChunk(() => import("../components/TermGraph")).
 /** Why a reading is flagged (scripts/build-db.mjs). The text is shown exactly as read. */
 const DOUBT: Record<Doubt, string> = {
   letters: "English letters or digits got mixed into this reading of the scan.",
+  signs: "A vowel sign or mark in this reading is out of place, so a letter may be wrong.",
   longer: "This looks like a longer term whose first English word the scan reading lost, or two terms run together.",
 };
 

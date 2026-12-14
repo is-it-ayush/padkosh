@@ -53,7 +53,7 @@ export interface Translation {
   doubt: Doubt | null;
 }
 
-export type Doubt = "letters" | "longer";
+export type Doubt = "letters" | "longer" | "signs";
 
 export interface TermDetail {
   id: number;

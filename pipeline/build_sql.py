@@ -14,6 +14,9 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import quote
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hi_fix import HiFixer  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
 DATA = ROOT.parent / "data"
@@ -280,15 +283,20 @@ def main() -> None:
     # Hyphenated pairs and whole words the glossaries print, to tell a real hyphen from a line break.
     vocab: set[str] = set()
     whole: dict[str, int] = {}
+    hi_texts: list[str] = []
     for g in live:
         path = OUT / f"{g['id']}.parsed.jsonl"
         if path.exists():
             for line in path.read_text().splitlines():
-                en = json.loads(line)["en"].lower()
+                r = json.loads(line)
+                hi_texts += [fix_hi_words(unicodedata.normalize("NFC", h), hi_words) for h in r["hi"]]
+                en = r["en"].lower()
                 vocab.update(f"{a}-{b}" for a, b in re.findall(r"(?=(?<![a-z])([a-z]+)-([a-z]+)(?![a-z]))", en))
                 for w in re.findall(r"(?<![-a-z])[a-z]{2,}(?![-a-z])", en):
                     whole[w] = whole.get(w, 0) + 1
 
+    # Hindi words OCR broke into impossible spellings, mended where the other entries agree (hi_fix.py).
+    hi_fix = HiFixer(hi_texts)
     terms: dict[tuple[str, str], dict] = {}
     for g in live:
         path = OUT / f"{g['id']}.parsed.jsonl"
@@ -307,7 +315,7 @@ def main() -> None:
             t = terms.setdefault(key, {"en": en, "en_norm": n, "domain": dom, "tr": []})
             seen = {x["text"] for x in t["tr"]}
             for hi in r["hi"]:
-                hi = fix_hi_words(unicodedata.normalize("NFC", hi), hi_words)
+                hi = hi_fix(fix_hi_words(unicodedata.normalize("NFC", hi), hi_words))
                 if hi not in seen:
                     t["tr"].append(
                         {"lang": "hi", "text": hi, "source": g["id"], "page": r["page"] or None, "leaf": r.get("leaf")}
@@ -376,6 +384,7 @@ def main() -> None:
 
     DATA.mkdir(exist_ok=True)
     (DATA / "seed.sql").write_text("\n".join(stmts) + "\n")
+    print(f"mended {sum(hi_fix.changed.values())} broken Hindi words ({len(hi_fix.changed)} distinct)")
     print(f"{len(term_rows)} terms, {len(tr_rows)} translations, {len(moved)} moved, {len(domains)} domains → data/seed.sql (v {digest})")
 
 
