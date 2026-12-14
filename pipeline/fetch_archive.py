@@ -58,6 +58,11 @@ def main() -> None:
         for g in sources["glossaries"]
         if (not only or g["id"] in only) and "local" not in g
         for suf in sources["files_per_glossary"]
+    ] + [
+        # a glossary we OCR ourselves still takes its page numbers from the archive scan
+        (g.get("item", sources["item"]), g["pages_base"] + "_page_numbers.json")
+        for g in sources["glossaries"]
+        if (not only or g["id"] in only) and "pages_base" in g
     ]
     servers: dict[str, str] = {}
 

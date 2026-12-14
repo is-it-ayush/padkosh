@@ -79,6 +79,7 @@
       "lang_pair": "en-hi",
       "item": "cmwb_bruhad-paribhashika-shabda-sangrah-vigyan-comprehensive-glossary-of-technical-te",
       "base": "sci-2-padkosh-ocr",
+      "pages_base": "Bruhad Paribhashika Shabda Sangrah Vigyan (Comprehensive Glossary Of Technical Terms Sciences) Vol 2 L-Z 1994 New Delhi - Commision For Scientific And Technical Terminology",
       "local": "ocr/run.sh sci-2",
       "subject_codes": "sciences",
       "strip_specks": true,

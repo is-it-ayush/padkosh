@@ -448,7 +448,8 @@ def looks_garbled(en: str) -> bool:
 
 def parse_glossary(g: dict, sources: dict) -> tuple[list[dict], list[dict], Counter]:
     pages = read_hocr(RAW / f"{g['base']}_hocr.html")
-    pnums = page_number_map(g["base"])
+    # our own OCR keeps the archive scan's leaf numbers, so it can use that scan's page map
+    pnums = page_number_map(g.get("pages_base", g["base"]))
     group = g.get("subject_codes")
     codes = code_table(sources["subjects"][group], sources.get("subject_fragments", {}).get(group, [])) if group else {}
     stats: Counter = Counter()
