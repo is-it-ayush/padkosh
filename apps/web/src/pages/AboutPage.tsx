@@ -4,7 +4,6 @@ import { Link } from "wouter";
 import type { Meta } from "@padkosh/shared";
 import { setTitle } from "../lib/boot";
 import { HANDLE, REPO, tweetMe, tweetShare } from "../lib/social";
-import { CHANGES } from "../data/changes";
 
 function Row({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
@@ -113,8 +112,11 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
         </p>
         <p>
           Scans get misread. In a spot check about 29 in 30 entries were right. The three older volumes are rougher and
-          are marked “OCR · may have errors”. When in doubt, trust the print, and please{" "}
+          say so on each term. Every term links to its page in the print. When in doubt, trust the print, and please{" "}
           <A href={`${REPO}/issues/new`}>report a mistake</A>.
+        </p>
+        <p>
+          When I fix how a scan was read, I note it in <L href="/changes">data changes</L>.
         </p>
       </Row>
 
@@ -125,29 +127,7 @@ export function AboutPage({ meta }: { meta: Meta | null }) {
         </p>
       </Row>
 
-      <Row n="04" title="Data changes">
-        <ol className="space-y-5">
-          {CHANGES.map((c, i) => (
-            <li key={i}>
-              <p className="label">
-                <time dateTime={c.date}>
-                  {new Date(c.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                </time>
-              </p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-base marker:text-signal">
-                {c.items.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <p className="text-base text-muted">
-          Every change is in the <A href={`${REPO}/commits/main`}>history on GitHub</A>.
-        </p>
-      </Row>
-
-      <Row n="05" title="Say hi">
+      <Row n="04" title="Say hi">
         <p>Found a wrong word, want a glossary added, or just like it? Tell me on X, or share it with someone who’d use it.</p>
         <div className="flex flex-wrap gap-3">
           <a

@@ -4,6 +4,7 @@ export const CHANGES: { date: string; items: string[] }[] = [
     date: "2026-12-14",
     items: [
       "Read about 6,600 Hindi lines in Sciences Vol. 2 again from the scan. Many terms had lost their first word (“positive lens” showed only लेन्स, now धनात्मक लेन्स), and about 1,200 terms are back.",
+      "Removed about 115 entries that came from the front pages of three glossaries, not the glossary itself: the expert committee lists (names and cities like “CHANDRA” and “Ahmedabad”) and the examples in the prefaces.",
       "Terms from Sciences Vol. 2 now show their printed page number.",
       "Took scan specks like “G!” and “Pi)” out of about 870 Hindi terms (“G! हिमभित्ति” is now हिमभित्ति). The Hindi words are unchanged.",
       "Read 0 back as o in English headwords (“g0ssypinus”) and took out subject codes the scan garbled into digits (“cosmic ray P19 telescope”). About 900 terms this kept out are back.",

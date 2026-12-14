@@ -100,6 +100,15 @@ export function aboutPage(meta: Meta): Page {
   };
 }
 
+export function changesPage(meta: Meta): Page {
+  return {
+    path: "/changes",
+    title: `Data changes · ${SITE_NAME}`,
+    description: "Fixes to how Padkosh read the CSTT glossary scans, newest first.",
+    data: { meta },
+  };
+}
+
 export function checkPage(meta: Meta): Page {
   return {
     path: "/check",

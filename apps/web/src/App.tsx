@@ -11,6 +11,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { BrowsePage } from "./pages/BrowsePage";
 import { SavedPage } from "./pages/SavedPage";
 import { CheckPage } from "./pages/CheckPage";
+import { ChangesPage } from "./pages/ChangesPage";
 
 export function App() {
   const { meta, error } = useMeta();
@@ -67,6 +68,9 @@ export function App() {
         </Route>
         <Route path="/saved">
           <SavedPage />
+        </Route>
+        <Route path="/changes">
+          <ChangesPage />
         </Route>
         <Route path="/about">
           <AboutPage meta={meta} />
