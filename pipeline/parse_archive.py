@@ -269,6 +269,10 @@ def clean_en(lines: list[Line]) -> str:
     text = _WATERMARK.sub(" ", " ".join(ln.text for ln in lines))
     text = re.sub(r"\(\s*=[^)]*\)?", "", text)  # drop "(= synonym)" cross-references
     text = re.sub(r"-\s+(?=[a-z])", "", text)  # de-hyphenate line wraps: "hydrometeorologic- al"
+    # A speck read as a quote mark: "Canis lupus’", "disintegrating’ agent", "choking coil Phy’".
+    # Only "’s" and a plural "s’ " mean something in a headword.
+    if "‘" not in text:
+        text = re.sub(r"(?<![sS])’(?=\s|$)|’$", "", text)
     text = re.sub(r"\s+", " ", text).strip(" ,;:.-")
     return unicodedata.normalize("NFC", text)
 
@@ -355,7 +359,8 @@ def strip_codes(en: str, codes: dict[str, str]) -> tuple[str, list[str]]:
             continue
         if slug and slug not in found:
             found.append(slug)
-    return re.sub(r"\s+", " ", " ".join(kept)).strip(" ,;:.-"), found
+    # a quote speck left at the end once the code is gone: "Canis lupus’ Zl"
+    return re.sub(r"\s+", " ", " ".join(kept)).strip(" ,;:.-’"), found
 
 
 # Short tokens a real headword can contain; anything else this short is OCR debris ("ae", "iz").

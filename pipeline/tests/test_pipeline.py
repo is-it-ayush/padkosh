@@ -71,6 +71,25 @@ def test_clean_en_drops_cross_reference() -> None:
     assert clean_en([line("abacus"), line("(=", "counting", "frame)")]) == "abacus"
 
 
+def test_strip_codes_drops_quote_left_behind() -> None:
+    assert strip_codes("Canis lupus’ Zl", {"Zl": "zoology"}) == ("Canis lupus", ["zoology"])
+
+
+@pytest.mark.parametrize(
+    ("words", "want"),
+    [
+        (["Canis", "lupus’"], "Canis lupus"),
+        (["disintegrating’", "agent"], "disintegrating agent"),
+        (["choking", "coil", "Phy’"], "choking coil Phy"),
+        (["Boltzmann’s", "constant"], "Boltzmann’s constant"),
+        (["farmers’", "market"], "farmers’ market"),
+        (["‘a’", "priori"], "‘a’ priori"),
+    ],
+)
+def test_clean_en_drops_speck_quote(words: list[str], want: str) -> None:
+    assert clean_en([line(*words)]) == want
+
+
 def test_clean_en_joins_hyphenated_wrap() -> None:
     assert clean_en([line("hydrometeorologic-"), line("al", "data")]) == "hydrometeorological data"
 
