@@ -457,6 +457,10 @@ def parse_glossary(g: dict, sources: dict) -> tuple[list[dict], list[dict], Coun
     relines_file = RAW / g["id"] / "relines.json"
     relines = json.loads(relines_file.read_text(encoding="utf-8")) if relines_file.exists() else {}
     for page in pages:
+        # the preface and the expert committee lists come before the glossary proper; their
+        # example words and names ("CHANDRA" → इलाहाबाद विश्वविद्यालय) are not entries
+        if page.leaf < g.get("first_leaf", 0):
+            continue
         entries = parse_page(page, subentries=g.get("subentries", False))
         if str(page.leaf) in relines:
             stats["relined"] += apply_relines(entries, relines[str(page.leaf)])
