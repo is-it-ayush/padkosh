@@ -173,31 +173,19 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
                       {g.texts.join(" · ")}
                     </span>
                   )}
-                  <a href={g.source.url} className="underline decoration-1 underline-offset-2 hover:text-signal">
+                  <a
+                    href={g.scan ?? g.source.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="underline decoration-1 underline-offset-2 hover:text-signal"
+                    title={g.scan ? "Open this page of the scanned print" : undefined}
+                  >
                     {g.source.title}
+                    {g.page && ` · p. ${g.page}`} ↗
                   </a>
-                  {g.page && <span className="text-muted"> · p. {g.page}</span>}
-                  {g.scan && (
-                    <a
-                      href={g.scan}
-                      target="_blank"
-                      rel="noopener"
-                      className="mt-1 block font-medium text-signal underline decoration-1 underline-offset-2"
-                    >
-                      See it in the print ↗
-                    </a>
-                  )}
                   {g.doubt && (
-                    <span className="label mt-1 mr-1 inline-block border border-signal px-1.5 py-0.5 text-signal" title={DOUBT[g.doubt]}>
+                    <span className="label mt-1 block w-fit border border-signal px-1.5 py-0.5 text-signal" title={DOUBT[g.doubt]}>
                       May be misread
-                    </span>
-                  )}
-                  {g.noisy && (
-                    <span
-                      className="label mt-1 inline-block border border-rule px-1.5 py-0.5"
-                      title="This volume's scan is hard to read, so the OCR has more mistakes. Check the print."
-                    >
-                      OCR · may have errors
                     </span>
                   )}
                 </dd>
@@ -205,7 +193,9 @@ export function TermPage({ id, meta }: { id: number; meta: Meta | null }) {
             ))}
           </dl>
           <p className="mt-6 text-sm text-muted">
-            Words read from scans can be wrong.{" "}
+            {sources.some((g) => g.noisy)
+              ? "This volume's scan is hard to read, so check the print."
+              : "Words read from scans can be wrong."}{" "}
             <a href={reportUrl(term.id, term.en, own[0]?.text)} className="underline decoration-1 underline-offset-2 hover:text-signal">
               Report a mistake
             </a>
