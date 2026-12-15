@@ -39,6 +39,11 @@ for (const { id, en } of db.prepare("SELECT id, en_norm AS en FROM terms WHERE e
   const skel = keys.map(soundSkeleton).filter(Boolean).join(" ");
   if (skel.split(" ").length >= 2 && skel.replace(/ /g, "").length >= 5) addSound.run(skel, keys.join(" "), id);
 }
+// English words of each headword, so related terms need no scan of every headword.
+const addEn = db.prepare("INSERT OR IGNORE INTO ewords (word, term_id) VALUES (?, ?)");
+for (const { id, en } of db.prepare("SELECT id, en_norm AS en FROM terms").iterate()) {
+  for (const w of new Set(en.split(" "))) if (w.length >= 3) addEn.run(w, id);
+}
 // Readings that may be wrong (see pipeline/schema/0005_check_text.sql). Only flagged, never edited.
 db.exec(`UPDATE translations SET doubt = 'letters' WHERE text GLOB '*[A-Za-z0-9]*'`);
 // a scan speck inside a Hindi word ("भूभाग'प्रतिरप"); build_sql.py takes them off word edges
@@ -54,6 +59,9 @@ db.exec(`CREATE TEMP TABLE one AS SELECT tr.id, t.en_norm AS en, tr.text FROM te
 db.exec(`CREATE INDEX temp.one_en ON one (en)`);
 db.exec(`UPDATE translations SET doubt = 'longer' WHERE doubt IS NULL AND id IN (
   SELECT a.id FROM one a JOIN one b ON b.en = a.en AND b.id <> a.id AND b.text <> a.text AND a.text LIKE '% ' || b.text)`);
+// The cleaner volumes' Hindi readings, numbered, so /api/pick is one lookup.
+db.exec(`INSERT INTO picks (n, tr_id) SELECT row_number() OVER (ORDER BY tr.id) - 1, tr.id
+  FROM translations tr JOIN sources s ON s.id = tr.source_id WHERE s.noisy = 0 AND tr.lang_code = 'hi'`);
 db.exec("COMMIT");
 db.exec("ANALYZE");
 db.exec("VACUUM");

@@ -334,10 +334,7 @@ export function createApp(db: Db) {
   app.get("/api/pick", async (c) => {
     const seed = (c.req.query("seed") ?? String(Math.random())).slice(0, 64);
     clean ??= db
-      .prepare(
-        `SELECT COUNT(*) AS n FROM translations tr JOIN sources s ON s.id = tr.source_id
-         WHERE s.noisy = 0 AND tr.lang_code = 'hi'`,
-      )
+      .prepare("SELECT COUNT(*) AS n FROM picks")
       .first<{ n: number }>()
       .then((r) => r?.n ?? 0);
     const n = await clean;
@@ -345,10 +342,9 @@ export function createApp(db: Db) {
     const r = await db
       .prepare(
         `SELECT t.id, t.en, tr.text, d.slug, d.name_en AS nameEn
-         FROM translations tr JOIN sources s ON s.id = tr.source_id
+         FROM picks p JOIN translations tr ON tr.id = p.tr_id
            JOIN terms t ON t.id = tr.term_id JOIN domains d ON d.id = t.domain_id
-         WHERE s.noisy = 0 AND tr.lang_code = 'hi'
-         ORDER BY tr.id LIMIT 1 OFFSET ?`,
+         WHERE p.n = ?`,
       )
       .bind(hash(seed) % n)
       .first<{ id: number; en: string; text: string; slug: string; nameEn: string }>();
@@ -418,17 +414,20 @@ export function createApp(db: Db) {
     const tokens = [...new Set(term.en_norm.split(" "))].filter((t) => t.length >= 3 && !STOP.has(t)).slice(0, 4);
     let neighbours: Neighbour[] = [];
     if (tokens.length) {
-      const where = tokens.map(() => "(' ' || t.en_norm || ' ') LIKE ?").join(" OR ");
+      // ewords holds each headword's words (scripts/build-db.mjs): an index lookup, not a scan.
       const { results } = await db
         .prepare(
           `SELECT t.id, t.en, t.en_norm, t.domain_id AS domainId,
-                  (SELECT text FROM translations x WHERE x.term_id = t.id AND x.lang_code = ? ORDER BY x.id LIMIT 1) AS text
-           FROM terms t
-           WHERE t.en_norm != ? AND (${where})
-           ORDER BY (t.domain_id = ?) DESC, length(t.en_norm)
-           LIMIT 60`,
+                  (SELECT text FROM translations x WHERE x.term_id = t.id AND x.lang_code = ?1 ORDER BY x.id LIMIT 1) AS text
+           FROM (SELECT t.id FROM terms t
+                 WHERE t.id IN (SELECT term_id FROM ewords WHERE word IN (${tokens.map((_, i) => `?${i + 4}`).join(", ")}))
+                   AND t.en_norm != ?2
+                 ORDER BY (t.domain_id = ?3) DESC, length(t.en_norm), t.id
+                 LIMIT 60) p
+           JOIN terms t ON t.id = p.id
+           ORDER BY (t.domain_id = ?3) DESC, length(t.en_norm), t.id`,
         )
-        .bind(lang, term.en_norm, ...tokens.map((t) => `% ${t} %`), term.did)
+        .bind(lang, term.en_norm, term.did, ...tokens)
         .all<{ id: number; en: string; en_norm: string; domainId: number; text: string | null }>();
       neighbours = results
         .map((r) => ({
