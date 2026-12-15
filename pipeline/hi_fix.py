@@ -153,6 +153,20 @@ def old_type(w: str, freq: Counter[str]) -> str:
     return w
 
 
+# The old typeface's reph (र् over the letter) reads as an anusvara after it: "परिवतंन" for परिवर्तन,
+# "स्पशं" for स्पर्श. Again only the other entries can tell, so the र् reading must be common.
+_REPH = re.compile("([\u0915-\u0939\u0958-\u095f]\u093c?)([\u093e-\u094c]?)\u0902")
+
+
+def reph(w: str, freq: Counter[str]) -> str:
+    if letters(w) < 3 or "\u0902" not in w:
+        return w
+    n = max(freq[w], 1)
+    cands = {w[: m.start()] + "र्" + m.group(1) + m.group(2) + w[m.end():] for m in _REPH.finditer(w)}
+    r = pick([(freq[c], c) for c in cands if freq[c] >= 3 * n], 5)
+    return r or w
+
+
 class HiFixer:
     def __init__(self, texts: list[str]):
         self.freq: Counter[str] = Counter(x for t in texts for x in WORD.findall(sure(t)) if not broken(x))
@@ -161,7 +175,7 @@ class HiFixer:
 
     def word(self, w: str) -> str:
         if not broken(w):
-            r = old_type(w, self.freq)
+            r = reph(old_type(w, self.freq), self.freq)
             if r != w:
                 self.changed[(w, r)] += 1
             return r

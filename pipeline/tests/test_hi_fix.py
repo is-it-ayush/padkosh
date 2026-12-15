@@ -51,3 +51,13 @@ def test_old_type_a_read_as_shra():
     assert old_type("श्रौद्योगिक", freq) == "औद्योगिक"
     assert old_type("श्रवण", freq) == "श्रवण"
     assert old_type("श्रेणी", freq) == "श्रेणी"
+
+
+def test_reph_read_as_anusvara():
+    from hi_fix import reph
+
+    freq = Counter({"परिवर्तन": 296, "परिवतंन": 29, "स्पर्श": 139, "अंतर": 500, "संत": 3})
+    assert reph("परिवतंन", freq) == "परिवर्तन"
+    assert reph("स्पशं", freq) == "स्पर्श"
+    assert reph("अंतर", freq) == "अंतर"
+    assert reph("संत", freq) == "संत"
