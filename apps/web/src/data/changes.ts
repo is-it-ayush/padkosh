@@ -3,6 +3,7 @@ export const CHANGES: { date: string; items: string[] }[] = [
   {
     date: "2026-12-14",
     items: [
+      "The older humanities volumes print अ in an old style that the scan read as श्र. About 210 words are read right now, where other entries show the word is in use (“श्रर्थव्यवस्था” is now अर्थव्यवस्था, “श्रौद्योगिक” is now औद्योगिक). Real श्र words like श्रम and श्रेणी are untouched.",
       "Took scan specks like stray quotes, “_” and “!” off the edges of Hindi words in about 980 readings (“_अपाकुंचन” is now अपाकुंचन). A speck inside a word is left as read and marked “May be misread”.",
       "Took misread subject codes off the end of about 280 science headwords (“absolute coulomb Pig” is now “absolute coulomb”, under Physics), and put back last words whose first letter the scan misread (“contact Jens” is now “contact lens”).",
       "Split about 1,000 entries that had run into the one above, where a skewed scan set the headword out past the margin (“capitalistic economy enterprise” is now two terms). Hindi lines whose English the scan lost no longer get added to the term above, and the scan watermark is gone from the headwords.",

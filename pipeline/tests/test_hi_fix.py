@@ -6,7 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from hi_fix import HiFixer, broken  # noqa: E402
+from collections import Counter  # noqa: E402
+
+from hi_fix import HiFixer, broken, old_type  # noqa: E402
 
 CORPUS = ["अनुभव"] * 6 + ["श्रवण"] * 6 + ["अर्ध"] * 6 + ["सिद्धांत"] * 6 + ["मानचित्र"] * 6 + ["संस्कृति"] * 6 + ["क्षेत्र"] * 6
 
@@ -41,3 +43,11 @@ def test_sure_repairs_need_no_lookup():
     f = HiFixer([])
     assert f("न्‍्यास भट॒टी सिद॒धांत टिड॒डा") == "न्यास भट्टी सिद्धांत टिड्डा"
     assert HiFixer(["वक्र"] * 6)("ताप वक़॒") == "ताप वक्र"
+
+
+def test_old_type_a_read_as_shra():
+    freq = Counter({"अधिकार": 191, "श्रधिकार": 8, "औद्योगिक": 97, "श्रौद्योगिक": 5, "श्रवण": 95, "अवण": 6, "श्रेणी": 300})
+    assert old_type("श्रधिकार", freq) == "अधिकार"
+    assert old_type("श्रौद्योगिक", freq) == "औद्योगिक"
+    assert old_type("श्रवण", freq) == "श्रवण"
+    assert old_type("श्रेणी", freq) == "श्रेणी"

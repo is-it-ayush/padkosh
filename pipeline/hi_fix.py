@@ -132,6 +132,27 @@ def best(w: str, freq: Counter[str]) -> str:
     return w
 
 
+# The old typeface's अ looks like श्र to the OCR ("श्रधिकार", "श्रौद्योगिक"). The word is well formed,
+# so only the other entries can tell: take the अ/आ/ओ/औ reading when it is in use and far more common.
+_OLD_A = [("श्रा", "आ"), ("श्रो", "ओ"), ("श्रौ", "औ"), ("श्र", "अ")]
+_SIGN_NEXT = re.compile("[\u093e-\u094d]")
+
+
+def old_type(w: str, freq: Counter[str]) -> str:
+    if letters(w) < 3 or not w.startswith("श्र"):
+        return w
+    for a, b in _OLD_A:
+        if w.startswith(a):
+            c = b + w[len(a):]
+            # अ cannot take a vowel sign: "श्रेणी" is not "अेणी"
+            if b == "अ" and _SIGN_NEXT.match(c, 1):
+                return w
+            # a volume set in the old type uses श्र throughout, so a common अ reading only needs to lead
+            ok = (freq[c] >= 5 and freq[c] >= 3 * max(freq[w], 1)) or (freq[c] >= 20 and freq[c] > freq[w])
+            return c if ok else w
+    return w
+
+
 class HiFixer:
     def __init__(self, texts: list[str]):
         self.freq: Counter[str] = Counter(x for t in texts for x in WORD.findall(sure(t)) if not broken(x))
@@ -140,7 +161,10 @@ class HiFixer:
 
     def word(self, w: str) -> str:
         if not broken(w):
-            return w
+            r = old_type(w, self.freq)
+            if r != w:
+                self.changed[(w, r)] += 1
+            return r
         if w not in self.memo:
             self.memo[w] = best(w, self.freq)
         r = self.memo[w]
