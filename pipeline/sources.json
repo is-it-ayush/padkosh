@@ -161,6 +161,19 @@
           "But",
           "Bo1",
           "BoL"
+        ],
+        "ocr_tail": [
+          "Bat",
+          "Bul",
+          "Bet",
+          "Bui",
+          "Bok",
+          "Bos",
+          "Bal",
+          "Bas",
+          "Bnt",
+          "Sot",
+          "Boat"
         ]
       },
       "Ch": {
@@ -260,6 +273,32 @@
           "NMih",
           "Mths",
           "Aili"
+        ],
+        "ocr_tail": [
+          "Meh",
+          "Mik",
+          "Muh",
+          "Mtn",
+          "Mis",
+          "Meth",
+          "Mitt",
+          "Mtr",
+          "Mei",
+          "Mts",
+          "Mtlt",
+          "Mti",
+          "Mt/t",
+          "Mlh",
+          "Mim",
+          "Mfth",
+          "Mah",
+          "M/n",
+          "M(t",
+          "M(h",
+          "Ith",
+          "Ait",
+          "Att",
+          "Aft"
         ]
       },
       "Phy": {
@@ -296,6 +335,36 @@
           "Phtv",
           "Piry",
           "FPliy"
+        ],
+        "ocr_tail": [
+          "Pty",
+          "Pig",
+          "Pls",
+          "Piw",
+          "Phi",
+          "Puy",
+          "Pim",
+          "Pil",
+          "Plw",
+          "Plt",
+          "P/iy",
+          "Pie",
+          "Pix",
+          "Pit",
+          "Piny",
+          "Pltw",
+          "Pln",
+          "Piyv",
+          "Piiv",
+          "Phx",
+          "P/y",
+          "Pay",
+          "Pry",
+          "Piv",
+          "Plv",
+          "Pll",
+          "Fiy",
+          "Shy"
         ]
       },
       "Zl": {
@@ -308,6 +377,11 @@
           "Z1",
           "Zil",
           "ZL"
+        ],
+        "ocr_tail": [
+          "Zit",
+          "Zqi",
+          "Zin"
         ]
       }
     },
@@ -663,5 +737,19 @@
     "printing": "technology",
     "transport": "technology",
     "architecture": "technology"
-  }
+  },
+  "tail_words": {
+    "sciences": {
+      "Jens": "lens",
+      "Jake": "lake",
+      "Jobe": "lobe",
+      "Lest": "test",
+      "How": "flow",
+      "Jaw": "law",
+      "Zone": "zone",
+      "Wave": "wave",
+      "Zero": "zero"
+    }
+  },
+  "_tail_doc": "ocr_tail: subject codes the scan misread into a short word, taken out only when they end a headword after a lowercase word (\"absolute coulomb Pig\"). tail_words: a headword's last word whose first letter the scan misread (\"contact Jens\" → lens)."
 }

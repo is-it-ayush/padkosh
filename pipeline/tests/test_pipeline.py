@@ -12,6 +12,7 @@ import json  # noqa: E402
 
 from build_sql import hi_key, norm_en, norm_hi, prefix2  # noqa: E402
 from hocr import Page, Word  # noqa: E402
+import parse_archive as P  # noqa: E402
 from parse_archive import (  # noqa: E402
     Entry,
     Line,
@@ -294,3 +295,15 @@ def test_relines_kept_out_when_unsure(text):
         hi = line("Fa", "तापन", "लोहा")
         e = Entry([line("x")], [hi])
     assert apply_relines([e], [[*line_box(hi), text]]) == 0
+
+
+def test_fix_tail_only_touches_the_last_word():
+    subjects = {"Phy": {"slug": "physics", "ocr_tail": ["Pig", "Pty"]}, "Bot": {"slug": "botany", "ocr_tail": ["Bat"]}}
+    words = {"Jens": "lens", "How": "flow"}
+    assert P.fix_tail("absolute coulomb Pig", subjects, words) == ("absolute coulomb", ["physics"])
+    assert P.fix_tail("contact Jens", subjects, words) == ("contact lens", [])
+    assert P.fix_tail("isentropic How", subjects, words) == ("isentropic flow", [])
+    # not after a capital, not mid-line, not a one-word headword
+    assert P.fix_tail("Guinea Pig", subjects, words) == ("Guinea Pig", [])
+    assert P.fix_tail("Pig iron", subjects, words) == ("Pig iron", [])
+    assert P.fix_tail("Bat", subjects, words) == ("Bat", [])

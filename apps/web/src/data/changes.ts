@@ -3,6 +3,7 @@ export const CHANGES: { date: string; items: string[] }[] = [
   {
     date: "2026-12-14",
     items: [
+      "Took misread subject codes off the end of about 280 science headwords (“absolute coulomb Pig” is now “absolute coulomb”, under Physics), and put back last words whose first letter the scan misread (“contact Jens” is now “contact lens”).",
       "Split about 1,000 entries that had run into the one above, where a skewed scan set the headword out past the margin (“capitalistic economy enterprise” is now two terms). Hindi lines whose English the scan lost no longer get added to the term above, and the scan watermark is gone from the headwords.",
       "Mended about 1,500 Hindi words the scan broke into spellings no print could hold, using the spelling other entries use (“अ्रवण” is now श्रवण, “सिद॒धांत” is now सिद्धांत). Where no other entry shows the right one, the word is left as read and marked “May be misread”.",
       "Read about 6,600 Hindi lines in Sciences Vol. 2 again from the scan. Many terms had lost their first word (“positive lens” showed only लेन्स, now धनात्मक लेन्स), and about 1,200 terms are back.",

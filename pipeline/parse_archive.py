@@ -420,6 +420,26 @@ def fix_digits(en: str) -> str:
     return " ".join(out)
 
 
+def fix_tail(en: str, subjects: dict, words: dict[str, str]) -> tuple[str, list[str]]:
+    """The last word of a headword, after a lowercase word, is often a subject code the scan misread
+    into a short word ("absolute coulomb Pig" → Phy) or a word whose first letter it misread
+    ("contact Jens" → lens). Only the last word is looked at, so "Pig" or "How" elsewhere stays."""
+    tail = {v: s["slug"] for s in subjects.values() for v in s.get("ocr_tail", [])}
+    found: list[str] = []
+    toks = en.split()
+    while len(toks) >= 2 and toks[-2][:1].islower():
+        last = toks[-1].rstrip(",;:.")
+        if last in tail:
+            found.append(tail[last])
+            toks.pop()
+        elif last in words:
+            toks[-1] = words[last]
+            break
+        else:
+            break
+    return " ".join(toks), found
+
+
 def strip_codes(en: str, codes: dict[str, str]) -> tuple[str, list[str]]:
     """Take subject codes out of a headword: "horizontal control Gl, Gg survey" →
     ("horizontal control survey", ["geology", "geography"]). OCR often puts the code mid-line."""
@@ -500,6 +520,8 @@ def parse_glossary(g: dict, sources: dict) -> tuple[list[dict], list[dict], Coun
                 en, found = strip_codes(en, codes)
                 # then the codes that read right only once 0 is o ("C0m"), and drop the rest
                 en, more = strip_codes(fix_digits(en), codes)
+                found += [f for f in more if f not in found]
+                en, more = fix_tail(en, sources["subjects"][group], sources.get("tail_words", {}).get(group, {}))
                 found += [f for f in more if f not in found]
             rec = {
                 "en": en,
