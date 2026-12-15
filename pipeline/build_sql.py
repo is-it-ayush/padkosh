@@ -236,6 +236,27 @@ def fix_words(en: str, words: dict[str, str]) -> str:
     return re.sub(r"[A-Za-z]+", lambda m: words.get(m.group().lower(), m.group()), en)
 
 
+# Marks the scan left on the edge of a Hindi word: quotes, "_", "!", "[", ">", "$" and the like.
+# None is part of a Devanagari word. "*", "+", "()" and "(vb.)" are left alone: those are printed.
+_SPECK = "'\"“”‘’_!>[]ˆ#$&€|?~`"
+
+
+def strip_hi_specks(text: str) -> str:
+    """Take scan specks off the edges of Hindi words ("_अपाकुंचन", "उन्मूलनवादी' आंदोलन"), and drop
+    a token that is only specks. A speck inside a word is left there and flagged (build-db.mjs)."""
+    out = []
+    for tok in text.split():
+        core = tok.strip(_SPECK)
+        if not core:
+            continue
+        if re.search("[\u0900-\u097f]", core):
+            # a bracket pair is the print's own ("[क]"), so keep it
+            if not ("[" in tok and "]" in tok):
+                tok = core
+        out.append(tok)
+    return " ".join(out)
+
+
 def fix_hi_words(text: str, words: dict[str, str]) -> str:
     """Replace OCR-misread Hindi words (corrections.json hi_words). Same word pattern as spellcheck.py."""
     if not words:
@@ -289,7 +310,7 @@ def main() -> None:
         if path.exists():
             for line in path.read_text().splitlines():
                 r = json.loads(line)
-                hi_texts += [fix_hi_words(unicodedata.normalize("NFC", h), hi_words) for h in r["hi"]]
+                hi_texts += [fix_hi_words(strip_hi_specks(unicodedata.normalize("NFC", h)), hi_words) for h in r["hi"]]
                 en = r["en"].lower()
                 vocab.update(f"{a}-{b}" for a, b in re.findall(r"(?=(?<![a-z])([a-z]+)-([a-z]+)(?![a-z]))", en))
                 for w in re.findall(r"(?<![-a-z])[a-z]{2,}(?![-a-z])", en):
@@ -315,7 +336,9 @@ def main() -> None:
             t = terms.setdefault(key, {"en": en, "en_norm": n, "domain": dom, "tr": []})
             seen = {x["text"] for x in t["tr"]}
             for hi in r["hi"]:
-                hi = hi_fix(fix_hi_words(unicodedata.normalize("NFC", hi), hi_words))
+                hi = hi_fix(fix_hi_words(strip_hi_specks(unicodedata.normalize("NFC", hi)), hi_words))
+                if not hi:
+                    continue
                 if hi not in seen:
                     t["tr"].append(
                         {"lang": "hi", "text": hi, "source": g["id"], "page": r["page"] or None, "leaf": r.get("leaf")}

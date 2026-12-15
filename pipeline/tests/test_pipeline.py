@@ -10,7 +10,7 @@ import pytest  # noqa: E402
 
 import json  # noqa: E402
 
-from build_sql import hi_key, norm_en, norm_hi, prefix2  # noqa: E402
+from build_sql import hi_key, norm_en, norm_hi, prefix2, strip_hi_specks  # noqa: E402
 from hocr import Page, Word  # noqa: E402
 import parse_archive as P  # noqa: E402
 from parse_archive import (  # noqa: E402
@@ -307,3 +307,13 @@ def test_fix_tail_only_touches_the_last_word():
     assert P.fix_tail("Guinea Pig", subjects, words) == ("Guinea Pig", [])
     assert P.fix_tail("Pig iron", subjects, words) == ("Pig iron", [])
     assert P.fix_tail("Bat", subjects, words) == ("Bat", [])
+
+
+def test_strip_hi_specks_takes_marks_off_word_edges_only():
+    assert strip_hi_specks("_अपाकुंचन") == "अपाकुंचन"
+    assert strip_hi_specks("उन्मूलनवादी' आंदोलन") == "उन्मूलनवादी आंदोलन"
+    assert strip_hi_specks("“ध्वानिक ऊर्जिकी") == "ध्वानिक ऊर्जिकी"
+    assert strip_hi_specks("है बीजीय अवयव. ˆ") == "है बीजीय अवयव."
+    # inside a word, printed marks and bracket pairs stay
+    assert strip_hi_specks("भूभाग'प्रतिरप") == "भूभाग'प्रतिरप"
+    assert strip_hi_specks("अपसंवर्ध* (vb.) [क]") == "अपसंवर्ध* (vb.) [क]"

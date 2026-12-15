@@ -41,6 +41,8 @@ for (const { id, en } of db.prepare("SELECT id, en_norm AS en FROM terms WHERE e
 }
 // Readings that may be wrong (see pipeline/schema/0005_check_text.sql). Only flagged, never edited.
 db.exec(`UPDATE translations SET doubt = 'letters' WHERE text GLOB '*[A-Za-z0-9]*'`);
+// a scan speck inside a Hindi word ("भूभाग'प्रतिरप"); build_sql.py takes them off word edges
+db.exec(`UPDATE translations SET doubt = 'letters' WHERE doubt IS NULL AND lang_code = 'hi' AND text GLOB '*[''"“”_!>#$&€|?~ˆ]*'`);
 // A spelling no print could hold, left as read when nothing showed the right one (pipeline/hi_fix.py BROKEN).
 const VS = "\u093e-\u094c\u0962\u0963";
 const broken = new RegExp(
